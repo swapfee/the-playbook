@@ -116,7 +116,6 @@
 .presentation-stage {
   position: relative;
   width: 100%;
-  max-width: 1560px;
   min-height: 100dvh;
   margin: 0 auto;
   overflow-x: hidden;
