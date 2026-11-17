@@ -1,0 +1,235 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  CandlestickSeries,
+  ColorType,
+  CrosshairMode,
+  createChart,
+  type IChartApi,
+  type ISeriesApi,
+  type Logical,
+} from "lightweight-charts";
+import {
+  TAKE_PROFIT_DATA,
+  TAKE_PROFIT_ENTRY,
+  TAKE_PROFIT_ENTRY_INDEX,
+  TAKE_PROFIT_STOP,
+  TAKE_PROFIT_TARGET,
+  TAKE_PROFIT_TP_INDEX,
+} from "../data/takeProfitData";
+import { fitCandleSequenceToPlot, labelReservePx } from "../utils/chartTimeScale";
+
+interface OverlayGeometry {
+  width: number;
+  height: number;
+  xStart: number;
+  xEnd: number;
+  yEntry: number;
+  yStop: number;
+  yTarget: number;
+}
+
+interface TakeProfitChartProps {
+  active?: boolean;
+}
+
+export default function TakeProfitChart({ active = true }: TakeProfitChartProps) {
+  const plotRef = useRef<HTMLDivElement>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const chartRef = useRef<IChartApi | null>(null);
+  const seriesRef = useRef<ISeriesApi<"Candlestick"> | null>(null);
+  const [overlay, setOverlay] = useState<OverlayGeometry | null>(null);
+
+  useEffect(() => {
+    if (!active) {
+      setOverlay(null);
+      return;
+    }
+
+    const plot = plotRef.current;
+    const host = hostRef.current;
+    if (!plot || !host) return;
+
+    const barCount = TAKE_PROFIT_DATA.length;
+
+    const chart = createChart(host, {
+      width: Math.max(plot.clientWidth, 1),
+      height: Math.max(plot.clientHeight, 1),
+      layout: {
+        background: { type: ColorType.Solid, color: "transparent" },
+        textColor: "rgba(229, 231, 235, 0.58)",
+        fontFamily: "Raleway, sans-serif",
+        fontSize: 10,
+        attributionLogo: true,
+      },
+      grid: {
+        vertLines: { color: "rgba(255, 255, 255, 0.03)" },
+        horzLines: { color: "rgba(255, 255, 255, 0.03)" },
+      },
+      rightPriceScale: {
+        borderColor: "rgba(255, 255, 255, 0.1)",
+        scaleMargins: { top: 0.14, bottom: 0.12 },
+      },
+      timeScale: {
+        borderColor: "rgba(255, 255, 255, 0.1)",
+        timeVisible: true,
+        secondsVisible: false,
+        rightOffset: 0,
+        barSpacing: 9,
+        minBarSpacing: 3,
+      },
+      crosshair: {
+        mode: CrosshairMode.Normal,
+        vertLine: {
+          color: "rgba(255, 255, 255, 0.16)",
+          labelBackgroundColor: "#3a3b40",
+        },
+        horzLine: {
+          color: "rgba(255, 255, 255, 0.16)",
+          labelBackgroundColor: "#3a3b40",
+        },
+      },
+      handleScroll: false,
+      handleScale: false,
+    });
+
+    const series = chart.addSeries(CandlestickSeries, {
+      upColor: "#ffffff",
+      downColor: "#050505",
+      borderUpColor: "#ffffff",
+      borderDownColor: "#ffffff",
+      wickUpColor: "#ffffff",
+      wickDownColor: "#ffffff",
+      priceLineVisible: false,
+      lastValueVisible: false,
+      priceFormat: { type: "price", precision: 2, minMove: 0.01 },
+      autoscaleInfoProvider: () => ({
+        priceRange: { minValue: 3974, maxValue: 4016 },
+      }),
+    });
+    series.setData(TAKE_PROFIT_DATA);
+    chartRef.current = chart;
+    seriesRef.current = series;
+
+    const fitAndOverlay = () => {
+      const width = plot.clientWidth;
+      const height = plot.clientHeight;
+      if (width <= 0 || height <= 0) return;
+
+      chart.resize(Math.floor(width), Math.floor(height));
+      fitCandleSequenceToPlot(chart, {
+        barCount,
+        plotWidth: width,
+        labelReservePx: labelReservePx(width, 0),
+        maxBarSpacing: 13,
+      });
+
+      const xStart = chart.timeScale().logicalToCoordinate(TAKE_PROFIT_ENTRY_INDEX as Logical);
+      const xEnd = chart.timeScale().logicalToCoordinate(TAKE_PROFIT_TP_INDEX as Logical);
+      const yEntry = series.priceToCoordinate(TAKE_PROFIT_ENTRY);
+      const yStop = series.priceToCoordinate(TAKE_PROFIT_STOP);
+      const yTarget = series.priceToCoordinate(TAKE_PROFIT_TARGET);
+      if (xStart === null || xEnd === null || yEntry === null || yStop === null || yTarget === null)
+        return;
+
+      setOverlay({
+        width,
+        height,
+        xStart,
+        xEnd,
+        yEntry,
+        yStop,
+        yTarget,
+      });
+    };
+
+    chart.timeScale().subscribeVisibleLogicalRangeChange(fitAndOverlay);
+
+    const observer = new ResizeObserver(() => {
+      requestAnimationFrame(fitAndOverlay);
+    });
+    observer.observe(plot);
+    requestAnimationFrame(fitAndOverlay);
+
+    return () => {
+      observer.disconnect();
+      chart.timeScale().unsubscribeVisibleLogicalRangeChange(fitAndOverlay);
+      chart.remove();
+      chartRef.current = null;
+      seriesRef.current = null;
+      setOverlay(null);
+    };
+  }, [active]);
+
+  const x = overlay ? Math.min(overlay.xStart, overlay.xEnd) : 0;
+  const width = overlay ? Math.abs(overlay.xEnd - overlay.xStart) : 0;
+
+  return (
+    <div className="stop-loss-chart">
+      <div className="stop-loss-chart__heading">
+        <strong>GOLD · XAUUSD</strong>
+        <span>SELL · 0.10 LOTS</span>
+      </div>
+      <div ref={plotRef} className="stop-loss-chart__plot">
+        {overlay ? (
+          <>
+            <svg
+              className="stop-loss-chart__overlay stop-loss-chart__overlay--area"
+              viewBox={`0 0 ${overlay.width} ${overlay.height}`}
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <rect
+                x={x}
+                y={overlay.yStop}
+                width={width}
+                height={overlay.yEntry - overlay.yStop}
+                fill="rgba(153, 73, 73, 0.14)"
+              />
+              <rect
+                x={x}
+                y={overlay.yEntry}
+                width={width}
+                height={overlay.yTarget - overlay.yEntry}
+                fill="rgba(70, 137, 91, 0.14)"
+              />
+            </svg>
+            <svg
+              className="stop-loss-chart__overlay stop-loss-chart__overlay--lines"
+              viewBox={`0 0 ${overlay.width} ${overlay.height}`}
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <line
+                x1={x}
+                x2={x + width}
+                y1={overlay.yEntry}
+                y2={overlay.yEntry}
+                className="stop-loss-chart__entry"
+              />
+              <line
+                x1={x}
+                x2={x + width}
+                y1={overlay.yStop}
+                y2={overlay.yStop}
+                className="stop-loss-chart__stop"
+              />
+              <line
+                x1={x}
+                x2={x + width}
+                y1={overlay.yTarget}
+                y2={overlay.yTarget}
+                className="stop-loss-chart__target"
+              />
+            </svg>
+          </>
+        ) : null}
+        <div
+          ref={hostRef}
+          className="stop-loss-chart__host"
+          role="img"
+          aria-label="Simulated XAUUSD sell example reaching take profit at 3,980.00"
+        />
+      </div>
+    </div>
+  );
+}
