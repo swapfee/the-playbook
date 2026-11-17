@@ -188,13 +188,19 @@ export default function RetracementReversalChart({ active = true }: RetracementR
       });
     };
 
-    const observer = new ResizeObserver(() => {
-      requestAnimationFrame(fitAndOverlay);
-    });
+    let fitFrame = 0;
+    const scheduleFit = () => {
+      cancelAnimationFrame(fitFrame);
+      fitFrame = requestAnimationFrame(() => {
+        fitFrame = requestAnimationFrame(fitAndOverlay);
+      });
+    };
+    const observer = new ResizeObserver(scheduleFit);
     observer.observe(plot);
-    requestAnimationFrame(fitAndOverlay);
+    scheduleFit();
 
     return () => {
+      cancelAnimationFrame(fitFrame);
       observer.disconnect();
       chart.remove();
       seriesRef.current = null;

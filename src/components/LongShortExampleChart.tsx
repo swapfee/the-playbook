@@ -179,13 +179,19 @@ export default function LongShortExampleChart({ active = true }: LongShortExampl
       fitLockRef.current = false;
     };
 
-    const observer = new ResizeObserver(() => {
-      requestAnimationFrame(fitAndOverlay);
-    });
+    let fitFrame = 0;
+    const scheduleFit = () => {
+      cancelAnimationFrame(fitFrame);
+      fitFrame = requestAnimationFrame(() => {
+        fitFrame = requestAnimationFrame(fitAndOverlay);
+      });
+    };
+    const observer = new ResizeObserver(scheduleFit);
     observer.observe(plot);
-    requestAnimationFrame(fitAndOverlay);
+    scheduleFit();
 
     return () => {
+      cancelAnimationFrame(fitFrame);
       observer.disconnect();
       fitLockRef.current = false;
       chart.remove();

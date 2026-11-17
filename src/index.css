@@ -1,6 +1,12 @@
 @import url("https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500&display=swap");
 @import "tailwindcss";
 
+@theme inline {
+  --color-background: #050505;
+  --color-foreground: #f4f4f3;
+  --font-sans: Raleway, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
 @keyframes word-appear {
   from {
     opacity: 0;
@@ -58,8 +64,7 @@
   }
 
   html,
-  body,
-  #root {
+  body {
     width: 100%;
     min-width: 320px;
     min-height: 100%;

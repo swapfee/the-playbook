@@ -144,13 +144,19 @@ export default function StopLossChart({ active = true }: StopLossChartProps) {
 
     chart.timeScale().subscribeVisibleLogicalRangeChange(fitAndOverlay);
 
-    const observer = new ResizeObserver(() => {
-      requestAnimationFrame(fitAndOverlay);
-    });
+    let fitFrame = 0;
+    const scheduleFit = () => {
+      cancelAnimationFrame(fitFrame);
+      fitFrame = requestAnimationFrame(() => {
+        fitFrame = requestAnimationFrame(fitAndOverlay);
+      });
+    };
+    const observer = new ResizeObserver(scheduleFit);
     observer.observe(plot);
-    requestAnimationFrame(fitAndOverlay);
+    scheduleFit();
 
     return () => {
+      cancelAnimationFrame(fitFrame);
       observer.disconnect();
       chart.timeScale().unsubscribeVisibleLogicalRangeChange(fitAndOverlay);
       chart.remove();

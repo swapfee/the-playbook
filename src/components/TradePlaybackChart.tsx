@@ -139,13 +139,19 @@ export default function TradePlaybackChart({ active }: TradePlaybackChartProps) 
 
     chart.timeScale().subscribeVisibleLogicalRangeChange(fitAndOverlay);
 
-    const resizeObserver = new ResizeObserver(() => {
-      requestAnimationFrame(fitAndOverlay);
-    });
+    let fitFrame = 0;
+    const scheduleFit = () => {
+      cancelAnimationFrame(fitFrame);
+      fitFrame = requestAnimationFrame(() => {
+        fitFrame = requestAnimationFrame(fitAndOverlay);
+      });
+    };
+    const resizeObserver = new ResizeObserver(scheduleFit);
     resizeObserver.observe(plot);
-    requestAnimationFrame(fitAndOverlay);
+    scheduleFit();
 
     return () => {
+      cancelAnimationFrame(fitFrame);
       resizeObserver.disconnect();
       chart.timeScale().unsubscribeVisibleLogicalRangeChange(fitAndOverlay);
       chart.remove();
