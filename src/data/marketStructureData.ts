@@ -1,3 +1,4 @@
+import "server-only";
 import type { CandlestickData, SeriesMarker, UTCTimestamp } from "lightweight-charts";
 
 export interface MarketStructureDataset {

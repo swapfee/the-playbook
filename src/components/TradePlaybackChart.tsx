@@ -8,11 +8,12 @@ import {
   type ISeriesApi,
   type Logical,
 } from "lightweight-charts";
-import { XAUUSD_TRADE_DATA, XAUUSD_TRADE_LEVELS } from "../data/xauusdTradeData";
+import type { PresentationChartData } from "../presentation-data";
 import { fitCandleSequenceToPlot, labelReservePx } from "../utils/chartTimeScale";
 
 interface TradePlaybackChartProps {
   active: boolean;
+  dataset: PresentationChartData["tradePlayback"];
 }
 
 interface OverlayGeometry {
@@ -25,7 +26,7 @@ interface OverlayGeometry {
   yExit: number;
 }
 
-export default function TradePlaybackChart({ active }: TradePlaybackChartProps) {
+export default function TradePlaybackChart({ active, dataset }: TradePlaybackChartProps) {
   const plotRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
@@ -42,7 +43,7 @@ export default function TradePlaybackChart({ active }: TradePlaybackChartProps) 
     const host = hostRef.current;
     if (!plot || !host) return;
 
-    const barCount = XAUUSD_TRADE_DATA.length;
+    const barCount = dataset.data.length;
 
     const chart = createChart(host, {
       width: Math.max(plot.clientWidth, 1),
@@ -99,7 +100,7 @@ export default function TradePlaybackChart({ active }: TradePlaybackChartProps) 
         priceRange: { minValue: 3930, maxValue: 3990 },
       }),
     });
-    series.setData(XAUUSD_TRADE_DATA);
+    series.setData(dataset.data);
     chartRef.current = chart;
     seriesRef.current = series;
 
@@ -116,13 +117,11 @@ export default function TradePlaybackChart({ active }: TradePlaybackChartProps) 
         maxBarSpacing: 14,
       });
 
-      const xStart = chart
-        .timeScale()
-        .logicalToCoordinate(XAUUSD_TRADE_LEVELS.entryIndex as Logical);
+      const xStart = chart.timeScale().logicalToCoordinate(dataset.levels.entryIndex as Logical);
       const xEnd = chart.timeScale().logicalToCoordinate((barCount - 1) as Logical);
-      const yStop = series.priceToCoordinate(XAUUSD_TRADE_LEVELS.stopLoss);
-      const yEntry = series.priceToCoordinate(XAUUSD_TRADE_LEVELS.entry);
-      const yExit = series.priceToCoordinate(XAUUSD_TRADE_LEVELS.exit);
+      const yStop = series.priceToCoordinate(dataset.levels.stopLoss);
+      const yEntry = series.priceToCoordinate(dataset.levels.entry);
+      const yExit = series.priceToCoordinate(dataset.levels.exit);
       if (xStart === null || xEnd === null || yStop === null || yEntry === null || yExit === null)
         return;
 

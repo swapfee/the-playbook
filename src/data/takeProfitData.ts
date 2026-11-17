@@ -1,3 +1,4 @@
+import "server-only";
 import type { CandlestickData, UTCTimestamp } from "lightweight-charts";
 
 const START_TIME = 1752019200;
@@ -19,11 +20,7 @@ function toSeries(seeds: OhlcSeed[]): CandlestickData<UTCTimestamp>[] {
   }));
 }
 
-function findTakeProfitIndex(
-  seeds: OhlcSeed[],
-  fromIndex: number,
-  takeProfit: number,
-): number {
+function findTakeProfitIndex(seeds: OhlcSeed[], fromIndex: number, takeProfit: number): number {
   for (let i = fromIndex; i < seeds.length; i += 1) {
     if (seeds[i].low <= takeProfit) return i;
   }

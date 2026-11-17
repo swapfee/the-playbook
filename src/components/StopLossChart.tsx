@@ -8,12 +8,7 @@ import {
   type ISeriesApi,
   type Logical,
 } from "lightweight-charts";
-import {
-  STOP_LOSS_DATA,
-  STOP_LOSS_ENTRY,
-  STOP_LOSS_ENTRY_INDEX,
-  STOP_LOSS_PRICE,
-} from "../data/stopLossData";
+import type { PresentationChartData } from "../presentation-data";
 import { fitCandleSequenceToPlot, labelReservePx } from "../utils/chartTimeScale";
 
 interface OverlayGeometry {
@@ -26,13 +21,12 @@ interface OverlayGeometry {
   yTarget: number;
 }
 
-const PLANNED_TAKE_PROFIT = 3972;
-
 interface StopLossChartProps {
   active?: boolean;
+  dataset: PresentationChartData["stopLoss"];
 }
 
-export default function StopLossChart({ active = true }: StopLossChartProps) {
+export default function StopLossChart({ active = true, dataset }: StopLossChartProps) {
   const plotRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
@@ -49,7 +43,7 @@ export default function StopLossChart({ active = true }: StopLossChartProps) {
     const host = hostRef.current;
     if (!plot || !host) return;
 
-    const barCount = STOP_LOSS_DATA.length;
+    const barCount = dataset.data.length;
 
     const chart = createChart(host, {
       width: Math.max(plot.clientWidth, 1),
@@ -106,7 +100,7 @@ export default function StopLossChart({ active = true }: StopLossChartProps) {
         priceRange: { minValue: 3968, maxValue: 4014 },
       }),
     });
-    series.setData(STOP_LOSS_DATA);
+    series.setData(dataset.data);
     chartRef.current = chart;
     seriesRef.current = series;
 
@@ -123,11 +117,11 @@ export default function StopLossChart({ active = true }: StopLossChartProps) {
         maxBarSpacing: 13,
       });
 
-      const xStart = chart.timeScale().logicalToCoordinate(STOP_LOSS_ENTRY_INDEX as Logical);
+      const xStart = chart.timeScale().logicalToCoordinate(dataset.entryIndex as Logical);
       const xEnd = chart.timeScale().logicalToCoordinate((barCount - 1) as Logical);
-      const yEntry = series.priceToCoordinate(STOP_LOSS_ENTRY);
-      const yStop = series.priceToCoordinate(STOP_LOSS_PRICE);
-      const yTarget = series.priceToCoordinate(PLANNED_TAKE_PROFIT);
+      const yEntry = series.priceToCoordinate(dataset.entry);
+      const yStop = series.priceToCoordinate(dataset.stop);
+      const yTarget = series.priceToCoordinate(dataset.target);
       if (xStart === null || xEnd === null || yEntry === null || yStop === null || yTarget === null)
         return;
 

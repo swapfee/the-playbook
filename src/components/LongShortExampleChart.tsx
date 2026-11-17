@@ -8,13 +8,14 @@ import {
   type ISeriesApi,
   type Logical,
 } from "lightweight-charts";
-import { LONG_BUY_DATASET, SHORT_SELL_DATASET } from "../data/longShortData";
+import type { PresentationChartData } from "../presentation-data";
 import { fitCandleSequenceToPlot, labelReservePx } from "../utils/chartTimeScale";
 
 type TradeDirection = "long" | "short";
 
 interface LongShortExampleChartProps {
   active?: boolean;
+  datasets: PresentationChartData["longShort"];
 }
 
 interface LevelGeometry {
@@ -31,7 +32,10 @@ interface LevelGeometry {
 
 const fmt = (value: number) => value.toLocaleString("en-US", { minimumFractionDigits: 2 });
 
-export default function LongShortExampleChart({ active = true }: LongShortExampleChartProps) {
+export default function LongShortExampleChart({
+  active = true,
+  datasets,
+}: LongShortExampleChartProps) {
   const [direction, setDirection] = useState<TradeDirection>("long");
   const plotRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
@@ -39,7 +43,7 @@ export default function LongShortExampleChart({ active = true }: LongShortExampl
   const fitLockRef = useRef(false);
   const [geometry, setGeometry] = useState<LevelGeometry | null>(null);
 
-  const dataset = direction === "long" ? LONG_BUY_DATASET : SHORT_SELL_DATASET;
+  const dataset = direction === "long" ? datasets.long : datasets.short;
 
   useEffect(() => {
     if (!active) {
@@ -51,7 +55,7 @@ export default function LongShortExampleChart({ active = true }: LongShortExampl
     const host = hostRef.current;
     if (!plot || !host) return;
 
-    const activeDataset = direction === "long" ? LONG_BUY_DATASET : SHORT_SELL_DATASET;
+    const activeDataset = dataset;
     const activeDirection = direction;
 
     const chart = createChart(host, {
@@ -154,13 +158,17 @@ export default function LongShortExampleChart({ active = true }: LongShortExampl
       }
 
       const xStart = chart.timeScale().logicalToCoordinate(activeDataset.entryIndex as Logical);
-      const xEnd = chart
-        .timeScale()
-        .logicalToCoordinate(activeDataset.takeProfitIndex as Logical);
+      const xEnd = chart.timeScale().logicalToCoordinate(activeDataset.takeProfitIndex as Logical);
       const yEntry = seriesApi.priceToCoordinate(activeDataset.entry);
       const yStop = seriesApi.priceToCoordinate(activeDataset.stopLoss);
       const yTarget = seriesApi.priceToCoordinate(activeDataset.takeProfit);
-      if (xStart === null || xEnd === null || yEntry === null || yStop === null || yTarget === null) {
+      if (
+        xStart === null ||
+        xEnd === null ||
+        yEntry === null ||
+        yStop === null ||
+        yTarget === null
+      ) {
         fitLockRef.current = false;
         return;
       }

@@ -8,14 +8,7 @@ import {
   type ISeriesApi,
   type Logical,
 } from "lightweight-charts";
-import {
-  TAKE_PROFIT_DATA,
-  TAKE_PROFIT_ENTRY,
-  TAKE_PROFIT_ENTRY_INDEX,
-  TAKE_PROFIT_STOP,
-  TAKE_PROFIT_TARGET,
-  TAKE_PROFIT_TP_INDEX,
-} from "../data/takeProfitData";
+import type { PresentationChartData } from "../presentation-data";
 import { fitCandleSequenceToPlot, labelReservePx } from "../utils/chartTimeScale";
 
 interface OverlayGeometry {
@@ -30,9 +23,10 @@ interface OverlayGeometry {
 
 interface TakeProfitChartProps {
   active?: boolean;
+  dataset: PresentationChartData["takeProfit"];
 }
 
-export default function TakeProfitChart({ active = true }: TakeProfitChartProps) {
+export default function TakeProfitChart({ active = true, dataset }: TakeProfitChartProps) {
   const plotRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
@@ -49,7 +43,7 @@ export default function TakeProfitChart({ active = true }: TakeProfitChartProps)
     const host = hostRef.current;
     if (!plot || !host) return;
 
-    const barCount = TAKE_PROFIT_DATA.length;
+    const barCount = dataset.data.length;
 
     const chart = createChart(host, {
       width: Math.max(plot.clientWidth, 1),
@@ -106,7 +100,7 @@ export default function TakeProfitChart({ active = true }: TakeProfitChartProps)
         priceRange: { minValue: 3974, maxValue: 4016 },
       }),
     });
-    series.setData(TAKE_PROFIT_DATA);
+    series.setData(dataset.data);
     chartRef.current = chart;
     seriesRef.current = series;
 
@@ -123,11 +117,11 @@ export default function TakeProfitChart({ active = true }: TakeProfitChartProps)
         maxBarSpacing: 13,
       });
 
-      const xStart = chart.timeScale().logicalToCoordinate(TAKE_PROFIT_ENTRY_INDEX as Logical);
-      const xEnd = chart.timeScale().logicalToCoordinate(TAKE_PROFIT_TP_INDEX as Logical);
-      const yEntry = series.priceToCoordinate(TAKE_PROFIT_ENTRY);
-      const yStop = series.priceToCoordinate(TAKE_PROFIT_STOP);
-      const yTarget = series.priceToCoordinate(TAKE_PROFIT_TARGET);
+      const xStart = chart.timeScale().logicalToCoordinate(dataset.entryIndex as Logical);
+      const xEnd = chart.timeScale().logicalToCoordinate(dataset.targetIndex as Logical);
+      const yEntry = series.priceToCoordinate(dataset.entry);
+      const yStop = series.priceToCoordinate(dataset.stop);
+      const yTarget = series.priceToCoordinate(dataset.target);
       if (xStart === null || xEnd === null || yEntry === null || yStop === null || yTarget === null)
         return;
 

@@ -7,14 +7,13 @@ import {
   type ISeriesApi,
   type Logical,
 } from "lightweight-charts";
-import {
-  datasetForMode,
-  type StructureExampleMode,
-} from "../data/retracementReversalData";
+import type { PresentationChartData } from "../presentation-data";
+import type { StructureExampleMode } from "../data/retracementReversalData";
 import { fitCandleSequenceToPlot, labelReservePx } from "../utils/chartTimeScale";
 
 interface RetracementReversalChartProps {
   active?: boolean;
+  datasets: PresentationChartData["retracementReversal"];
 }
 
 interface OverlayGeometry {
@@ -29,14 +28,17 @@ interface OverlayGeometry {
   mode: StructureExampleMode;
 }
 
-export default function RetracementReversalChart({ active = true }: RetracementReversalChartProps) {
+export default function RetracementReversalChart({
+  active = true,
+  datasets,
+}: RetracementReversalChartProps) {
   const [mode, setMode] = useState<StructureExampleMode>("retracement");
   const plotRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const seriesRef = useRef<ISeriesApi<"Candlestick"> | null>(null);
   const [geometry, setGeometry] = useState<OverlayGeometry | null>(null);
 
-  const dataset = datasetForMode(mode);
+  const dataset = mode === "retracement" ? datasets.retracement : datasets.reversal;
 
   useEffect(() => {
     if (!active) {
@@ -48,7 +50,7 @@ export default function RetracementReversalChart({ active = true }: RetracementR
     const host = hostRef.current;
     if (!plot || !host) return;
 
-    const activeDataset = datasetForMode(mode);
+    const activeDataset = dataset;
     const activeMode = mode;
 
     const chart = createChart(host, {
@@ -137,9 +139,7 @@ export default function RetracementReversalChart({ active = true }: RetracementR
       const x0 = chart
         .timeScale()
         .logicalToCoordinate(activeDataset.highlightStartIndex as Logical);
-      const x1 = chart
-        .timeScale()
-        .logicalToCoordinate(activeDataset.highlightEndIndex as Logical);
+      const x1 = chart.timeScale().logicalToCoordinate(activeDataset.highlightEndIndex as Logical);
       const yReference = seriesApi.priceToCoordinate(activeDataset.referenceHigherLow);
 
       let yHighlightTop: number | null = null;

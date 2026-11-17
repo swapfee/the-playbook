@@ -1,0 +1,188 @@
+import "server-only";
+
+import type { BranchedMenuItem } from "./components/BranchedMenu";
+import {
+  BEARISH_STRUCTURE,
+  BULLISH_STRUCTURE,
+  type MarketStructureDataset,
+} from "./data/marketStructureData";
+import {
+  LONG_BUY_DATASET,
+  SHORT_SELL_DATASET,
+  type DirectionTradeDataset,
+} from "./data/longShortData";
+import {
+  RETRACEMENT_DATASET,
+  REVERSAL_DATASET,
+  type StructureExampleDataset,
+} from "./data/retracementReversalData";
+import {
+  STOP_LOSS_DATA,
+  STOP_LOSS_ENTRY,
+  STOP_LOSS_ENTRY_INDEX,
+  STOP_LOSS_PRICE,
+} from "./data/stopLossData";
+import {
+  TAKE_PROFIT_DATA,
+  TAKE_PROFIT_ENTRY,
+  TAKE_PROFIT_ENTRY_INDEX,
+  TAKE_PROFIT_STOP,
+  TAKE_PROFIT_TARGET,
+  TAKE_PROFIT_TP_INDEX,
+} from "./data/takeProfitData";
+import { XAUUSD_TRADE_DATA, XAUUSD_TRADE_LEVELS } from "./data/xauusdTradeData";
+import { presentationCopy } from "./presentation-copy";
+
+const unavailable = (
+  value: string,
+  label: string,
+): NonNullable<BranchedMenuItem["children"]>[number] => ({
+  value,
+  label,
+  disabled: true,
+  status: "Unavailable",
+});
+
+export const presentationMenuItems: BranchedMenuItem[] = [
+  {
+    label: "01 — Foundations",
+    children: [
+      { value: "what-is-trading", label: "What Is Trading?", slideId: "what-is-trading" },
+      { value: "how-a-trade-works", label: "How a Trade Works", slideId: "how-a-trade-works" },
+      {
+        value: "three-ways-to-analyze-a-market",
+        label: "Three Ways to Analyze a Market",
+        slideId: "three-ways-to-analyze-a-market",
+      },
+    ],
+  },
+  {
+    label: "02 — Trading Terminology",
+    children: [
+      { value: "bullish-bearish", label: "Bullish & Bearish", slideId: "bullish-bearish" },
+      { value: "long-short", label: "Long & Short", slideId: "long-short" },
+      { value: "bid-ask", label: "Bid & Ask", slideId: "bid-ask" },
+      { value: "understanding-spread", label: "Spread", slideId: "spread" },
+      { value: "understanding-lot-size", label: "Lot Size", slideId: "lot-size" },
+      {
+        value: "lot-size-comparisons",
+        label: "Lot Size (Continued)",
+        slideId: "lot-size-continued",
+      },
+      { value: "stop-loss", label: "Stop Loss", slideId: "stop-loss" },
+      { value: "take-profit", label: "Take Profit", slideId: "take-profit" },
+      { value: "leverage", label: "Leverage", slideId: "leverage" },
+      { value: "margin", label: "Margin", slideId: "margin" },
+      {
+        value: "retracement-reversal",
+        label: "Retracement & Reversal",
+        slideId: "retracement-reversal",
+      },
+    ],
+  },
+  {
+    label: "03 — Fundamentals",
+    children: [
+      {
+        value: "why-fundamentals-matter",
+        label: "Why Fundamentals Matter",
+        slideId: "why-fundamentals-matter",
+      },
+      {
+        value: "gdp-gross-domestic-product",
+        label: "GDP (Gross Domestic Product)",
+        slideId: "gdp-gross-domestic-product",
+      },
+      { value: "inflation", label: "Inflation", slideId: "inflation" },
+      {
+        value: "fomc-monetary-policy-interest-rates",
+        label: "FOMC: Monetary Policy & Interest Rates",
+        slideId: "fomc-monetary-policy-interest-rates",
+      },
+      {
+        value: "nonfarm-payrolls-nfp",
+        label: "Nonfarm Payrolls (NFP)",
+        slideId: "nonfarm-payrolls-nfp",
+      },
+      {
+        value: "consumer-price-index-cpi",
+        label: "Consumer Price Index (CPI)",
+        slideId: "consumer-price-index-cpi",
+      },
+      { value: "where-to-find-news", label: "Where to Find News", slideId: "where-to-find-news" },
+    ],
+  },
+  {
+    label: "04 — Top Down Analysis",
+    children: [
+      unavailable("reading-market-direction", "Reading Market Direction"),
+      unavailable("support-resistance", "Support & Resistance"),
+      unavailable("breakout", "Breakout"),
+      unavailable("retest", "Retest"),
+      unavailable("continuation", "Continuation"),
+    ],
+  },
+  {
+    label: "05 — Planning & Execution",
+    children: [{ value: "planning-execution-coming-soon", label: "Coming soon", disabled: true }],
+  },
+  {
+    label: "06 — Risk & Discipline",
+    children: [{ value: "risk-discipline-coming-soon", label: "Coming soon", disabled: true }],
+  },
+  {
+    label: "07 — Trading in Practice",
+    children: [{ value: "trading-practice-coming-soon", label: "Coming soon", disabled: true }],
+  },
+];
+
+export const presentationChartData = {
+  marketStructure: { bullish: BULLISH_STRUCTURE, bearish: BEARISH_STRUCTURE },
+  longShort: { long: LONG_BUY_DATASET, short: SHORT_SELL_DATASET },
+  tradePlayback: { data: XAUUSD_TRADE_DATA, levels: XAUUSD_TRADE_LEVELS },
+  stopLoss: {
+    data: STOP_LOSS_DATA,
+    entry: STOP_LOSS_ENTRY,
+    entryIndex: STOP_LOSS_ENTRY_INDEX,
+    stop: STOP_LOSS_PRICE,
+    target: 3972,
+  },
+  takeProfit: {
+    data: TAKE_PROFIT_DATA,
+    entry: TAKE_PROFIT_ENTRY,
+    entryIndex: TAKE_PROFIT_ENTRY_INDEX,
+    stop: TAKE_PROFIT_STOP,
+    target: TAKE_PROFIT_TARGET,
+    targetIndex: TAKE_PROFIT_TP_INDEX,
+  },
+  retracementReversal: { retracement: RETRACEMENT_DATASET, reversal: REVERSAL_DATASET },
+} satisfies {
+  marketStructure: { bullish: MarketStructureDataset; bearish: MarketStructureDataset };
+  longShort: { long: DirectionTradeDataset; short: DirectionTradeDataset };
+  tradePlayback: {
+    data: typeof XAUUSD_TRADE_DATA;
+    levels: typeof XAUUSD_TRADE_LEVELS;
+  };
+  stopLoss: {
+    data: typeof STOP_LOSS_DATA;
+    entry: number;
+    entryIndex: number;
+    stop: number;
+    target: number;
+  };
+  takeProfit: {
+    data: typeof TAKE_PROFIT_DATA;
+    entry: number;
+    entryIndex: number;
+    stop: number;
+    target: number;
+    targetIndex: number;
+  };
+  retracementReversal: {
+    retracement: StructureExampleDataset;
+    reversal: StructureExampleDataset;
+  };
+};
+
+export type PresentationCopy = typeof presentationCopy;
+export type PresentationChartData = typeof presentationChartData;

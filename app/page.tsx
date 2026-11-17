@@ -1,9 +1,20 @@
-"use client";
+import { requireActiveMember } from "../lib/auth/access";
+import { presentationChartData, presentationMenuItems } from "../src/presentation-data";
+import { presentationCopy } from "../src/presentation-copy";
+import PresentationLoader from "./PresentationLoader";
 
-import dynamic from "next/dynamic";
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
-const Presentation = dynamic(() => import("../src/App"), { ssr: false });
+export default async function HomePage() {
+  const { user } = await requireActiveMember();
 
-export default function HomePage() {
-  return <Presentation />;
+  return (
+    <PresentationLoader
+      email={user.email ?? ""}
+      copy={presentationCopy}
+      menuItems={presentationMenuItems}
+      chartData={presentationChartData}
+    />
+  );
 }

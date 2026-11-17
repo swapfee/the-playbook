@@ -1,3 +1,4 @@
+import "server-only";
 import type { CandlestickData, UTCTimestamp } from "lightweight-charts";
 
 const START_TIME = 1752883200;
@@ -126,8 +127,7 @@ export const RETRACEMENT_DATASET: StructureExampleDataset = {
   referenceHigherLow: REFERENCE_HIGHER_LOW,
   highlightStartIndex: RETRACEMENT_HIGH_INDEX,
   highlightEndIndex: RETRACEMENT_LOW_INDEX,
-  caption:
-    "Price pulls back, holds above the previous higher low, and continues to a new high.",
+  caption: "Price pulls back, holds above the previous higher low, and continues to a new high.",
   ariaSummary:
     "Simulated bullish XAUUSD trend with a visible retracement that holds above 3,990 and resumes upward.",
   scalePadding: { min: 3968, max: 4040 },

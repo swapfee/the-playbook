@@ -1,3 +1,4 @@
+import "server-only";
 import type { CandlestickData, UTCTimestamp } from "lightweight-charts";
 
 const START_TIME = 1735689600;
