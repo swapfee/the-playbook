@@ -1,9 +1,16 @@
 import { redirect } from "next/navigation";
-import Link from "next/link";
 import { setInitialPasswordAction } from "../../../lib/auth/actions";
 import { createClient } from "../../../lib/supabase/server";
+import AuthCardFrame from "../auth-card-frame";
+import NewPasswordForm from "../new-password-form";
 
 export const dynamic = "force-dynamic";
+
+const errors: Record<string, string> = {
+  password: "Passwords must match and contain at least 12 characters.",
+  weak: "That password is too weak or has appeared in a data breach. Try a longer, more unique one.",
+  expired: "Your invitation session expired. Request a new link and try again.",
+};
 
 export default async function SetupPasswordPage({
   searchParams,
@@ -19,51 +26,18 @@ export default async function SetupPasswordPage({
   const params = await searchParams;
 
   return (
-    <main className="auth-shell">
-      <section className="auth-card" aria-labelledby="auth-title">
-        <Link className="auth-brand" href="/auth/login">
-          THE PLAYBOOK
-        </Link>
-        <p className="auth-eyebrow">INVITATION ACCEPTED</p>
-        <h1 id="auth-title">Create your password</h1>
-        <p className="auth-description">Choose a password with at least 12 characters.</p>
-        {params.error ? (
-          <p className="auth-error" role="alert">
-            {params.error === "password"
-              ? "Passwords must match and contain at least 12 characters."
-              : params.error === "weak"
-                ? "That password is too weak or has appeared in a data breach. Try a longer, more unique one."
-                : params.error === "expired"
-                  ? "Your invitation session expired. Request a new link and try again."
-                  : "We couldn’t update your password. Request a new link and try again."}
-          </p>
-        ) : null}
-        <form className="auth-form" action={setInitialPasswordAction}>
-          <label htmlFor="password">New password</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="new-password"
-            minLength={12}
-            maxLength={72}
-            required
-          />
-          <label htmlFor="confirmPassword">Confirm password</label>
-          <input
-            id="confirmPassword"
-            name="confirmPassword"
-            type="password"
-            autoComplete="new-password"
-            minLength={12}
-            maxLength={72}
-            required
-          />
-          <button className="auth-submit" type="submit">
-            Set password
-          </button>
-        </form>
-      </section>
-    </main>
+    <AuthCardFrame
+      eyebrow="INVITATION ACCEPTED"
+      title="Create your password"
+      description="Choose a password with at least 12 characters to finish setting up your account."
+      footer="You'll use this password with your invitation email to sign in."
+    >
+      {params.error ? (
+        <p className="auth-error" role="alert">
+          {errors[params.error] ?? "We couldn’t update your password. Request a new link and try again."}
+        </p>
+      ) : null}
+      <NewPasswordForm action={setInitialPasswordAction} submitLabel="Set password" />
+    </AuthCardFrame>
   );
 }
