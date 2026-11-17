@@ -31,7 +31,11 @@ export default async function SetupPasswordPage({
           <p className="auth-error" role="alert">
             {params.error === "password"
               ? "Passwords must match and contain at least 12 characters."
-              : "We couldn’t update your password. Request a new link and try again."}
+              : params.error === "weak"
+                ? "That password is too weak or has appeared in a data breach. Try a longer, more unique one."
+                : params.error === "expired"
+                  ? "Your invitation session expired. Request a new link and try again."
+                  : "We couldn’t update your password. Request a new link and try again."}
           </p>
         ) : null}
         <form className="auth-form" action={setInitialPasswordAction}>

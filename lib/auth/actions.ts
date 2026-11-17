@@ -145,9 +145,20 @@ export async function setInitialPasswordAction(formData: FormData) {
   if (!password) redirect("/auth/setup-password?error=password");
 
   const { error } = await supabase.auth.updateUser({ password });
-  if (error) redirect("/auth/setup-password?error=unavailable");
+  if (error && error.code !== "same_password") {
+  console.error("[auth] initial password update failed:", error.code ?? error.status);
+  redirect(`/auth/setup-password?error=${passwordErrorReason(error.code)}`);
+  }
   await redirectToMembership(supabase, user.id);
-}
+  }
+  
+  function passwordErrorReason(code: string | undefined) {
+  if (code === "weak_password") return "weak";
+  if (code === "reauthentication_needed" || code === "session_expired" || code === "session_not_found") {
+  return "expired";
+  }
+  return "unavailable";
+  }
 
 export async function resetPasswordAction(formData: FormData) {
   const supabase = await createClient();
