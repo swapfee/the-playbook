@@ -4,10 +4,9 @@ import "../src/index.css";
 export const metadata: Metadata = {
   title: "The Playbook",
   description:
-    "A trading education presentation covering market structure, trading terminology, and fundamentals.",
+    "A trading presentation introduces core foundations, analysis, and execution, sharing practical lessons for learners looking to apply trading knowledge.",
   robots: {
     index: false,
-    follow: false,
   },
 };
 
