@@ -1995,6 +1995,21 @@
   padding: 88px 20px 32px;
 }
 
+.auth-card-tilt {
+  width: min(100%, 420px);
+  transform: perspective(1200px) rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg));
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-card-tilt {
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
 .auth-card {
   width: min(100%, 420px);
   padding: clamp(26px, 6vw, 40px);

@@ -7,9 +7,11 @@ export default async function AuthErrorPage({
 }) {
   const params = await searchParams;
   const message =
-    params.reason === "expired"
-      ? "This link has expired or has already been used. Request a fresh link to continue."
-      : "This link is invalid or has already been used. Request a fresh link to continue.";
+    params.reason === "missing"
+      ? "This link did not include the verification information needed to continue. Ask your administrator to send a new invitation."
+      : params.reason === "expired"
+        ? "This link has expired. Request a fresh link to continue."
+        : "This link is invalid or has already been used. Request a fresh link to continue.";
 
   return (
     <main className="auth-shell">

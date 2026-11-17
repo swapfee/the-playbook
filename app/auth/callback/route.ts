@@ -2,32 +2,47 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "../../../lib/supabase/server";
 import { safeAuthDestination } from "../../../lib/auth/redirects";
 
+function getFailureReason(error?: { code?: string | null; message?: string | null }) {
+  const details = `${error?.code ?? ""} ${error?.message ?? ""}`.toLowerCase();
+  return details.includes("expired") ? "expired" : "invalid";
+}
+
+function redirectToError(request: NextRequest, reason: string) {
+  return NextResponse.redirect(new URL(`/auth/error?reason=${reason}`, request.url));
+}
+
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
+  const type = searchParams.get("type");
+  const code = searchParams.get("code");
+  const tokenHash = searchParams.get("token_hash");
   const errorCode = searchParams.get("error_code") ?? searchParams.get("error");
-  const safeError = errorCode?.includes("expired") ? "expired" : "invalid";
+
   if (errorCode) {
-    return NextResponse.redirect(new URL(`/auth/error?reason=${safeError}`, request.url));
+    const errorDescription = searchParams.get("error_description");
+    return redirectToError(
+      request,
+      getFailureReason({ code: errorCode, message: errorDescription }),
+    );
   }
 
-  const type = searchParams.get("type");
+  if (!code && !tokenHash) return redirectToError(request, "missing");
+  if (!code && type !== "invite" && type !== "recovery") {
+    return redirectToError(request, "invalid");
+  }
+
   const fallback =
     type === "invite" ? "/auth/setup-password" : type === "recovery" ? "/auth/reset-password" : "/";
   const destination = safeAuthDestination(searchParams.get("next"), fallback);
-  const code = searchParams.get("code");
-  const tokenHash = searchParams.get("token_hash");
   const supabase = await createClient();
 
-  if (code) {
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(new URL(destination, request.url));
-  } else if (tokenHash && (type === "invite" || type === "recovery")) {
-    const { error } = await supabase.auth.verifyOtp({
-      token_hash: tokenHash,
-      type,
-    });
-    if (!error) return NextResponse.redirect(new URL(destination, request.url));
-  }
+  const { error } = code
+    ? await supabase.auth.exchangeCodeForSession(code)
+    : await supabase.auth.verifyOtp({
+        token_hash: tokenHash!,
+        type: type as "invite" | "recovery",
+      });
 
-  return NextResponse.redirect(new URL("/auth/error?reason=expired", request.url));
+  if (error) return redirectToError(request, getFailureReason(error));
+  return NextResponse.redirect(new URL(destination, request.url));
 }
