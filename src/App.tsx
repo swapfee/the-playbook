@@ -7,6 +7,7 @@ import BranchedMenu, {
   type BranchedMenuChild,
   type BranchedMenuItem,
 } from "./components/BranchedMenu";
+import LogOutIcon from "./components/LogOutIcon";
 import MarketStructureChart from "./components/MarketStructureChart";
 import PresentationGlow from "./components/PresentationGlow";
 import StopLossChart from "./components/StopLossChart";
@@ -46,7 +47,6 @@ export type AppProps = {
   copy: PresentationCopy;
   menuItems: BranchedMenuItem[];
   chartData: PresentationChartData;
-  email: string;
 };
 
 function AnimatedWords({ words, startDelay }: { words: readonly string[]; startDelay: number }) {
@@ -60,7 +60,7 @@ function AnimatedWords({ words, startDelay }: { words: readonly string[]; startD
   ));
 }
 
-export default function App({ copy, menuItems, chartData, email }: AppProps) {
+export default function App({ copy, menuItems, chartData }: AppProps) {
   const [slide, setSlide] = useState<SlideId>("cover");
   const [lastLesson, setLastLesson] = useState<SlideId | "">("");
   const stageRef = useRef<HTMLDivElement>(null);
@@ -129,14 +129,12 @@ export default function App({ copy, menuItems, chartData, email }: AppProps) {
         aria-label={`Slide ${slideIndex + 1} of ${SLIDE_ORDER.length}`}
       >
         <PresentationGlow containerRef={stageRef} />
-        <div className="presentation-account">
-          <span className="presentation-account__email">{email}</span>
-          <form action={signOutAction}>
-            <button className="presentation-account__signout" type="submit">
-              Sign out
-            </button>
-          </form>
-        </div>
+        <form className="presentation-account" action={signOutAction}>
+          <button className="presentation-account__signout" type="submit">
+            <LogOutIcon size={18} />
+            <span>Sign out</span>
+          </button>
+        </form>
 
         <section
           className={`slide cover-slide ${slide === "cover" ? "slide--active" : ""}`}

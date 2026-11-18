@@ -185,7 +185,7 @@
   font-size: clamp(10px, 0.72vw, 13px);
   font-weight: 500;
   letter-spacing: 0.12em;
-  align-self: flex-end;
+  align-self: flex-start;
 }
 
 .cover-content {
@@ -1856,34 +1856,29 @@
 .presentation-account {
   position: absolute;
   top: max(16px, env(safe-area-inset-top, 0px));
-  left: clamp(16px, 3vw, 48px);
+  right: max(16px, env(safe-area-inset-right, 0px), 2vw);
   z-index: 3;
-  display: flex;
-  max-width: 46vw;
-  align-items: center;
-  gap: 12px;
-  color: rgb(255 255 255 / 0.55);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-}
-
-.presentation-account__email {
-  overflow: hidden;
-  max-width: min(28vw, 260px);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  margin: 0;
 }
 
 .presentation-account__signout {
-  min-height: 36px;
-  padding: 6px 2px;
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
   border: 0;
+  border-radius: 8px;
   background: transparent;
-  color: inherit;
+  color: rgb(255 255 255 / 0.55);
   font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
   cursor: pointer;
+  transition: color 0.2s ease;
 }
 
 .presentation-account__signout:hover,
@@ -1892,8 +1887,28 @@
 }
 
 .presentation-account__signout:focus-visible {
-  outline: 1px solid rgb(255 255 255 / 0.7);
-  outline-offset: 4px;
+  outline: 2px solid rgb(255 255 255 / 0.8);
+  outline-offset: 2px;
+}
+
+.presentation-account__signout svg {
+  flex: none;
+}
+
+.logout-icon__arrow {
+  transition: transform 0.3s ease-in-out;
+}
+
+.presentation-account__signout:hover .logout-icon__arrow,
+.presentation-account__signout:focus-visible .logout-icon__arrow {
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presentation-account__signout,
+  .logout-icon__arrow {
+    transition: none;
+  }
 }
 
 .auth-shell {
@@ -2274,14 +2289,11 @@
 
 @media (max-width: 480px) {
   .presentation-account {
-    left: 14px;
-    max-width: 45vw;
-    gap: 6px;
-    font-size: 10px;
+    right: max(8px, env(safe-area-inset-right, 0px));
   }
 
-  .presentation-account__email {
-    max-width: 24vw;
+  .presentation-account__signout {
+    padding: 0 10px;
   }
 
   .auth-card {
