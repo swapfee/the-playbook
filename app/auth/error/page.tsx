@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AuthCardFrame from "../auth-card-frame";
 
 export default async function AuthErrorPage({
   searchParams,
@@ -14,25 +15,15 @@ export default async function AuthErrorPage({
         : "This link is invalid or has already been used. Request a fresh link to continue.";
 
   return (
-    <main className="auth-shell">
-      <section className="auth-card" aria-labelledby="auth-title">
-        <Link className="auth-brand" href="/auth/login">
-          THE PLAYBOOK
+    <AuthCardFrame eyebrow="SECURE ACCESS" title="Link unavailable" description={message}>
+      <Link className="auth-submit auth-submit--link" href="/auth/login">
+        Return to sign in
+      </Link>
+      <div className="auth-links">
+        <Link className="auth-secondary-link" href="/auth/forgot-password">
+          Request a password reset
         </Link>
-        <p className="auth-eyebrow">SECURE ACCESS</p>
-        <h1 id="auth-title">Link unavailable</h1>
-        <p className="auth-description" role="alert">
-          {message}
-        </p>
-        <Link className="auth-submit auth-submit--link" href="/auth/login">
-          Return to sign in
-        </Link>
-        <div className="auth-links">
-          <Link className="auth-secondary-link" href="/auth/forgot-password">
-            Request a password reset
-          </Link>
-        </div>
-      </section>
-    </main>
+      </div>
+    </AuthCardFrame>
   );
 }
