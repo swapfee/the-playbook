@@ -78,6 +78,28 @@
   }
 }
 
+*,
+*::before,
+*::after {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+:where(input, textarea, select, [contenteditable]:not([contenteditable="false"])) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+::selection {
+  background: transparent;
+  color: inherit;
+}
+
+:where(input, textarea, select, [contenteditable]:not([contenteditable="false"]))::selection {
+  background: rgb(255 255 255 / 0.2);
+  color: inherit;
+}
+
 .presentation-shell {
   width: 100%;
   min-height: 100dvh;
@@ -94,23 +116,6 @@
   :where(input, textarea, select, [contenteditable]:not([contenteditable="false"])) {
   -webkit-user-select: text;
   user-select: text;
-}
-
-.presentation-shell
-  :where(.select-text, .select-all, [class*="select-text"], [class*="select-all"]) {
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-.presentation-shell *::selection {
-  background: transparent;
-  color: inherit;
-}
-
-.presentation-shell
-  :where(input, textarea, select, [contenteditable]:not([contenteditable="false"]))::selection {
-  background: rgb(255 255 255 / 0.2);
-  color: inherit;
 }
 
 .presentation-stage {
@@ -1938,8 +1943,6 @@
   background: #000;
   color: #f4f4f3;
   font-family: Raleway, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  -webkit-user-select: text;
-  user-select: text;
 }
 
 .auth-shell::before {
