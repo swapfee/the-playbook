@@ -172,20 +172,10 @@
   box-sizing: border-box;
 }
 
-.presenter,
 .cover-content,
 .begin-control {
   position: relative;
   z-index: 1;
-}
-
-.presenter {
-  margin: 0;
-  color: rgb(255 255 255 / 0.58);
-  font-size: clamp(10px, 0.72vw, 13px);
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  align-self: flex-start;
 }
 
 .cover-content {
@@ -1895,18 +1885,8 @@
   flex: none;
 }
 
-.logout-icon__arrow {
-  transition: transform 0.3s ease-in-out;
-}
-
-.presentation-account__signout:hover .logout-icon__arrow,
-.presentation-account__signout:focus-visible .logout-icon__arrow {
-  transform: translateX(2px);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .presentation-account__signout,
-  .logout-icon__arrow {
+  .presentation-account__signout {
     transition: none;
   }
 }

@@ -7,7 +7,8 @@ import BranchedMenu, {
   type BranchedMenuChild,
   type BranchedMenuItem,
 } from "./components/BranchedMenu";
-import LogOutIcon from "./components/LogOutIcon";
+import { AnimateIcon } from "@/components/animate-ui/icons/icon";
+import { LogOut } from "@/components/ui/icons-log-out";
 import MarketStructureChart from "./components/MarketStructureChart";
 import PresentationGlow from "./components/PresentationGlow";
 import StopLossChart from "./components/StopLossChart";
@@ -130,18 +131,18 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
       >
         <PresentationGlow containerRef={stageRef} />
         <form className="presentation-account" action={signOutAction}>
-          <button className="presentation-account__signout" type="submit">
-            <LogOutIcon size={18} />
-            <span>Sign out</span>
-          </button>
+          <AnimateIcon animateOnHover asChild>
+            <button className="presentation-account__signout" type="submit">
+              <LogOut size={18} aria-hidden="true" />
+              <span>Sign out</span>
+            </button>
+          </AnimateIcon>
         </form>
 
         <section
           className={`slide cover-slide ${slide === "cover" ? "slide--active" : ""}`}
           aria-hidden={slide !== "cover"}
         >
-          <p className="presenter">{copy.text[0]}</p>
-
           <div className="cover-content">
             <h1 className="cover-title">
               <span>
