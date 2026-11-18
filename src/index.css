@@ -1378,6 +1378,7 @@
 
 .stop-loss-example {
   min-width: 0;
+  max-width: 900px;
 }
 
 .stop-loss-chart__heading {
@@ -1404,7 +1405,10 @@
 .stop-loss-chart__plot {
   position: relative;
   width: 100%;
-  height: clamp(240px, min(34vh, 50vw), 410px);
+  height: auto;
+  aspect-ratio: 900 / 420;
+  min-height: 240px;
+  max-height: min(420px, 54vh);
   overflow: hidden;
   background: #1f2024;
 }
@@ -1603,10 +1607,6 @@
     height: clamp(220px, 24vh, 320px);
   }
 
-  .stop-loss-chart__plot {
-    height: clamp(270px, 32vh, 420px);
-  }
-
   .quote-example,
   .lot-size-example,
   .lot-size-continued-example {
@@ -1687,9 +1687,12 @@
 
 @media (min-width: 960px) and (max-height: 760px) {
   .trade-chart__plot,
-  .market-structure-chart__canvas,
-  .stop-loss-chart__plot {
+  .market-structure-chart__canvas {
     height: clamp(200px, 24vh, 360px);
+  }
+
+  .stop-loss-chart__plot {
+    max-height: min(420px, 46vh);
   }
 
   .trade-level-chart__plot {
