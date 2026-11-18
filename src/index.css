@@ -2215,81 +2215,15 @@
   line-height: 1.5;
 }
 
-.auth-submit:disabled {
-  border-color: rgb(255 255 255 / 0.12);
-  background: rgb(255 255 255 / 0.1);
-  color: rgb(255 255 255 / 0.4);
-  cursor: not-allowed;
-  transform: none;
+.auth-error {
+  animation: auth-error-in 180ms ease-out;
 }
 
-.auth-requirements {
-  position: absolute;
-  top: calc(100% + 12px);
-  right: 0;
-  left: 0;
-  z-index: 20;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  background: rgb(15 15 15 / 0.88);
-  backdrop-filter: blur(12px);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(12px);
-  transition: opacity 200ms ease, transform 200ms ease;
-}
-
-.auth-requirements[data-visible="true"] {
-  padding: 16px 20px;
-  border-color: rgb(255 255 255 / 0.13);
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.auth-requirements-title {
-  margin: 0 0 10px;
-  color: rgb(255 255 255 / 0.62);
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.auth-requirements ul {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.auth-requirement {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: rgb(255 255 255 / 0.62);
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.auth-requirement svg {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: rgb(255 255 255 / 0.4);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.5;
-}
-
-.auth-requirement[data-met="true"] {
-  color: #f4f4f3;
-}
-
-.auth-requirement[data-met="true"] svg {
-  stroke: #f4f4f3;
+@keyframes auth-error-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }
 
 @media (max-width: 480px) {

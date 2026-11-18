@@ -26,14 +26,18 @@ export default async function ResetPasswordPage({
       description="Use at least 12 characters for your new password."
       footer="Access is by invitation only. Contact your administrator if you need help."
     >
-      {params.error ? (
-        <p className="auth-error" role="alert">
-          {params.error === "password"
-            ? "Passwords must match and contain at least 12 characters."
-            : "We couldn’t update your password. Request a new link and try again."}
-        </p>
-      ) : null}
-      <NewPasswordForm action={resetPasswordAction} submitLabel="Update password" />
+      <NewPasswordForm
+        key={params.error ?? "none"}
+        action={resetPasswordAction}
+        submitLabel="Update password"
+        serverError={
+          params.error
+            ? params.error === "password"
+              ? "Passwords must match and contain at least 12 characters."
+              : "We couldn’t update your password. Request a new link and try again."
+            : undefined
+        }
+      />
     </AuthCardFrame>
   );
 }

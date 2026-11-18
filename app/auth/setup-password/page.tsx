@@ -32,12 +32,16 @@ export default async function SetupPasswordPage({
       description="Choose a password with at least 12 characters to finish setting up your account."
       footer="You'll use this password with your invitation email to sign in."
     >
-      {params.error ? (
-        <p className="auth-error" role="alert">
-          {errors[params.error] ?? "We couldn’t update your password. Request a new link and try again."}
-        </p>
-      ) : null}
-      <NewPasswordForm action={setInitialPasswordAction} submitLabel="Set password" />
+      <NewPasswordForm
+        key={params.error ?? "none"}
+        action={setInitialPasswordAction}
+        submitLabel="Set password"
+        serverError={
+          params.error
+            ? (errors[params.error] ?? "We couldn’t update your password. Request a new link and try again.")
+            : undefined
+        }
+      />
     </AuthCardFrame>
   );
 }

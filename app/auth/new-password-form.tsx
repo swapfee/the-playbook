@@ -8,6 +8,7 @@ const MAX_LENGTH = 72;
 type NewPasswordFormProps = {
   action: (formData: FormData) => void | Promise<void>;
   submitLabel: string;
+  serverError?: string;
 };
 
 function LockIcon() {
@@ -25,14 +26,12 @@ function PasswordField({
   placeholder,
   value,
   onChange,
-  onFocus,
 }: {
   id: string;
   label: string;
   placeholder: string;
   value: string;
   onChange: (value: string) => void;
-  onFocus: () => void;
 }) {
   const [visible, setVisible] = useState(false);
 
@@ -50,8 +49,6 @@ function PasswordField({
           maxLength={MAX_LENGTH}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          onFocus={onFocus}
-          required
         />
         <button
           className="auth-password-toggle"
@@ -77,74 +74,62 @@ function PasswordField({
   );
 }
 
-function Requirement({ met, children }: { met: boolean; children: React.ReactNode }) {
-  return (
-    <li className="auth-requirement" data-met={met}>
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        {met ? (
-          <path d="m5 12.5 4.5 4.5L19 7.5" />
-        ) : (
-          <circle cx="12" cy="12" r="6.5" />
-        )}
-      </svg>
-      <span>{children}</span>
-      <span className="sr-only">{met ? "met" : "not met yet"}</span>
-    </li>
-  );
+function requirementError(password: string, confirmation: string) {
+  if (password.length < MIN_LENGTH) {
+    return `Password doesn’t meet the requirements. Use at least ${MIN_LENGTH} characters.`;
+  }
+  if (password !== confirmation) {
+    return "Passwords don’t match. Re-enter the same password in both fields.";
+  }
+  return null;
 }
 
-export default function NewPasswordForm({ action, submitLabel }: NewPasswordFormProps) {
+export default function NewPasswordForm({ action, submitLabel, serverError }: NewPasswordFormProps) {
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
-  const [touched, setTouched] = useState(false);
-
-  const longEnough = password.length >= MIN_LENGTH;
-  const matches = confirmation.length > 0 && password === confirmation;
-  const valid = longEnough && matches;
-  const showRequirements = touched && !valid;
+  const [error, setError] = useState<string | null>(serverError ?? null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    if (!valid) {
+    const message = requirementError(password, confirmation);
+    if (message) {
       event.preventDefault();
-      setTouched(true);
+      setError(message);
     }
   }
 
   return (
     <>
+      {error ? (
+        <p className="auth-error" role="alert">
+          {error}
+        </p>
+      ) : null}
       <form className="auth-form" action={action} onSubmit={handleSubmit} noValidate>
         <PasswordField
           id="password"
           label="New password"
           placeholder="At least 12 characters"
           value={password}
-          onChange={setPassword}
-          onFocus={() => setTouched(true)}
+          onChange={(value) => {
+            setPassword(value);
+            setError(null);
+          }}
         />
         <PasswordField
           id="confirmPassword"
           label="Confirm password"
           placeholder="Re-enter your password"
           value={confirmation}
-          onChange={setConfirmation}
-          onFocus={() => setTouched(true)}
+          onChange={(value) => {
+            setConfirmation(value);
+            setError(null);
+          }}
         />
-        <button className="auth-submit" type="submit" disabled={!valid}>
+        <button className="auth-submit" type="submit">
           {submitLabel}
           <span aria-hidden="true">→</span>
         </button>
       </form>
-      <div className="auth-requirements" data-visible={showRequirements} role="status" aria-live="polite">
-        {showRequirements ? (
-          <>
-            <p className="auth-requirements-title">Password requirements</p>
-            <ul>
-              <Requirement met={longEnough}>At least {MIN_LENGTH} characters</Requirement>
-              <Requirement met={matches}>Both passwords match</Requirement>
-            </ul>
-          </>
-        ) : null}
-      </div>
     </>
   );
 }
