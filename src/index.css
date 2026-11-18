@@ -757,7 +757,10 @@
 .long-short-example__plot {
   position: relative;
   width: 100%;
-  height: clamp(300px, 52vw, 360px);
+  height: auto;
+  aspect-ratio: 900 / 420;
+  min-height: 240px;
+  max-height: min(420px, 54vh);
   overflow: hidden;
   background: #1f2024;
 }
@@ -1560,7 +1563,7 @@
   }
 
   .long-short-example__plot {
-    height: clamp(400px, 38vh, 460px);
+    max-height: min(420px, 54vh);
   }
 
   .trade-level-chart__plot {

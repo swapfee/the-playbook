@@ -224,7 +224,7 @@ const LONG_SEEDS = buildLongSeeds();
 const SHORT_SEEDS = buildShortSeeds();
 
 const LONG_ENTRY_INDEX = 32;
-const SHORT_ENTRY_INDEX = 36;
+const SHORT_ENTRY_INDEX = 37;
 
 const LONG_TP = 4030;
 const LONG_SL = 3990;

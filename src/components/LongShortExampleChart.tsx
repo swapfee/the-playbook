@@ -122,6 +122,58 @@ export default function LongShortExampleChart({
     });
     seriesRef.current = series;
 
+    const readGeometry = () => {
+      const seriesApi = seriesRef.current;
+      const width = plot.clientWidth;
+      const height = plot.clientHeight;
+      if (!seriesApi || width <= 0 || height <= 0) return;
+
+      const timeScale = chart.timeScale();
+      const timeWidth = timeScale.width();
+      if (timeWidth <= 0) return;
+
+      const xStart = timeScale.logicalToCoordinate(activeDataset.entryIndex as Logical);
+      const xEnd = timeScale.logicalToCoordinate(activeDataset.takeProfitIndex as Logical);
+      const yEntry = seriesApi.priceToCoordinate(activeDataset.entry);
+      const yStop = seriesApi.priceToCoordinate(activeDataset.stopLoss);
+      const yTarget = seriesApi.priceToCoordinate(activeDataset.takeProfit);
+      if (
+        xStart === null ||
+        xEnd === null ||
+        yEntry === null ||
+        yStop === null ||
+        yTarget === null
+      ) {
+        return;
+      }
+
+      const next: LevelGeometry = {
+        width,
+        height,
+        timeWidth,
+        overlayX0: Math.min(xStart, xEnd),
+        overlayX1: Math.max(xStart, xEnd),
+        yEntry,
+        yStop,
+        yTarget,
+        direction: activeDirection,
+      };
+      setGeometry((prev) =>
+        prev &&
+        prev.width === next.width &&
+        prev.height === next.height &&
+        prev.timeWidth === next.timeWidth &&
+        prev.overlayX0 === next.overlayX0 &&
+        prev.overlayX1 === next.overlayX1 &&
+        prev.yEntry === next.yEntry &&
+        prev.yStop === next.yStop &&
+        prev.yTarget === next.yTarget &&
+        prev.direction === next.direction
+          ? prev
+          : next,
+      );
+    };
+
     const fitAndOverlay = () => {
       if (fitLockRef.current) return;
       fitLockRef.current = true;
@@ -151,47 +203,21 @@ export default function LongShortExampleChart({
         minBarSpacing: 2,
       });
 
-      const timeWidth = chart.timeScale().width();
-      if (timeWidth <= 0) {
-        fitLockRef.current = false;
-        return;
-      }
-
-      const xStart = chart.timeScale().logicalToCoordinate(activeDataset.entryIndex as Logical);
-      const xEnd = chart.timeScale().logicalToCoordinate(activeDataset.takeProfitIndex as Logical);
-      const yEntry = seriesApi.priceToCoordinate(activeDataset.entry);
-      const yStop = seriesApi.priceToCoordinate(activeDataset.stopLoss);
-      const yTarget = seriesApi.priceToCoordinate(activeDataset.takeProfit);
-      if (
-        xStart === null ||
-        xEnd === null ||
-        yEntry === null ||
-        yStop === null ||
-        yTarget === null
-      ) {
-        fitLockRef.current = false;
-        return;
-      }
-
-      setGeometry({
-        width,
-        height,
-        timeWidth,
-        overlayX0: Math.min(xStart, xEnd),
-        overlayX1: Math.max(xStart, xEnd),
-        yEntry,
-        yStop,
-        yTarget,
-        direction: activeDirection,
-      });
+      readGeometry();
       fitLockRef.current = false;
     };
+
+    chart.timeScale().subscribeVisibleLogicalRangeChange(readGeometry);
+    chart.timeScale().subscribeSizeChange(readGeometry);
 
     let fitFrame = 0;
     const scheduleFit = () => {
       cancelAnimationFrame(fitFrame);
       fitFrame = requestAnimationFrame(() => {
-        fitFrame = requestAnimationFrame(fitAndOverlay);
+        fitFrame = requestAnimationFrame(() => {
+          fitAndOverlay();
+          fitFrame = requestAnimationFrame(readGeometry);
+        });
       });
     };
     const observer = new ResizeObserver(scheduleFit);
