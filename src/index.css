@@ -1466,46 +1466,6 @@
   font-weight: 500;
 }
 
-.stop-loss-calculation {
-  display: grid;
-  margin-top: clamp(13px, 1.3vw, 22px);
-  grid-template-columns: 1fr;
-  gap: clamp(12px, 1.4vw, 24px);
-}
-
-.stop-loss-calculation > div {
-  min-width: 0;
-}
-
-.stop-loss-calculation > div span {
-  display: block;
-  min-height: 26px;
-  color: rgb(255 255 255 / 0.34);
-  font-size: clamp(8px, 0.62vw, 10px);
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  line-height: 1.3;
-}
-
-.stop-loss-calculation > div strong {
-  display: block;
-  margin-top: 4px;
-  color: rgb(255 255 255 / 0.74);
-  font-size: clamp(11px, 0.82vw, 14px);
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.35;
-}
-
-.stop-loss-calculation > p {
-  grid-column: 1 / -1;
-  margin: 1px 0 0;
-  color: #fff;
-  font-size: clamp(11px, 0.78vw, 13px);
-  font-weight: 500;
-  letter-spacing: 0.12em;
-}
-
 .stop-loss-lesson-slide.slide--active .stop-loss-lesson-layout {
   animation: lesson-enter 0.8s ease-out both;
 }
@@ -1666,10 +1626,6 @@
     grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.5fr);
     gap: clamp(32px, 4vw, 72px);
     align-items: start;
-  }
-
-  .stop-loss-calculation {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

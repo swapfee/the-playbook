@@ -670,21 +670,6 @@ export default function App({ copy, menuItems, chartData, email }: AppProps) {
             </div>
             <div className="stop-loss-example">
               <StopLossChart active={slide === "stop-loss"} dataset={chartData.stopLoss} />
-              <div className="stop-loss-calculation">
-                <div>
-                  <span>{copy.text[137]}</span>
-                  <strong>{copy.text[138]}</strong>
-                </div>
-                <div>
-                  <span>{copy.text[139]}</span>
-                  <strong>{copy.text[140]}</strong>
-                </div>
-                <div>
-                  <span>{copy.text[141]}</span>
-                  <strong>{copy.text[142]}</strong>
-                </div>
-                <p>{copy.text[143]}</p>
-              </div>
             </div>
           </div>
           <footer className="lesson-footer">
@@ -721,21 +706,6 @@ export default function App({ copy, menuItems, chartData, email }: AppProps) {
             </div>
             <div className="stop-loss-example">
               <TakeProfitChart active={slide === "take-profit"} dataset={chartData.takeProfit} />
-              <div className="stop-loss-calculation">
-                <div>
-                  <span>{copy.text[151]}</span>
-                  <strong>{copy.text[152]}</strong>
-                </div>
-                <div>
-                  <span>{copy.text[153]}</span>
-                  <strong>{copy.text[154]}</strong>
-                </div>
-                <div>
-                  <span>{copy.text[155]}</span>
-                  <strong>{copy.text[156]}</strong>
-                </div>
-                <p>{copy.text[157]}</p>
-              </div>
             </div>
           </div>
           <footer className="lesson-footer">
