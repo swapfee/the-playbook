@@ -2112,6 +2112,26 @@
   color: #fff;
 }
 
+/* Browsers force their own autofill background; an inset shadow and a long
+   transition are the only reliable way to keep the dark field on top. */
+.auth-input-wrap input:-webkit-autofill,
+.auth-input-wrap input:-webkit-autofill:hover,
+.auth-input-wrap input:-webkit-autofill:focus,
+.auth-input-wrap input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #090909 inset;
+  box-shadow: 0 0 0 1000px #090909 inset;
+  -webkit-text-fill-color: #f4f4f3;
+  caret-color: #f4f4f3;
+  border-color: rgb(255 255 255 / 0.15);
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+
+.auth-input-wrap input:autofill {
+  box-shadow: 0 0 0 1000px #090909 inset;
+  -webkit-text-fill-color: #f4f4f3;
+  caret-color: #f4f4f3;
+}
+
 .auth-input-wrap input:focus-visible,
 .auth-submit:focus-visible,
 .auth-forgot-link:focus-visible,
