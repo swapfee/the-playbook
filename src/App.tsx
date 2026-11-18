@@ -197,6 +197,14 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
               <span aria-hidden="true">{copy.text[5]}</span>
               <span>{copy.text[6]}</span>
             </button>
+            <button
+              className="next-control"
+              type="button"
+              onClick={() => goToSlide("what-is-trading")}
+            >
+              <span>{copy.text[11]}</span>
+              <span aria-hidden="true">{copy.text[12]}</span>
+            </button>
           </footer>
         </section>
 
