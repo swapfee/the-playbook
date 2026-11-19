@@ -78,7 +78,10 @@ export default function PresentationGlow({ containerRef }: PresentationGlowProps
 
       const fade = reduce
         ? 1
-        : 1 - Math.exp(-delta / (targetPresence > state.presence ? 0.1 : 0.32));
+        : 1 -
+          Math.exp(
+            -delta / (targetPresence > state.presence ? 0.1 : pointer.overVideo ? 0.09 : 0.32),
+          );
       state.presence += (targetPresence - state.presence) * fade;
       if (Math.abs(targetPresence - state.presence) < 0.002) state.presence = targetPresence;
 

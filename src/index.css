@@ -2008,8 +2008,7 @@
   padding: clamp(26px, 6vw, 40px);
   border: 1px solid rgb(255 255 255 / 0.13);
   border-radius: 12px;
-  background: rgb(15 15 15 / 0.88);
-  backdrop-filter: blur(12px);
+  background: rgb(15 15 15);
   animation: auth-card-appear 700ms cubic-bezier(0.22, 0.61, 0.36, 1) 250ms both;
 }
 
