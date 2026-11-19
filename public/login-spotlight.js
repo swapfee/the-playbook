@@ -36,6 +36,9 @@ if (hasAuthFragment) {
   }
 }
 
+// Matches GLOW.intensity in PresentationGlow so both spotlights peak at the same brightness.
+const SPOTLIGHT_INTENSITY = "0.15";
+
 const shell = document.querySelector(".auth-shell");
 const card = document.querySelector(".auth-card-tilt");
 
@@ -53,15 +56,19 @@ if (shell instanceof HTMLElement) {
       const shellBounds = shell.getBoundingClientRect();
       shell.style.setProperty("--spotlight-x", `${event.clientX - shellBounds.left}px`);
       shell.style.setProperty("--spotlight-y", `${event.clientY - shellBounds.top}px`);
-      shell.style.setProperty("--spotlight-opacity", "1");
 
-      if (!(card instanceof HTMLElement)) return;
+      if (!(card instanceof HTMLElement)) {
+        shell.style.setProperty("--spotlight-opacity", SPOTLIGHT_INTENSITY);
+        return;
+      }
       const cardBounds = card.getBoundingClientRect();
       const isOverCard =
         event.clientX >= cardBounds.left &&
         event.clientX <= cardBounds.right &&
         event.clientY >= cardBounds.top &&
         event.clientY <= cardBounds.bottom;
+
+      shell.style.setProperty("--spotlight-opacity", isOverCard ? "0" : SPOTLIGHT_INTENSITY);
 
       if (!isOverCard) {
         resetCardTilt();

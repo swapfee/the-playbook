@@ -1948,15 +1948,36 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  /* Same circle and falloff as PresentationGlow (240px, softness 0.7); peak alpha comes from --spotlight-opacity. */
   background: radial-gradient(
-    480px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
-    rgb(255 255 255 / 0.13),
-    transparent 72%
+    circle 240px at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    rgb(255 255 255 / 1),
+    rgb(255 255 255 / 1) 13.97%,
+    rgb(255 255 255 / 0.9794) 20.11%,
+    rgb(255 255 255 / 0.9207) 26.26%,
+    rgb(255 255 255 / 0.8312) 32.4%,
+    rgb(255 255 255 / 0.7211) 38.55%,
+    rgb(255 255 255 / 0.601) 44.69%,
+    rgb(255 255 255 / 0.4808) 50.84%,
+    rgb(255 255 255 / 0.3682) 56.98%,
+    rgb(255 255 255 / 0.2685) 63.13%,
+    rgb(255 255 255 / 0.1847) 69.27%,
+    rgb(255 255 255 / 0.1175) 75.42%,
+    rgb(255 255 255 / 0.0667) 81.56%,
+    rgb(255 255 255 / 0.031) 87.71%,
+    rgb(255 255 255 / 0.0091) 93.85%,
+    rgb(255 255 255 / 0) 100%
   );
   content: "";
   opacity: var(--spotlight-opacity, 0);
   pointer-events: none;
   transition: opacity 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-shell::before {
+    transition: none;
+  }
 }
 
 .auth-header {
