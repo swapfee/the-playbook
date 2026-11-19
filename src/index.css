@@ -1561,9 +1561,8 @@
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  justify-content: center;
-  max-width: 960px;
-  margin-inline: auto;
+  gap: clamp(24px, 3vw, 48px);
+  max-width: none;
 }
 
 .video-lesson-content h2 {
@@ -1581,7 +1580,7 @@
   position: relative;
   width: 100%;
   max-width: 960px;
-  margin: clamp(24px, 3vw, 48px) auto 0;
+  margin: auto;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #0a0a0a;
