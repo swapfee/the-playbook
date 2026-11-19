@@ -1,29 +1,20 @@
-import { NextResponse, type NextRequest } from "next/server";
-import { decideBundleAccess } from "./lib/auth/access";
-import { SESSION_COOKIE } from "./lib/auth/session";
+import { NextResponse } from "next/server";
 
-function isClientBundle(pathname: string) {
-  return pathname.startsWith("/_next/static/chunks/") && /\.(?:js|mjs|map)$/.test(pathname);
-}
-
-const noStore = { "Cache-Control": "private, no-store" };
-
-export async function proxy(request: NextRequest) {
+// Access control lives on the server: requireActiveMember() gates the lesson page
+// and the video route re-checks the Descope session and playbook_member role.
+// Static assets under /_next/static are public by design, so nothing private may
+// be bundled into them.
+export function proxy() {
   if (!process.env.NEXT_PUBLIC_DESCOPE_PROJECT_ID) {
     return new NextResponse("Authentication is temporarily unavailable.", {
       status: 503,
-      headers: noStore,
+      headers: { "Cache-Control": "private, no-store" },
     });
-  }
-
-  if (isClientBundle(request.nextUrl.pathname)) {
-    const access = await decideBundleAccess(request.cookies.get(SESSION_COOKIE)?.value);
-    if (!access.ok) return new NextResponse(null, { status: 404, headers: noStore });
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/((?!_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
 };
