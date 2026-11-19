@@ -16,7 +16,7 @@ import TakeProfitChart from "./components/TakeProfitChart";
 import RetracementReversalChart from "./components/RetracementReversalChart";
 import LongShortExampleChart from "./components/LongShortExampleChart";
 import TradePlaybackChart from "./components/TradePlaybackChart";
-import WistiaLesson from "./components/WistiaLesson";
+import BunnyLesson from "./components/BunnyLesson";
 
 const SLIDE_ORDER = [
   "cover",
@@ -77,7 +77,7 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target;
       if (target instanceof Element) {
-        if (target.closest(".branched-menu, wistia-player, .video-lesson__player")) return;
+        if (target.closest(".branched-menu, .video-lesson__player")) return;
         const tag = target.tagName;
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
         if (tag === "A" || target.closest("a")) return;
@@ -1110,8 +1110,9 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
         >
           <div className="lesson-content video-lesson-content">
             <h2 id="reading-market-direction-title">{copy.text[247]}</h2>
-            <WistiaLesson
-              mediaId="0hfa7nksc8"
+            <BunnyLesson
+              libraryId="814230"
+              videoId="dcc85f3a-3bdb-46a3-a564-66f0329844a2"
               active={slide === "reading-market-direction"}
               label={copy.text[248]}
             />
