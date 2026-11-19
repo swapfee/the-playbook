@@ -128,13 +128,38 @@
   isolation: isolate;
 }
 
+/* One spotlight for every surface. Peak alpha and fade live here; scripts only set --spotlight-x/-y and --spotlight-presence (0 or 1). */
+.presentation-glow,
+.auth-shell::before {
+  background: radial-gradient(
+    circle 200px at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    rgb(255 255 255 / 1) 0%,
+    rgb(255 255 255 / 0.7656) 12.5%,
+    rgb(255 255 255 / 0.5625) 25%,
+    rgb(255 255 255 / 0.3906) 37.5%,
+    rgb(255 255 255 / 0.25) 50%,
+    rgb(255 255 255 / 0.1406) 62.5%,
+    rgb(255 255 255 / 0.0625) 75%,
+    rgb(255 255 255 / 0.0156) 87.5%,
+    rgb(255 255 255 / 0) 100%
+  );
+  opacity: calc(var(--spotlight-presence, 0) * 0.15);
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presentation-glow,
+  .auth-shell::before {
+    transition: none;
+  }
+}
+
 .presentation-glow {
   position: absolute;
   inset: 0;
   z-index: 0;
   border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
 }
 
 .slide {
@@ -1948,36 +1973,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  /* Same circle and falloff as PresentationGlow (240px, softness 0.7); peak alpha comes from --spotlight-opacity. */
-  background: radial-gradient(
-    circle 240px at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
-    rgb(255 255 255 / 1),
-    rgb(255 255 255 / 1) 13.97%,
-    rgb(255 255 255 / 0.9794) 20.11%,
-    rgb(255 255 255 / 0.9207) 26.26%,
-    rgb(255 255 255 / 0.8312) 32.4%,
-    rgb(255 255 255 / 0.7211) 38.55%,
-    rgb(255 255 255 / 0.601) 44.69%,
-    rgb(255 255 255 / 0.4808) 50.84%,
-    rgb(255 255 255 / 0.3682) 56.98%,
-    rgb(255 255 255 / 0.2685) 63.13%,
-    rgb(255 255 255 / 0.1847) 69.27%,
-    rgb(255 255 255 / 0.1175) 75.42%,
-    rgb(255 255 255 / 0.0667) 81.56%,
-    rgb(255 255 255 / 0.031) 87.71%,
-    rgb(255 255 255 / 0.0091) 93.85%,
-    rgb(255 255 255 / 0) 100%
-  );
   content: "";
-  opacity: var(--spotlight-opacity, 0);
-  pointer-events: none;
-  transition: opacity 180ms ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .auth-shell::before {
-    transition: none;
-  }
 }
 
 .auth-header {

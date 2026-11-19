@@ -18,10 +18,3 @@ export const falloff = (color: string, softness: number) => {
 
   return list.join(", ");
 };
-
-export const circleGradient = (
-  size: number,
-  x: number,
-  y: number,
-  stops: string,
-) => `radial-gradient(circle ${size.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px, ${stops})`;
