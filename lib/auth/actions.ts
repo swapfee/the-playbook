@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { getAuthClient, getPasswordPolicy } from "../descope/auth";
 import { getManagementClient } from "../descope/management";
 import { REFRESH_COOKIE, clearedSessionEntries, sessionCookieEntries } from "./cookies";
+import { classifyPasswordUpdateFailure } from "./password-update";
 import { MAX_PASSWORD_LENGTH, unmetRequirements } from "./password-policy";
 import { clearPending, readPending, storePending, type LinkPurpose } from "./pending";
 import { getSessionFromCookies } from "./session";
@@ -128,13 +129,12 @@ export async function setPasswordAction(formData: FormData) {
   }
 
   if (!updated.ok) {
-    if (updated.code === 401) {
+    const failure = classifyPasswordUpdateFailure(updated.code, updated.error?.errorCode);
+    if (failure === "expired") {
       await clearPending();
       redirect("/auth/error?reason=expired");
     }
-    if (updated.code === 429) redirect(`${page}?error=rate`);
-    if (updated.error?.errorCode === "E061001") redirect(`${page}?error=unavailable`);
-    redirect(`${page}?error=weak`);
+    redirect(`${page}?error=${failure}`);
   }
 
   // The new password ends every earlier session, including the link's own.
