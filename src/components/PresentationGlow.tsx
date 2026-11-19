@@ -37,7 +37,7 @@ export default function PresentationGlow({ containerRef }: PresentationGlowProps
 
     const fill = falloff(GLOW.color, GLOW.softness);
     const state = { x: 0, y: 0, presence: 0, flare: 0, pressed: false };
-    const pointer = { x: 0, y: 0, inside: false };
+    const pointer = { x: 0, y: 0, inside: false, overVideo: false };
     let drawn = "";
     let frame = 0;
     let last = 0;
@@ -63,7 +63,7 @@ export default function PresentationGlow({ containerRef }: PresentationGlowProps
 
       const targetX = pointer.x;
       const targetY = pointer.y;
-      const targetPresence = pointer.inside ? 1 : 0;
+      const targetPresence = pointer.inside && !pointer.overVideo ? 1 : 0;
 
       if (state.presence < 0.02 && targetPresence > 0) {
         state.x = targetX;
@@ -113,9 +113,21 @@ export default function PresentationGlow({ containerRef }: PresentationGlowProps
       }
     };
 
+    const isOverVideo = (target: EventTarget | null) =>
+      target instanceof Element && target.closest(".video-lesson__player") !== null;
+
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
+      pointer.overVideo = isOverVideo(event.target);
       updatePointer(event.clientX, event.clientY);
+      wake();
+    };
+
+    // The video iframe swallows pointer events, so the last event before the
+    // cursor enters it is the only signal that it is now over the player.
+    const onOver = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      pointer.overVideo = isOverVideo(event.target);
       wake();
     };
 
@@ -143,6 +155,7 @@ export default function PresentationGlow({ containerRef }: PresentationGlowProps
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerover", onOver);
     window.addEventListener("pointerdown", onDown);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onUp);
@@ -154,6 +167,7 @@ export default function PresentationGlow({ containerRef }: PresentationGlowProps
       alive = false;
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerover", onOver);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
