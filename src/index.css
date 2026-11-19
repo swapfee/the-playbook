@@ -1579,7 +1579,7 @@
 .video-lesson__player {
   position: relative;
   width: 100%;
-  max-width: 960px;
+  max-width: 1152px;
   margin: auto;
   aspect-ratio: 16 / 9;
   overflow: hidden;
