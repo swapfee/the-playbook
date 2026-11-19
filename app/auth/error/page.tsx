@@ -11,7 +11,7 @@ const reasons: Record<string, { title: string; description: string }> = {
     description: "It has expired or was already used. Ask your administrator for a new invitation, or request a new reset link.",
   },
   expired: {
-    title: "Your link session expired",
+    title: "Your setup session expired",
     description: "For your security, password setup must finish within 30 minutes. Open a new invitation or reset link to try again.",
   },
   rate: {
