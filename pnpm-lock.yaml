@@ -8,12 +8,12 @@ importers:
 
   .:
     dependencies:
-      '@supabase/ssr':
-        specifier: ^0.12.7
-        version: 0.12.7(@supabase/supabase-js@2.119.0)
-      '@supabase/supabase-js':
-        specifier: ^2.119.0
-        version: 2.119.0
+      '@descope/nextjs-sdk':
+        specifier: ^0.16.34
+        version: 0.16.34(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(@types/react@19.2.14)(immer@11.2.10)(next@16.4.6(@types/node@22.19.17)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/node-sdk':
+        specifier: ^2.22.0
+        version: 2.22.0
       lightweight-charts:
         specifier: ^5.3.0
         version: 5.3.0
@@ -29,7 +29,13 @@ importers:
       react-dom:
         specifier: ^19.0.0
         version: 19.2.4(react@19.2.4)
+      swr:
+        specifier: ^2.5.1
+        version: 2.5.1(react@19.2.4)
     devDependencies:
+      '@supabase/supabase-js':
+        specifier: ^2.119.1
+        version: 2.119.1
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5
@@ -58,8 +64,86 @@ packages:
     resolution: {integrity: sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==}
     engines: {node: '>=10'}
 
+  '@descope/access-key-management-widget@0.10.19':
+    resolution: {integrity: sha512-/BFu40vBJ01P8EP9+cNKUPh1i/nNBRBsnaJfy1lf2fVDLHREWDkO5l6kzKu22r2tUemqTUZnKID3xaYVNUKUJQ==}
+
+  '@descope/applications-portal-widget@0.9.19':
+    resolution: {integrity: sha512-XhKCrGMdNLeCR+lVCGT1/SBwr4WVIhzeiqJL7XOiOvRzXLxHxKMf7q+ReziDEHQHIS7y0ubkw7ua6VSGw5vV9w==}
+
+  '@descope/audit-management-widget@0.9.19':
+    resolution: {integrity: sha512-Jb9Bvgr/6GWka+QJP1CC7aE6iKfOa+o+/tnt+hIgxTsCvHkyPfIFBmzcxpsT4WDOcedFcN/99+ujNiVgjpT4wQ==}
+
+  '@descope/core-js-sdk@2.78.0':
+    resolution: {integrity: sha512-jv1kXCneZ3zA+qC9G15/P5g/60Re/urlgy8yJp5RJwGp+nWD6PENVw+4XrZ+sB1EZomGdYIyGtpXxcZTL9L3RQ==}
+
+  '@descope/escape-markdown@0.1.7':
+    resolution: {integrity: sha512-bSLTh4SHMueYHFFM/xNALDqj2AOxvRWkR1X2DDHiUgCwmtSp36xen/GtsHbbzd0h50nh/Njkimi39we7KJdEew==}
+
+  '@descope/nextjs-sdk@0.16.34':
+    resolution: {integrity: sha512-OdDml5PP1FeMORCB/PbqKUmm+4rhXX+OjRGeTy+uwboaBgNUqrqsCQWiqBZFmvZ/FLaGt38hGzRdPy6pqADlBQ==}
+    peerDependencies:
+      '@types/react': '>=18'
+      next: '>=13'
+      react: '>=18'
+
+  '@descope/node-sdk@2.22.0':
+    resolution: {integrity: sha512-bOkrFFL290w0X4YiSnXpVgLhbqGp8xHBI6mK43XkooE4volamo9ees+wJYgjVnrlR7aE/6fFlmyNeMj34yWmVg==}
+    engines: {node: '>= 18.0.0'}
+
+  '@descope/node-sdk@2.8.0':
+    resolution: {integrity: sha512-+FM75wTRU0ND6EZJJ4f+d0Fi6OiU/+N/PWiQ5bMr1UrL1xOmNxyPWGrN65Cens22dfEb3//uh7Lo4ZBSM67BnA==}
+    engines: {node: '>= 16.0.0'}
+
+  '@descope/outbound-applications-widget@0.7.26':
+    resolution: {integrity: sha512-HvbpLAMNRZAcslIVdrGKdoPq1YVD8LrqNqq6QYQciErckp0iIeyX0ZKqllPopHgqO75e1L1BiGDcWasETPZKww==}
+
+  '@descope/react-sdk@3.5.7':
+    resolution: {integrity: sha512-x1jpQo3ECAYd2GR7APsK4Faf2XTFN2GD5V+uGYqx5L3JyINmXJQhDrq1cU2zlSVUfjN4JmWgTWpzeABVQsS+OQ==}
+    peerDependencies:
+      '@types/react': '>=16'
+      preact: '>=10.11.0'
+      react: '>=16'
+    peerDependenciesMeta:
+      preact:
+        optional: true
+
+  '@descope/role-management-widget@0.10.19':
+    resolution: {integrity: sha512-a5ALR37+DA0c+DQBH//wckZV7j6hxaqfbWn7vxAkO6S5nMXQW1a3zCZD3+yxx6xbooI4znRe/eLbw1bsuo41lw==}
+
+  '@descope/sdk-component-drivers@0.19.0':
+    resolution: {integrity: sha512-1G1aC5yeqgXdQtYhbeyPBHNxEYKMOVSq4SVlFIpplSLnzHe5bOlMfVjd9+BBUUOhuusUlz3apwj3rwTs2t2FGw==}
+
+  '@descope/sdk-helpers@0.11.0':
+    resolution: {integrity: sha512-PVcliFl8sBklUVGw70WKz8q2Q179rnn6Bi6G4KUf0/y2AVNt/+bNiIpSQc5oGZk0ZhUdowvlSvEg6MOzEJPdxQ==}
+
+  '@descope/sdk-mixins@0.30.0':
+    resolution: {integrity: sha512-1XaItqbnHWZJJewwlC8bAoKhLQZNEpJUetWVnz8yUxe9zVVYeMmiSDrMpr0c3wTOWtx0pNCuBtZkhn9WJzIfLg==}
+    peerDependencies:
+      '@reduxjs/toolkit': ^2.0.1
+      immer: ^10.0.3
+      redux: 5.0.1
+      redux-thunk: 3.1.0
+
+  '@descope/tenant-profile-widget@0.11.20':
+    resolution: {integrity: sha512-VSykFw4mvw4GmvIPpSTaHF0oh9IAENcX9uzY6alKgC+bnak3B8O9OLk36w8N2x7NPA2Hinhv5S6hS8t1TTSXRg==}
+
+  '@descope/user-management-widget@0.21.17':
+    resolution: {integrity: sha512-B84a2eJ89g1qZrI2z2wZRXHNhyytmWljD109o+L9HjHpPMk0mgaRtCxxn66ItR2G0vxToAQMaOIVqxHGWoGjIw==}
+
+  '@descope/user-profile-widget@0.21.6':
+    resolution: {integrity: sha512-rfPsUbf2gMA+G6Xdm3oLYUocq9w0h7Ju9h1x1X/sWXuaFfR+Lg8HImU2A6UXKQdK06BGDjgN6FaoNq1C514bMA==}
+
+  '@descope/web-component@4.7.5':
+    resolution: {integrity: sha512-oSKePN5Z81z4iOzLYn7M2EqnNW0oZWxL75O2dG9L8OeBW0xl4SFGbP6XSfkRnjTMaI9cZDBQaXrN6Ya/J4WsJg==}
+
+  '@descope/web-js-sdk@1.54.7':
+    resolution: {integrity: sha512-vt9kkmGfOwmZRtyyArAqGLGW7N3JrNiPTXR9jgQt0/6hMCpG38O+f0hw6FFLGukkfVV3f9L/iMPBvFvYwwpLbw==}
+
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
+
+  '@fingerprintjs/fingerprintjs-pro@3.11.6':
+    resolution: {integrity: sha512-ohN4lorSzV0fzs8fELWuO3bvMMfzF5qyQSOWBvqwGaq6yPP+XSRJOeFdFFiwAqFWYJDEoDOlQluGfa0Rfk7mAQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -419,36 +503,51 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@supabase/auth-js@2.119.0':
-    resolution: {integrity: sha512-WI7KqJRxqZjm77PlRO/VfKretL4SG8g8stWfBmpyx9To+fFapZlSbXA8QkduoMvr72rRpIF24ZLrjktBrp+ZFA==}
+  '@reduxjs/toolkit@2.15.0':
+    resolution: {integrity: sha512-tHrFdR/AAbhhnL0/D3Abu60mAeyRqMAaq3pMeIKWRFWpzZek9LbGKk9J2U+Cl43FixzEDaYKk3zUoK7sFl98FA==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.9.0 || ^17.0.0 || ^18 || ^19
+      react-redux: ^7.2.1 || ^8.1.3 || ^9.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      react:
+        optional: true
+      react-redux:
+        optional: true
+
+  '@standard-schema/spec@1.1.0':
+    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
+  '@standard-schema/utils@0.3.0':
+    resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
+
+  '@supabase/auth-js@2.119.1':
+    resolution: {integrity: sha512-EE7nQBWvNbfRPTDaPuDlpKqa+be+HFm29iuOFeoWSH+kWGdkTb1dif8Beu70TOaZyPauLuP8++ksbrlxbK4vyA==}
     engines: {node: '>=22.0.0'}
 
-  '@supabase/functions-js@2.119.0':
-    resolution: {integrity: sha512-0aOdF/Y4lA+62K02nwZClfAthXmFEml0od42q3yy/9t3bBitomAOYEatTFSnxT/5UeeIDNn2DOnXTdAP0sqGNQ==}
+  '@supabase/functions-js@2.119.1':
+    resolution: {integrity: sha512-IgV04Sjpt+Sy/cZbDmDVqOVmriAZWn9gibUnanbmlS1iJIbquX7Hvp+k39QR/TgrgDZ9d1b2MDg7RAEuepgvxw==}
     engines: {node: '>=22.0.0'}
 
   '@supabase/phoenix@0.4.5':
     resolution: {integrity: sha512-aAn9H9ovVyeApKy11OWOrrOGq8DV68yWeH4ud2lN9fzn4aO8Zb5GLL9m1pUg9nLqIcT+ZDfAcsZe0E/nqdv2lw==}
 
-  '@supabase/postgrest-js@2.119.0':
-    resolution: {integrity: sha512-qBmcjEFO7Ptyf5qvOXYJa1s4bfA4zsMIFf2i+h2zd6RRTDLwquX8z1mnS9djNOJjbiO1OGFh5Y2Lc2k2pA8TMw==}
+  '@supabase/postgrest-js@2.119.1':
+    resolution: {integrity: sha512-/Ww9h0QhY6QQ4qsqnPVH3EQtLLPKThYg28wzsY1qOfbBfb55Zz6ZmUoxZFk13Fmxtzp0OBf1dld3wAUeoSnYQA==}
     engines: {node: '>=22.0.0'}
 
-  '@supabase/realtime-js@2.119.0':
-    resolution: {integrity: sha512-fPzxt+SAYweqsZUCSZma2dvN+HT6lVjwWj8BbkVwapW6wNf1odUi+ATYN7svX4Zm9vt0kz0l0VzINAUAA38FEg==}
+  '@supabase/realtime-js@2.119.1':
+    resolution: {integrity: sha512-xw8eV7dLlL9qO7EKFt5JyAyyjpZF+azqF6LvaKqbvZD5lnoywZmURah9THDSxiztyn+bmbaPJXWToGdYK6x1pg==}
     engines: {node: '>=22.0.0'}
 
-  '@supabase/ssr@0.12.7':
-    resolution: {integrity: sha512-wiBtEie1KkRJi9RrZWY3R2imRhX1JY7qMyUCH2z9AUk15gQebNEplM+urbCKamdxaTJLXUU6LlpkJsaxhojCEg==}
-    peerDependencies:
-      '@supabase/supabase-js': ^2.114.0
-
-  '@supabase/storage-js@2.119.0':
-    resolution: {integrity: sha512-htx1dSCnSJVPlx2BNSgLSUDvLMxuGbYa6pUPl5xoCs4as4cIhBVwuxj78zbggCyPHxLnEXjsV/qvlDsVjpodKw==}
+  '@supabase/storage-js@2.119.1':
+    resolution: {integrity: sha512-LD/dTcm2txvplWBTD4wZbPcZqUSze+MDAk6JKy2onMTTU0puTANQY0NdwFACII0//PzcaC4BCjbb8+MOm1ZqMg==}
     engines: {node: '>=22.0.0'}
 
-  '@supabase/supabase-js@2.119.0':
-    resolution: {integrity: sha512-MKP49G6bJbPhvsZDegZ/IXS/ITApPgplDCF5+F65KZ5kIArS5Y90WFxwvWYALx2bsxdrSuHvkCiXHYr3dU8+sw==}
+  '@supabase/supabase-js@2.119.1':
+    resolution: {integrity: sha512-uypIljL8NVQ6de+Z2F2qPW5HW2Isavh/NmpuqUo8AKpoj1NvbNZTy5sMeA0NWy/kXxcpwq94abKOvQnbjSkR0w==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@opentelemetry/api': '>=1.0.0'
@@ -572,12 +671,15 @@ packages:
   client-only@0.0.1:
     resolution: {integrity: sha512-IV3Ou0jSMzZrd3pZ48nLkT9DA7Ag1pnPzaiQhpW7c3RbcqqzvzzVu+L8gfqMp/8IM2MQtSiqaCxrrcfu8I8rMA==}
 
-  cookie@1.1.1:
-    resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
-    engines: {node: '>=18'}
+  cross-fetch@4.1.0:
+    resolution: {integrity: sha512-uKm5PU+MHTootlWEY+mZ4vvXoCn4fLQxT9dSc1sXVMSFkINTJVN8cAQROpwcKm8bJ/c7rgZVIBWzH5T78sNZZw==}
 
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
+
+  dequal@2.0.3:
+    resolution: {integrity: sha512-0je+qPKHEMohvfRTCEo3CrPG6cAzAYgmzKyxRiYSSDkS6eGJdyVJm7WaYA5ECaAD9wLB2T4EEeymA5aFVcYXCA==}
+    engines: {node: '>=6'}
 
   detect-libc@2.1.2:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
@@ -611,9 +713,28 @@ packages:
     resolution: {integrity: sha512-1dhVQZXhcHje7798IVM+xoo/1ZdVfzOMIc8/rgVSijRK38EDqOJoGula9N/8ZI5RD8QTxNQtK/Gozpr+qUqRRA==}
     engines: {node: '>=20.0.0'}
 
+  immer@10.2.0:
+    resolution: {integrity: sha512-d/+XTN3zfODyjr89gM3mPq1WNX2B8pYsu7eORitdwyA2sBubnTl3laYlBk4sXY5FUa5qTZGBDPJICVbvqzjlbw==}
+
+  immer@11.2.10:
+    resolution: {integrity: sha512-pzANBj+0A9u+prdhBJ14DVi44vCvVUQzBa8DKt6I0AMCokPHtt722BK9IX5bFC70xUSU9TnzLRIJLTGqIzjEFw==}
+
   jiti@2.7.0:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
+
+  jose@5.2.2:
+    resolution: {integrity: sha512-/WByRr4jDcsKlvMd1dRJnPfS1GVO3WuKyaurJ/vvXcOaUQO8rnNObCQMlv/5uCceVQIq5Q4WLF44ohsdiTohdg==}
+
+  js-cookie@3.0.8:
+    resolution: {integrity: sha512-yeJd4aNAdYZQjaon2bpD/Gb0B/omw7HQOsynXXcOiWVCacbBcPlgn8S/d1X6blFSaHao7ozqtW7NZW19xpCtIw==}
+
+  jwt-decode@4.0.0:
+    resolution: {integrity: sha512-+KJGIyHgkGuIq3IEBNftfhW/LfWhXUIY6OmyVWjliu5KH1y0fw7VQ8YndE2O4qZdMSd9SqbnC8GOcZEy0Om7sA==}
+    engines: {node: '>=18'}
+
+  libphonenumber-js@1.11.17:
+    resolution: {integrity: sha512-Jr6v8thd5qRlOlc6CslSTzGzzQW03uiscab7KHQZX1Dfo4R6n6FDhZ0Hri6/X7edLIDv9gl4VMZXhxTjLnl0VQ==}
 
   lightningcss-android-arm64@1.33.0:
     resolution: {integrity: sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg==}
@@ -746,6 +867,15 @@ packages:
       sass:
         optional: true
 
+  node-fetch@2.7.0:
+    resolution: {integrity: sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==}
+    engines: {node: 4.x || >=6.0.0}
+    peerDependencies:
+      encoding: ^0.1.0
+    peerDependenciesMeta:
+      encoding:
+        optional: true
+
   oxfmt@0.76.0:
     resolution: {integrity: sha512-Yo9RIn9lRWTm/U8obHbXUWc39lCpEFXlEggFoPx01zS18OCFi7mAwMmL05+p1AunuJgSkONffWyBHJzpMMCRuQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -782,6 +912,17 @@ packages:
     resolution: {integrity: sha512-9nfp2hYpCwOjAN+8TZFGhtWEwgvWHXqESH8qT89AT/lWklpLON22Lc8pEtnpsZz7VmawabSU0gCjnj8aC0euHQ==}
     engines: {node: '>=0.10.0'}
 
+  redux-thunk@3.1.0:
+    resolution: {integrity: sha512-NW2r5T6ksUKXCabzhL9z+h206HQw/NJkcLm1GPImRQ8IzfXwRGqjVhKJGauHirT0DAuyy6hjdnMZaRoAcy0Klw==}
+    peerDependencies:
+      redux: ^5.0.0
+
+  redux@5.0.1:
+    resolution: {integrity: sha512-M9/ELqF6fy8FwmkpnF0S3YKOqMyoWJ4+CS5Efg2ct3oY9daQvd/Pc71FpGZsVsbl3Cpb+IIcjBDUnnyBdQbq4w==}
+
+  reselect@5.1.1:
+    resolution: {integrity: sha512-K/BG6eIky/SBpzfHZv/dd+9JBFiS4SWV7FIujVyJRux6e45+73RaUHXLmIR1f7WOMaQ0U1km6qwklRQxpJJY0w==}
+
   scheduler@0.27.0:
     resolution: {integrity: sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==}
 
@@ -816,6 +957,11 @@ packages:
       babel-plugin-macros:
         optional: true
 
+  swr@2.5.1:
+    resolution: {integrity: sha512-BRw55e8r0B7SpDN20CAzoQAHl7y1yP7/Zt7oqUjMv0vSt2u2Xnkm88Ws+VypbV9BXHQVuSuyVq7zMjO16wSExw==}
+    peerDependencies:
+      react: ^16.11.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
   tailwindcss@4.2.2:
     resolution: {integrity: sha512-KWBIxs1Xb6NoLdMVqhbhgwZf2PGBpPEiwOqgI4pFIYbNTfBXiKYyWoTsXgBQ9WFg/OlhnvHaY+AEpW7wSmFo2Q==}
 
@@ -830,6 +976,9 @@ packages:
     resolution: {integrity: sha512-jBrmx4lYmaC9k/mgPbylxs7kBUxHtD8256up+HjLaDFfXScKJQyil+SWXSvhAtT7XHo+yTVlpB81PGmHP8oLSQ==}
     engines: {node: ^20.0.0 || >=22.0.0}
 
+  tr46@0.0.3:
+    resolution: {integrity: sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==}
+
   tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
 
@@ -841,14 +990,304 @@ packages:
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
 
+  use-sync-external-store@1.7.0:
+    resolution: {integrity: sha512-6L+EeigHMQhdaIPNIFUKwfWJSwWFQ8gJbJ2DLOs5sDIegTwR9fRxvnM3uciHKjIZhFz+KAv2emhWMRvDmMcY8A==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
+  webidl-conversions@3.0.1:
+    resolution: {integrity: sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==}
+
+  whatwg-url@5.0.0:
+    resolution: {integrity: sha512-saE57nupxk6v3HY35+jzBwYa0rKSy0XR8JSxZPwgLr7ys0IBzhGviA1/TUGJLmSVqs8pb9AnvICXEuOHLprYTw==}
+
 snapshots:
 
   '@alloc/quick-lru@5.3.0': {}
+
+  '@descope/access-key-management-widget@0.10.19(@types/react@19.2.14)(react@19.2.4)':
+    dependencies:
+      '@descope/sdk-component-drivers': 0.19.0
+      '@descope/sdk-helpers': 0.11.0
+      '@descope/sdk-mixins': 0.30.0(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@10.2.0)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-js-sdk': 1.54.7
+      '@reduxjs/toolkit': 2.15.0(@types/react@19.2.14)(react@19.2.4)
+      immer: 10.2.0
+      redux: 5.0.1
+      redux-thunk: 3.1.0(redux@5.0.1)
+      reselect: 5.1.1
+      tslib: 2.8.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react
+      - react-redux
+
+  '@descope/applications-portal-widget@0.9.19(@types/react@19.2.14)(react@19.2.4)':
+    dependencies:
+      '@descope/sdk-component-drivers': 0.19.0
+      '@descope/sdk-helpers': 0.11.0
+      '@descope/sdk-mixins': 0.30.0(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@10.2.0)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-js-sdk': 1.54.7
+      '@reduxjs/toolkit': 2.15.0(@types/react@19.2.14)(react@19.2.4)
+      immer: 10.2.0
+      redux: 5.0.1
+      redux-thunk: 3.1.0(redux@5.0.1)
+      reselect: 5.1.1
+      tslib: 2.8.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react
+      - react-redux
+
+  '@descope/audit-management-widget@0.9.19(@types/react@19.2.14)(react@19.2.4)':
+    dependencies:
+      '@descope/sdk-component-drivers': 0.19.0
+      '@descope/sdk-helpers': 0.11.0
+      '@descope/sdk-mixins': 0.30.0(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@10.2.0)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-js-sdk': 1.54.7
+      '@reduxjs/toolkit': 2.15.0(@types/react@19.2.14)(react@19.2.4)
+      immer: 10.2.0
+      redux: 5.0.1
+      redux-thunk: 3.1.0(redux@5.0.1)
+      reselect: 5.1.1
+      tslib: 2.8.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react
+      - react-redux
+
+  '@descope/core-js-sdk@2.78.0':
+    dependencies:
+      jwt-decode: 4.0.0
+      tslib: 2.8.1
+
+  '@descope/escape-markdown@0.1.7': {}
+
+  '@descope/nextjs-sdk@0.16.34(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(@types/react@19.2.14)(immer@11.2.10)(next@16.4.6(@types/node@22.19.17)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)':
+    dependencies:
+      '@descope/core-js-sdk': 2.78.0
+      '@descope/node-sdk': 2.8.0
+      '@descope/react-sdk': 3.5.7(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(@types/react@19.2.14)(immer@11.2.10)(react@19.2.4)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-component': 4.7.5(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@11.2.10)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@types/react': 19.2.14
+      next: 16.4.6(@types/node@22.19.17)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      react: 19.2.4
+    optionalDependencies:
+      '@descope/web-js-sdk': 1.54.7
+    transitivePeerDependencies:
+      - '@reduxjs/toolkit'
+      - encoding
+      - immer
+      - preact
+      - react-redux
+      - redux
+      - redux-thunk
+
+  '@descope/node-sdk@2.22.0':
+    dependencies:
+      '@descope/core-js-sdk': 2.78.0
+      jose: 5.2.2
+      tslib: 2.8.1
+
+  '@descope/node-sdk@2.8.0':
+    dependencies:
+      '@descope/core-js-sdk': 2.78.0
+      cross-fetch: 4.1.0
+      jose: 5.2.2
+      tslib: 2.8.1
+    transitivePeerDependencies:
+      - encoding
+
+  '@descope/outbound-applications-widget@0.7.26(@types/react@19.2.14)(react@19.2.4)':
+    dependencies:
+      '@descope/sdk-component-drivers': 0.19.0
+      '@descope/sdk-helpers': 0.11.0
+      '@descope/sdk-mixins': 0.30.0(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@10.2.0)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-component': 4.7.5(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@10.2.0)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-js-sdk': 1.54.7
+      '@reduxjs/toolkit': 2.15.0(@types/react@19.2.14)(react@19.2.4)
+      immer: 10.2.0
+      redux: 5.0.1
+      redux-thunk: 3.1.0(redux@5.0.1)
+      reselect: 5.1.1
+      tslib: 2.8.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react
+      - react-redux
+
+  '@descope/react-sdk@3.5.7(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(@types/react@19.2.14)(immer@11.2.10)(react@19.2.4)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)':
+    dependencies:
+      '@descope/access-key-management-widget': 0.10.19(@types/react@19.2.14)(react@19.2.4)
+      '@descope/applications-portal-widget': 0.9.19(@types/react@19.2.14)(react@19.2.4)
+      '@descope/audit-management-widget': 0.9.19(@types/react@19.2.14)(react@19.2.4)
+      '@descope/core-js-sdk': 2.78.0
+      '@descope/outbound-applications-widget': 0.7.26(@types/react@19.2.14)(react@19.2.4)
+      '@descope/role-management-widget': 0.10.19(@types/react@19.2.14)(react@19.2.4)
+      '@descope/sdk-helpers': 0.11.0
+      '@descope/tenant-profile-widget': 0.11.20(@types/react@19.2.14)(react@19.2.4)
+      '@descope/user-management-widget': 0.21.17(@types/react@19.2.14)(react@19.2.4)
+      '@descope/user-profile-widget': 0.21.6(@types/react@19.2.14)(react@19.2.4)
+      '@descope/web-component': 4.7.5(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@11.2.10)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-js-sdk': 1.54.7
+      '@types/react': 19.2.14
+      react: 19.2.4
+    transitivePeerDependencies:
+      - '@reduxjs/toolkit'
+      - immer
+      - react-redux
+      - redux
+      - redux-thunk
+
+  '@descope/role-management-widget@0.10.19(@types/react@19.2.14)(react@19.2.4)':
+    dependencies:
+      '@descope/sdk-component-drivers': 0.19.0
+      '@descope/sdk-helpers': 0.11.0
+      '@descope/sdk-mixins': 0.30.0(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@10.2.0)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-js-sdk': 1.54.7
+      '@reduxjs/toolkit': 2.15.0(@types/react@19.2.14)(react@19.2.4)
+      immer: 10.2.0
+      redux: 5.0.1
+      redux-thunk: 3.1.0(redux@5.0.1)
+      reselect: 5.1.1
+      tslib: 2.8.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react
+      - react-redux
+
+  '@descope/sdk-component-drivers@0.19.0':
+    dependencies:
+      '@descope/sdk-helpers': 0.11.0
+      tslib: 2.8.1
+
+  '@descope/sdk-helpers@0.11.0':
+    dependencies:
+      tslib: 2.8.1
+
+  '@descope/sdk-mixins@0.30.0(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@10.2.0)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)':
+    dependencies:
+      '@descope/sdk-component-drivers': 0.19.0
+      '@descope/sdk-helpers': 0.11.0
+      '@reduxjs/toolkit': 2.15.0(@types/react@19.2.14)(react@19.2.4)
+      immer: 10.2.0
+      redux: 5.0.1
+      redux-thunk: 3.1.0(redux@5.0.1)
+      tslib: 2.8.1
+
+  '@descope/sdk-mixins@0.30.0(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@11.2.10)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)':
+    dependencies:
+      '@descope/sdk-component-drivers': 0.19.0
+      '@descope/sdk-helpers': 0.11.0
+      '@reduxjs/toolkit': 2.15.0(@types/react@19.2.14)(react@19.2.4)
+      immer: 11.2.10
+      redux: 5.0.1
+      redux-thunk: 3.1.0(redux@5.0.1)
+      tslib: 2.8.1
+
+  '@descope/tenant-profile-widget@0.11.20(@types/react@19.2.14)(react@19.2.4)':
+    dependencies:
+      '@descope/sdk-component-drivers': 0.19.0
+      '@descope/sdk-helpers': 0.11.0
+      '@descope/sdk-mixins': 0.30.0(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@10.2.0)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-component': 4.7.5(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@10.2.0)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-js-sdk': 1.54.7
+      '@reduxjs/toolkit': 2.15.0(@types/react@19.2.14)(react@19.2.4)
+      immer: 10.2.0
+      redux: 5.0.1
+      redux-thunk: 3.1.0(redux@5.0.1)
+      reselect: 5.1.1
+      tslib: 2.8.1
+    optionalDependencies:
+      '@descope/core-js-sdk': 2.78.0
+    transitivePeerDependencies:
+      - '@types/react'
+      - react
+      - react-redux
+
+  '@descope/user-management-widget@0.21.17(@types/react@19.2.14)(react@19.2.4)':
+    dependencies:
+      '@descope/sdk-component-drivers': 0.19.0
+      '@descope/sdk-helpers': 0.11.0
+      '@descope/sdk-mixins': 0.30.0(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@10.2.0)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-component': 4.7.5(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@10.2.0)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-js-sdk': 1.54.7
+      '@reduxjs/toolkit': 2.15.0(@types/react@19.2.14)(react@19.2.4)
+      immer: 10.2.0
+      libphonenumber-js: 1.11.17
+      redux: 5.0.1
+      redux-thunk: 3.1.0(redux@5.0.1)
+      reselect: 5.1.1
+      tslib: 2.8.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - react
+      - react-redux
+
+  '@descope/user-profile-widget@0.21.6(@types/react@19.2.14)(react@19.2.4)':
+    dependencies:
+      '@descope/sdk-component-drivers': 0.19.0
+      '@descope/sdk-helpers': 0.11.0
+      '@descope/sdk-mixins': 0.30.0(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@10.2.0)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-component': 4.7.5(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@10.2.0)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-js-sdk': 1.54.7
+      '@reduxjs/toolkit': 2.15.0(@types/react@19.2.14)(react@19.2.4)
+      immer: 10.2.0
+      redux: 5.0.1
+      redux-thunk: 3.1.0(redux@5.0.1)
+      reselect: 5.1.1
+      tslib: 2.8.1
+    optionalDependencies:
+      '@descope/core-js-sdk': 2.78.0
+    transitivePeerDependencies:
+      - '@types/react'
+      - react
+      - react-redux
+
+  '@descope/web-component@4.7.5(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@10.2.0)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)':
+    dependencies:
+      '@descope/escape-markdown': 0.1.7
+      '@descope/sdk-helpers': 0.11.0
+      '@descope/sdk-mixins': 0.30.0(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@10.2.0)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-js-sdk': 1.54.7
+      '@fingerprintjs/fingerprintjs-pro': 3.11.6
+      tslib: 2.8.1
+    transitivePeerDependencies:
+      - '@reduxjs/toolkit'
+      - immer
+      - redux
+      - redux-thunk
+
+  '@descope/web-component@4.7.5(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@11.2.10)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)':
+    dependencies:
+      '@descope/escape-markdown': 0.1.7
+      '@descope/sdk-helpers': 0.11.0
+      '@descope/sdk-mixins': 0.30.0(@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4))(immer@11.2.10)(redux-thunk@3.1.0(redux@5.0.1))(redux@5.0.1)
+      '@descope/web-js-sdk': 1.54.7
+      '@fingerprintjs/fingerprintjs-pro': 3.11.6
+      tslib: 2.8.1
+    transitivePeerDependencies:
+      - '@reduxjs/toolkit'
+      - immer
+      - redux
+      - redux-thunk
+
+  '@descope/web-js-sdk@1.54.7':
+    dependencies:
+      '@descope/core-js-sdk': 2.78.0
+      '@fingerprintjs/fingerprintjs-pro': 3.11.6
+      js-cookie: 3.0.8
+      jwt-decode: 4.0.0
+      tslib: 2.8.1
 
   '@emnapi/runtime@1.11.3':
     dependencies:
       tslib: 2.8.1
     optional: true
+
+  '@fingerprintjs/fingerprintjs-pro@3.11.6':
+    dependencies:
+      tslib: 2.8.1
 
   '@img/colour@1.1.0':
     optional: true
@@ -1061,42 +1500,53 @@ snapshots:
   '@oxfmt/binding-win32-x64-msvc@0.76.0':
     optional: true
 
-  '@supabase/auth-js@2.119.0':
+  '@reduxjs/toolkit@2.15.0(@types/react@19.2.14)(react@19.2.4)':
+    dependencies:
+      '@standard-schema/spec': 1.1.0
+      '@standard-schema/utils': 0.3.0
+      immer: 11.2.10
+      redux: 5.0.1
+      redux-thunk: 3.1.0(redux@5.0.1)
+      reselect: 5.1.1
+    optionalDependencies:
+      '@types/react': 19.2.14
+      react: 19.2.4
+
+  '@standard-schema/spec@1.1.0': {}
+
+  '@standard-schema/utils@0.3.0': {}
+
+  '@supabase/auth-js@2.119.1':
     dependencies:
       tslib: 2.8.1
 
-  '@supabase/functions-js@2.119.0':
+  '@supabase/functions-js@2.119.1':
     dependencies:
       tslib: 2.8.1
 
   '@supabase/phoenix@0.4.5': {}
 
-  '@supabase/postgrest-js@2.119.0':
+  '@supabase/postgrest-js@2.119.1':
     dependencies:
       tslib: 2.8.1
 
-  '@supabase/realtime-js@2.119.0':
+  '@supabase/realtime-js@2.119.1':
     dependencies:
       '@supabase/phoenix': 0.4.5
       tslib: 2.8.1
 
-  '@supabase/ssr@0.12.7(@supabase/supabase-js@2.119.0)':
-    dependencies:
-      '@supabase/supabase-js': 2.119.0
-      cookie: 1.1.1
-
-  '@supabase/storage-js@2.119.0':
+  '@supabase/storage-js@2.119.1':
     dependencies:
       iceberg-js: 0.8.1
       tslib: 2.8.1
 
-  '@supabase/supabase-js@2.119.0':
+  '@supabase/supabase-js@2.119.1':
     dependencies:
-      '@supabase/auth-js': 2.119.0
-      '@supabase/functions-js': 2.119.0
-      '@supabase/postgrest-js': 2.119.0
-      '@supabase/realtime-js': 2.119.0
-      '@supabase/storage-js': 2.119.0
+      '@supabase/auth-js': 2.119.1
+      '@supabase/functions-js': 2.119.1
+      '@supabase/postgrest-js': 2.119.1
+      '@supabase/realtime-js': 2.119.1
+      '@supabase/storage-js': 2.119.1
 
   '@swc/helpers@0.5.23':
     dependencies:
@@ -1189,9 +1639,15 @@ snapshots:
 
   client-only@0.0.1: {}
 
-  cookie@1.1.1: {}
+  cross-fetch@4.1.0:
+    dependencies:
+      node-fetch: 2.7.0
+    transitivePeerDependencies:
+      - encoding
 
   csstype@3.2.3: {}
+
+  dequal@2.0.3: {}
 
   detect-libc@2.1.2: {}
 
@@ -1215,7 +1671,19 @@ snapshots:
 
   iceberg-js@0.8.1: {}
 
+  immer@10.2.0: {}
+
+  immer@11.2.10: {}
+
   jiti@2.7.0: {}
+
+  jose@5.2.2: {}
+
+  js-cookie@3.0.8: {}
+
+  jwt-decode@4.0.0: {}
+
+  libphonenumber-js@1.11.17: {}
 
   lightningcss-android-arm64@1.33.0:
     optional: true
@@ -1317,6 +1785,10 @@ snapshots:
       - '@types/node'
       - babel-plugin-macros
 
+  node-fetch@2.7.0:
+    dependencies:
+      whatwg-url: 5.0.0
+
   oxfmt@0.76.0:
     dependencies:
       tinypool: 2.2.0
@@ -1361,6 +1833,14 @@ snapshots:
       scheduler: 0.27.0
 
   react@19.2.4: {}
+
+  redux-thunk@3.1.0(redux@5.0.1):
+    dependencies:
+      redux: 5.0.1
+
+  redux@5.0.1: {}
+
+  reselect@5.1.1: {}
 
   scheduler@0.27.0: {}
 
@@ -1408,6 +1888,12 @@ snapshots:
       client-only: 0.0.1
       react: 19.2.4
 
+  swr@2.5.1(react@19.2.4):
+    dependencies:
+      dequal: 2.0.3
+      react: 19.2.4
+      use-sync-external-store: 1.7.0(react@19.2.4)
+
   tailwindcss@4.2.2: {}
 
   tailwindcss@4.3.5: {}
@@ -1416,8 +1902,21 @@ snapshots:
 
   tinypool@2.2.0: {}
 
+  tr46@0.0.3: {}
+
   tslib@2.8.1: {}
 
   typescript@5.9.3: {}
 
   undici-types@6.21.0: {}
+
+  use-sync-external-store@1.7.0(react@19.2.4):
+    dependencies:
+      react: 19.2.4
+
+  webidl-conversions@3.0.1: {}
+
+  whatwg-url@5.0.0:
+    dependencies:
+      tr46: 0.0.3
+      webidl-conversions: 3.0.1

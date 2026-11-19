@@ -1,222 +1,194 @@
-import { createClient } from "@supabase/supabase-js";
+#!/usr/bin/env node
+// Owner-only membership tool. Membership is the Descope role `playbook_member`; this script
+// is the only code that assigns or removes it. Run with the owner environment loaded, e.g.
+//   node --env-file=.env.owner scripts/manage-access.mjs invite person@example.com
+// Never expose DESCOPE_MANAGEMENT_KEY to the web app's public environment.
+import DescopeClient from "@descope/node-sdk";
 
-const USAGE =
-  "Usage: node scripts/manage-access.mjs <invite|finish-invite|replace-invite|grant|revoke> <email>";
+const ROLE = "playbook_member";
 
-const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
-const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const USAGE = `Usage: manage-access.mjs <command> [email]
 
-if (!url || !serviceRoleKey || !siteUrl) {
-  console.error(
-    "Set the Supabase URL, server-only service-role key, and app site URL in the owner environment.",
-  );
+  setup             Create the ${ROLE} role in Descope if it does not exist
+  invite  <email>   Invite a new person: creates the Descope user with the role and emails the invitation
+  grant   <email>   Give the role to an existing, email-verified Descope user (no email sent)
+  revoke  <email>   Remove the role and end every session for that user
+  status  <email>   Show the user's role and Descope state
+  list              List everyone who currently holds the role`;
+
+function fail(message) {
+  console.error(message);
   process.exit(1);
-}
-
-const supabase = createClient(url, serviceRoleKey, {
-  auth: { autoRefreshToken: false, persistSession: false },
-});
-const [command, rawEmail] = process.argv.slice(2);
-const email = rawEmail?.trim().toLowerCase();
-
-if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
-  console.error(USAGE);
-  process.exit(1);
-}
-
-class AccessError extends Error {}
-
-class PartialInviteError extends Error {
-  constructor(userId, cause) {
-    super(cause?.message ?? String(cause));
-    this.userId = userId;
-  }
 }
 
 function describe(error) {
-  return error?.message ?? String(error);
+  if (!error) return "unknown error";
+  return error.message ?? error.errorDescription ?? JSON.stringify(error);
 }
 
-async function findUserByEmail(targetEmail) {
-  for (let page = 1; page <= 100; page += 1) {
-    const { data, error } = await supabase.auth.admin.listUsers({ page, perPage: 200 });
-    if (error) throw error;
-    const user = data.users.find((candidate) => candidate.email?.toLowerCase() === targetEmail);
-    if (user) return user;
-    if (data.users.length < 200) return null;
-  }
-  throw new Error("User lookup exceeded its safety limit.");
+const projectId = process.env.NEXT_PUBLIC_DESCOPE_PROJECT_ID;
+const managementKey = process.env.DESCOPE_MANAGEMENT_KEY;
+const inviteUrl = process.env.DESCOPE_INVITE_URL;
+const approvedOrigins = (process.env.DESCOPE_APPROVED_INVITE_ORIGINS ?? "https://orderfilled.info")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+if (!projectId || !managementKey) {
+  fail("Set NEXT_PUBLIC_DESCOPE_PROJECT_ID and DESCOPE_MANAGEMENT_KEY in the owner environment.");
 }
 
-async function getMembership(userId) {
-  const { data, error } = await supabase
-    .from("app_memberships")
-    .select("status, revoked_at")
-    .eq("user_id", userId)
-    .maybeSingle();
-  if (error) throw error;
-  return data;
+const management = DescopeClient({ projectId, managementKey }).management;
+const users = management.user;
+
+const [command, rawEmail] = process.argv.slice(2);
+
+function normalizeEmail(value) {
+  const email = (value ?? "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail(`"${value ?? ""}" is not a valid email address.\n\n${USAGE}`);
+  return email;
 }
 
-async function activateNeverRevokedMembership(userId) {
-  const membership = await getMembership(userId);
-  if (membership?.revoked_at) {
-    throw new AccessError(
-      "This account was revoked. Invites never reactivate revoked accounts; use grant deliberately if intended.",
-    );
-  }
-  if (membership?.status === "active") return "already-active";
-
-  const now = new Date().toISOString();
-  if (membership) {
-    const { data, error } = await supabase
-      .from("app_memberships")
-      .update({ status: "active", updated_at: now })
-      .eq("user_id", userId)
-      .is("revoked_at", null)
-      .select("user_id");
-    if (error) throw error;
-    if (!data?.length)
-      throw new AccessError("Membership changed during activation; nothing was activated.");
-  } else {
-    const { error } = await supabase
-      .from("app_memberships")
-      .insert({ user_id: userId, status: "active", updated_at: now });
-    if (error) throw error;
-  }
-  return "activated";
+async function loadUser(email) {
+  const response = await users.load(email);
+  if (response.ok) return response.data;
+  if (response.code === 404 || /not found/i.test(response.error?.errorDescription ?? "")) return null;
+  fail(`Could not look up ${email} in Descope: ${describe(response.error)}`);
 }
 
-async function inviteAndActivate(targetEmail) {
-  const redirectTo = new URL("/auth/callback?next=/auth/setup-password", siteUrl).toString();
-  const { data, error } = await supabase.auth.admin.inviteUserByEmail(targetEmail, { redirectTo });
-  if (error) throw new AccessError(`Invitation was not sent: ${describe(error)}`);
+const holdsRole = (user) => (user.roleNames ?? []).includes(ROLE);
 
-  const invitedUser = data?.user;
-  if (!invitedUser?.id || invitedUser.email?.toLowerCase() !== targetEmail) {
-    throw new PartialInviteError(
-      invitedUser?.id ?? "unknown",
-      new Error("Supabase did not return the invited user."),
-    );
-  }
-
+function requireApprovedInviteUrl() {
+  if (!inviteUrl) fail("Set DESCOPE_INVITE_URL to the full invitation page URL, e.g. https://orderfilled.info/auth/invite.");
+  let origin;
   try {
-    await activateNeverRevokedMembership(invitedUser.id);
-  } catch (activationError) {
-    throw new PartialInviteError(invitedUser.id, activationError);
+    origin = new URL(inviteUrl).origin;
+  } catch {
+    fail("DESCOPE_INVITE_URL is not a valid URL.");
   }
-  return invitedUser.id;
+  if (!approvedOrigins.includes(origin)) {
+    fail(
+      `Refusing to send invitations that point at ${origin}. Approved origins: ${approvedOrigins.join(", ")}. ` +
+        "Preview and local origins stay out of production invitations unless listed in DESCOPE_APPROVED_INVITE_ORIGINS.",
+    );
+  }
+  return inviteUrl;
 }
 
-async function setRevoked(userId) {
-  const now = new Date().toISOString();
-  const { error } = await supabase
-    .from("app_memberships")
-    .upsert(
-      { user_id: userId, status: "revoked", revoked_at: now, updated_at: now },
-      { onConflict: "user_id" },
-    );
-  if (error) throw error;
+async function setup() {
+  const roles = await management.role.loadAll();
+  if (!roles.ok) fail(`Could not read Descope roles: ${describe(roles.error)}`);
+  if (roles.data.some((role) => role.name === ROLE)) {
+    console.log(`Role ${ROLE} already exists.`);
+    return;
+  }
+  const created = await management.role.create(ROLE, "Paid or invited Playbook member. Assigned only by the owner.");
+  if (!created.ok) fail(`Could not create role ${ROLE}: ${describe(created.error)}`);
+  console.log(`Created role ${ROLE}.`);
 }
 
-try {
-  if (command === "invite") {
-    const existing = await findUserByEmail(email);
-    if (existing) {
-      throw new AccessError(
-        "An account already exists for this email, so no invitation was sent and nothing changed. " +
-          "If an earlier invite was sent but not activated, run finish-invite. If an unused invite expired, run replace-invite.",
-      );
-    }
-    const userId = await inviteAndActivate(email);
-    console.log(`Invitation sent and membership activated for ${email} (user ${userId}).`);
-  } else if (command === "finish-invite") {
-    const user = await findUserByEmail(email);
-    if (!user) throw new AccessError("No account exists for this email. Run invite instead.");
-    if (!user.invited_at) {
-      throw new AccessError(
-        "This account was not created by an owner invitation, so it cannot be activated by finish-invite.",
-      );
-    }
-    const result = await activateNeverRevokedMembership(user.id);
-    console.log(
-      result === "already-active"
-        ? `Membership for ${email} was already active. Nothing changed.`
-        : `Membership activated for invited account ${email} (user ${user.id}).`,
+async function invite(email) {
+  const existing = await loadUser(email);
+  if (existing) {
+    fail(
+      holdsRole(existing)
+        ? `${email} is already a member.`
+        : `${email} already has a Descope account. If they should have access, run "grant ${email}".`,
     );
-  } else if (command === "replace-invite") {
-    const user = await findUserByEmail(email);
-    if (user) {
-      const membership = await getMembership(user.id);
-      if (
-        membership?.revoked_at ||
-        !user.invited_at ||
-        user.email_confirmed_at ||
-        user.last_sign_in_at
-      ) {
-        throw new AccessError(
-          "Only an unconfirmed, never-used, never-revoked invitation can be replaced. Nothing changed.",
-        );
-      }
-      const { error: deleteError } = await supabase.auth.admin.deleteUser(user.id);
-      if (deleteError)
-        throw new AccessError(`The old invitation could not be removed: ${describe(deleteError)}`);
-    }
-    const userId = await inviteAndActivate(email);
-    console.log(
-      `Replacement invitation sent and membership activated for ${email} (user ${userId}).`,
-    );
-  } else if (command === "grant") {
-    const user = await findUserByEmail(email);
-    if (!user) throw new AccessError("The account was not found.");
-    const { error } = await supabase.auth.admin.updateUserById(user.id, { ban_duration: "none" });
-    if (error) throw error;
-    const now = new Date().toISOString();
-    const { error: membershipError } = await supabase
-      .from("app_memberships")
-      .upsert(
-        { user_id: user.id, status: "active", revoked_at: null, updated_at: now },
-        { onConflict: "user_id" },
-      );
-    if (membershipError) throw membershipError;
-    console.log(`Access explicitly granted to ${email}.`);
-  } else if (command === "revoke") {
-    const user = await findUserByEmail(email);
-    if (!user) throw new AccessError("The account was not found.");
-    await setRevoked(user.id);
-    const { error } = await supabase.auth.admin.updateUserById(user.id, {
-      ban_duration: "876000h",
-    });
-    if (error) {
-      throw new AccessError(
-        `Membership was revoked (the app now blocks this account), but signing the user out of Supabase failed: ${describe(error)}. Re-run revoke to retry.`,
-      );
-    }
-    console.log(`Access revoked for ${email}.`);
-  } else {
-    throw new AccessError(USAGE);
   }
-} catch (error) {
-  if (error instanceof PartialInviteError) {
-    console.error(
-      [
-        "PARTIAL FAILURE: the invitation email WAS sent, but membership was NOT activated.",
-        `  Account: ${email} (user ${error.userId})`,
-        `  Reason: ${error.message}`,
-        "  Current state: the user can accept the invite and set a password, but the app will block them until membership is active.",
-        `  Recovery: fix the cause, then run: node scripts/manage-access.mjs finish-invite ${email}`,
-        "  Do not run invite again; it will refuse because the account now exists.",
-      ].join("\n"),
-    );
-    process.exitCode = 2;
-  } else if (error instanceof AccessError) {
-    console.error(`Access operation failed: ${error.message}`);
-    process.exitCode = 1;
-  } else {
-    console.error(
-      `Access operation failed: ${describe(error)}. Check the account state and owner credentials, then retry.`,
-    );
-    process.exitCode = 1;
+
+  const url = requireApprovedInviteUrl();
+  const response = await users.invite(email, { email, roles: [ROLE], inviteUrl: url, sendMail: true });
+  if (!response.ok) fail(`Descope could not create the invitation: ${describe(response.error)}`);
+  console.log(`Invitation sent to ${email}. Descope user ${response.data.userId} holds ${ROLE}.`);
+}
+
+async function grant(email) {
+  const user = await loadUser(email);
+  if (!user) fail(`${email} has no Descope account. Use "invite" for new people.`);
+  if (holdsRole(user)) fail(`${email} is already a member.`);
+  if (!user.verifiedEmail) fail(`${email} has not verified their email in Descope, so access cannot be granted yet.`);
+  if (user.status !== "enabled") fail(`${email} is ${user.status} in Descope. Resolve that first.`);
+
+  const response = await users.addRoles(user.userId, [ROLE]);
+  if (!response.ok) fail(`Could not grant ${ROLE}: ${describe(response.error)}`);
+  console.log(`Granted ${ROLE} to ${email} (Descope user ${user.userId}).`);
+}
+
+async function revoke(email) {
+  const user = await loadUser(email);
+  if (!user) fail(`${email} has no Descope account.`);
+
+  // Role first: the app denies access on the very next request once this succeeds.
+  if (holdsRole(user)) {
+    const removed = await users.removeRoles(user.userId, [ROLE]);
+    if (!removed.ok) fail(`Could not remove ${ROLE} from ${email}: ${describe(removed.error)}. Nothing was changed.`);
   }
+
+  const loggedOut = await users.logoutUserByUserId(user.userId);
+  if (!loggedOut.ok) {
+    fail(
+      `${ROLE} is removed from ${email}, but ending their sessions failed (${describe(loggedOut.error)}). ` +
+        `Re-run "revoke ${email}" to retry.`,
+    );
+  }
+
+  const after = await loadUser(email);
+  if (after && holdsRole(after)) fail(`${email} still holds ${ROLE} after revocation. Check Descope manually.`);
+  console.log(`Revoked ${email}: ${ROLE} removed and every session ended.`);
+}
+
+async function status(email) {
+  const user = await loadUser(email);
+  console.log(
+    JSON.stringify(
+      user
+        ? {
+            email,
+            userId: user.userId,
+            status: user.status,
+            verifiedEmail: Boolean(user.verifiedEmail),
+            roles: user.roleNames ?? [],
+            isMember: holdsRole(user) && user.status === "enabled",
+          }
+        : { email, descopeUser: null, isMember: false },
+      null,
+      2,
+    ),
+  );
+}
+
+async function list() {
+  const members = [];
+  for (let page = 0; ; page += 1) {
+    const response = await users.searchAll([], [ROLE], 100, page);
+    if (!response.ok) fail(`Could not list members: ${describe(response.error)}`);
+    members.push(...response.data);
+    if (response.data.length < 100) break;
+  }
+  console.table(members.map((user) => ({ email: user.email, status: user.status, userId: user.userId })));
+  console.log(`${members.length} member(s) hold ${ROLE}.`);
+}
+
+switch (command) {
+  case "setup":
+    await setup();
+    break;
+  case "invite":
+    await invite(normalizeEmail(rawEmail));
+    break;
+  case "grant":
+    await grant(normalizeEmail(rawEmail));
+    break;
+  case "revoke":
+    await revoke(normalizeEmail(rawEmail));
+    break;
+  case "status":
+    await status(normalizeEmail(rawEmail));
+    break;
+  case "list":
+    await list();
+    break;
+  default:
+    fail(USAGE);
 }

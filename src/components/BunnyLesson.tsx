@@ -1,25 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import useSWR from "swr";
 
 const BUNNY_ORIGIN = "https://player.mediadelivery.net";
 
 type BunnyLessonProps = {
-  libraryId: string;
-  videoId: string;
+  lessonId: string;
   active: boolean;
   label: string;
 };
 
-function embedUrl(libraryId: string, videoId: string) {
-  const params = new URLSearchParams({
-    autoplay: "false",
-    loop: "false",
-    muted: "false",
-    preload: "false",
-    responsive: "true",
-  });
-  return `${BUNNY_ORIGIN}/embed/${libraryId}/${videoId}?${params}`;
+async function fetchEmbedUrl(path: string): Promise<string> {
+  const response = await fetch(path, { credentials: "same-origin" });
+  if (!response.ok) throw new Error(String(response.status));
+  const body = (await response.json()) as { url?: unknown };
+  if (typeof body.url !== "string" || !body.url.startsWith(`${BUNNY_ORIGIN}/embed/`)) {
+    throw new Error("invalid");
+  }
+  return body.url;
 }
 
 function pausePlayer(frame: HTMLIFrameElement | null) {
@@ -29,9 +28,21 @@ function pausePlayer(frame: HTMLIFrameElement | null) {
   );
 }
 
-export default function BunnyLesson({ libraryId, videoId, active, label }: BunnyLessonProps) {
+export default function BunnyLesson({ lessonId, active, label }: BunnyLessonProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [hasBeenActive, setHasBeenActive] = useState(false);
+
+  // Keep the signed URL stable once loaded so the iframe never reloads mid-lesson.
+  const {
+    data: embedUrl,
+    error,
+    mutate,
+  } = useSWR(hasBeenActive ? `/api/video/${lessonId}` : null, fetchEmbedUrl, {
+    revalidateIfStale: false,
+    revalidateOnFocus: false,
+    revalidateOnReconnect: false,
+    shouldRetryOnError: false,
+  });
 
   useEffect(() => {
     if (active) setHasBeenActive(true);
@@ -43,15 +54,23 @@ export default function BunnyLesson({ libraryId, videoId, active, label }: Bunny
 
   return (
     <div className="video-lesson__player" role="group" aria-label={label}>
-      {hasBeenActive ? (
+      {embedUrl ? (
         <iframe
           ref={frameRef}
-          src={embedUrl(libraryId, videoId)}
+          src={embedUrl}
           title={label}
           loading="lazy"
           allow="accelerometer; gyroscope; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
         />
+      ) : null}
+      {error ? (
+        <div className="video-lesson__status" role="alert">
+          <p>This video could not be loaded.</p>
+          <button type="button" onClick={() => void mutate()}>
+            Try again
+          </button>
+        </div>
       ) : null}
     </div>
   );

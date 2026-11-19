@@ -1,5 +1,5 @@
-import Link from "next/link";
 import AuthCardFrame from "../auth-card-frame";
+import SignOutButton from "../sign-out-button";
 
 export default function AccessPendingPage() {
   return (
@@ -8,9 +8,7 @@ export default function AccessPendingPage() {
       title="Access isn’t active"
       description="Your account is signed in, but an owner must approve its membership before lessons are available."
     >
-      <Link className="auth-submit auth-submit--link" href="/auth/login">
-        Return to sign in
-      </Link>
+      <SignOutButton className="auth-submit">Sign out</SignOutButton>
     </AuthCardFrame>
   );
 }

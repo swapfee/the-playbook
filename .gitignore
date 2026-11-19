@@ -21,3 +21,6 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Membership migration working files contain member emails
+.migration/

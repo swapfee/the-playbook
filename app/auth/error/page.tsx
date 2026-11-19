@@ -7,15 +7,18 @@ export default async function AuthErrorPage({
   searchParams: Promise<{ reason?: string }>;
 }) {
   const params = await searchParams;
-  const message =
-    params.reason === "missing"
-      ? "This link did not include the verification information needed to continue. Ask your administrator to send a new invitation."
-      : params.reason === "expired"
-        ? "This link has expired. Request a fresh link to continue."
-        : "This link is invalid or has already been used. Request a fresh link to continue.";
+  const unavailable = params.reason === "unavailable";
 
   return (
-    <AuthCardFrame eyebrow="SECURE ACCESS" title="Link unavailable" description={message}>
+    <AuthCardFrame
+      eyebrow="SECURE ACCESS"
+      title={unavailable ? "Access is unavailable" : "Something went wrong"}
+      description={
+        unavailable
+          ? "We could not confirm your access right now. Try again in a moment."
+          : "We could not complete that request. Return to sign in and try again."
+      }
+    >
       <Link className="auth-submit auth-submit--link" href="/auth/login">
         Return to sign in
       </Link>

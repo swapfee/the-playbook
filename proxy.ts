@@ -1,69 +1,27 @@
-import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { getSupabasePublicConfig } from "./lib/supabase/config";
+import { decideBundleAccess } from "./lib/auth/access";
+import { SESSION_COOKIE } from "./lib/auth/session";
 
 function isClientBundle(pathname: string) {
   return pathname.startsWith("/_next/static/chunks/") && /\.(?:js|mjs|map)$/.test(pathname);
 }
 
+const noStore = { "Cache-Control": "private, no-store" };
+
 export async function proxy(request: NextRequest) {
-  const config = getSupabasePublicConfig();
-  if (!config) {
+  if (!process.env.NEXT_PUBLIC_DESCOPE_PROJECT_ID) {
     return new NextResponse("Authentication is temporarily unavailable.", {
       status: 503,
-      headers: { "Cache-Control": "private, no-store" },
+      headers: noStore,
     });
   }
 
-  let response = NextResponse.next({ request });
-  const supabase = createServerClient(config.url, config.publishableKey, {
-    cookieOptions: {
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      httpOnly: true,
-    },
-    cookies: {
-      getAll() {
-        return request.cookies.getAll();
-      },
-      setAll(cookiesToSet) {
-        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-        response = NextResponse.next({ request });
-        cookiesToSet.forEach(({ name, value, options }) =>
-          response.cookies.set(name, value, options),
-        );
-      },
-    },
-  });
-
-  const {
-    data: { user },
-    error: userError,
-  } = await supabase.auth.getUser();
-
   if (isClientBundle(request.nextUrl.pathname)) {
-    if (userError || !user) {
-      return new NextResponse(null, {
-        status: 404,
-        headers: { "Cache-Control": "private, no-store" },
-      });
-    }
-
-    const { data: membership, error } = await supabase
-      .from("app_memberships")
-      .select("status")
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-    if (error || membership?.status !== "active") {
-      return new NextResponse(null, {
-        status: 404,
-        headers: { "Cache-Control": "private, no-store" },
-      });
-    }
+    const access = await decideBundleAccess(request.cookies.get(SESSION_COOKIE)?.value);
+    if (!access.ok) return new NextResponse(null, { status: 404, headers: noStore });
   }
 
-  return response;
+  return NextResponse.next();
 }
 
 export const config = {

@@ -1,43 +1,21 @@
-import { redirect } from "next/navigation";
-import { resetPasswordAction } from "../../../lib/auth/actions";
-import { createClient } from "../../../lib/supabase/server";
+import Link from "next/link";
+import { flows } from "../../../lib/descope/flows";
 import AuthCardFrame from "../auth-card-frame";
-import NewPasswordForm from "../new-password-form";
+import DescopeFlow from "../descope-flow";
 
-export const dynamic = "force-dynamic";
-
-export default async function ResetPasswordPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ error?: string }>;
-}) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
-  if (error || !user) redirect("/auth/error?reason=invalid");
-  const params = await searchParams;
-
+export default function ResetPasswordPage() {
   return (
     <AuthCardFrame
-      eyebrow="ACCOUNT RECOVERY"
+      eyebrow="PASSWORD RESET"
       title="Choose a new password"
-      description="Use at least 12 characters for your new password."
-      footer="Access is by invitation only. Contact your administrator if you need help."
+      description="Use the link from your email to set a new password for your account."
+      footer={
+        <Link className="auth-secondary-link" href="/auth/login">
+          Back to sign in
+        </Link>
+      }
     >
-      <NewPasswordForm
-        key={params.error ?? "none"}
-        action={resetPasswordAction}
-        submitLabel="Update password"
-        serverError={
-          params.error
-            ? params.error === "password"
-              ? "Passwords must match and contain at least 12 characters."
-              : "We couldn’t update your password. Request a new link and try again."
-            : undefined
-        }
-      />
+      <DescopeFlow flowId={flows.recovery} />
     </AuthCardFrame>
   );
 }

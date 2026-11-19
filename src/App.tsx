@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PresentationChartData, PresentationCopy } from "./presentation-data";
-import { signOutAction } from "../lib/auth/actions";
+import { useSignOut } from "../lib/auth/use-sign-out";
 import BranchedMenu, {
   type BranchedMenuChild,
   type BranchedMenuItem,
@@ -64,6 +64,7 @@ function AnimatedWords({ words, startDelay }: { words: readonly string[]; startD
 }
 
 export default function App({ copy, menuItems, chartData }: AppProps) {
+  const { signOut, pending: signingOut } = useSignOut();
   const [slide, setSlide] = useState<SlideId>("cover");
   const [lastLesson, setLastLesson] = useState<SlideId | "">("");
   const stageRef = useRef<HTMLDivElement>(null);
@@ -132,14 +133,19 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
         aria-label={`Slide ${slideIndex + 1} of ${SLIDE_ORDER.length}`}
       >
         <PresentationGlow containerRef={stageRef} />
-        <form className="presentation-account" action={signOutAction}>
+        <div className="presentation-account">
           <AnimateIcon animateOnHover asChild>
-            <button className="presentation-account__signout" type="submit">
+            <button
+              className="presentation-account__signout"
+              type="button"
+              onClick={signOut}
+              disabled={signingOut}
+            >
               <LogOut size={18} aria-hidden="true" />
               <span>Sign out</span>
             </button>
           </AnimateIcon>
-        </form>
+        </div>
 
         <section
           className={`slide cover-slide ${slide === "cover" ? "slide--active" : ""}`}
@@ -1111,8 +1117,8 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
           <div className="lesson-content video-lesson-content">
             <h2 id="reading-market-direction-title">{copy.text[247]}</h2>
             <BunnyLesson
-              libraryId="814230"
-              videoId="dcc85f3a-3bdb-46a3-a564-66f0329844a2"
+            lessonId="reading-market-direction"
+
               active={slide === "reading-market-direction"}
               label={copy.text[248]}
             />
