@@ -1,3 +1,4 @@
+import "server-only";
 import DescopeClient from "@descope/node-sdk";
 
 let cachedClient: ReturnType<typeof DescopeClient> | undefined;

@@ -1,27 +1,37 @@
-import { flows } from "../../../lib/descope/flows";
-import AuthCardFrame from "../auth-card-frame";
-import DescopeFlow from "../descope-flow";
+import Script from "next/script";
+import { redirect } from "next/navigation";
+import { getSessionFromCookies } from "../../../lib/auth/session";
+import LoginPanel from "./login-panel";
+
+export const dynamic = "force-dynamic";
+
+const errors: Record<string, string> = {
+  credentials: "Email or password is incorrect.",
+  rate: "Too many attempts. Wait a moment and try again.",
+  unavailable: "Sign-in is temporarily unavailable. Try again shortly.",
+};
+
+const notices: Record<string, string> = {
+  "signed-out": "You have been signed out.",
+  "password-set": "Your password is set. Sign in with it to continue.",
+};
 
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ notice?: string }>;
+  searchParams: Promise<{ error?: string; notice?: string }>;
 }) {
   const params = await searchParams;
+  const session = await getSessionFromCookies();
+  if (session.state === "valid") redirect("/");
 
   return (
-    <AuthCardFrame
-      eyebrow="MEMBER SIGN IN"
-      title="Welcome back"
-      description="Sign in to continue to your private learning space."
-      footer="Access is by invitation only. Contact your administrator if you need help."
-    >
-      {params.notice === "signed-out" ? (
-        <p className="auth-notice" role="status">
-          You have been signed out.
-        </p>
-      ) : null}
-      <DescopeFlow flowId={flows.signIn} continueIfSignedIn={params.notice !== "signed-out"} />
-    </AuthCardFrame>
+    <>
+      <LoginPanel
+        error={params.error ? (errors[params.error] ?? errors.unavailable) : undefined}
+        notice={params.notice ? notices[params.notice] : undefined}
+      />
+      <Script src="/login-spotlight.js" strategy="afterInteractive" />
+    </>
   );
 }

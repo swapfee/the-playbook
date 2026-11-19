@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { AuthProvider } from "@descope/nextjs-sdk";
 import "../src/index.css";
 
 export const metadata: Metadata = {
@@ -19,14 +18,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <AuthProvider
-      projectId={process.env.NEXT_PUBLIC_DESCOPE_PROJECT_ID ?? ""}
-      baseUrl={process.env.NEXT_PUBLIC_DESCOPE_BASE_URL || undefined}
-      sessionTokenViaCookie
-    >
-      <html lang="en" className="bg-background">
-        <body>{children}</body>
-      </html>
-    </AuthProvider>
+    <html lang="en" className="bg-background">
+      <body>{children}</body>
+    </html>
   );
 }

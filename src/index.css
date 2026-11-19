@@ -2251,6 +2251,13 @@
   text-align: center;
 }
 
+.auth-field-hint {
+  margin: -0.5rem 0 0;
+  color: var(--auth-muted, rgba(255, 255, 255, 0.6));
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
 .auth-error,
 .auth-notice {
   margin: 18px 0 0;

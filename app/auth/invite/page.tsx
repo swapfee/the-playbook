@@ -1,16 +1,10 @@
-import { flows } from "../../../lib/descope/flows";
-import AuthCardFrame from "../auth-card-frame";
-import DescopeFlow from "../descope-flow";
+import type { Metadata } from "next";
+import LinkConfirmation from "../link-confirmation";
 
-export default function InvitePage() {
-  return (
-    <AuthCardFrame
-      eyebrow="INVITATION"
-      title="Set up your access"
-      description="Confirm your invitation and choose a password to open your private learning space."
-      footer="This invitation is personal. If it was not meant for you, close this page."
-    >
-      <DescopeFlow flowId={flows.invite} />
-    </AuthCardFrame>
-  );
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = { referrer: "no-referrer" };
+
+export default async function InvitePage({ searchParams }: { searchParams: Promise<{ t?: string }> }) {
+  const { t } = await searchParams;
+  return <LinkConfirmation purpose="invite" token={t} />;
 }
