@@ -249,6 +249,8 @@ export const presentationCopy = {
     "Contents",
     "Next",
     "→",
+    "Reading Market Direction",
+    "Reading Market Direction video",
   ],
   attributes: [
     "BULLISH",

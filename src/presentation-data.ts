@@ -115,7 +115,11 @@ export const presentationMenuItems: BranchedMenuItem[] = [
   {
     label: "04 — Top Down Analysis",
     children: [
-      unavailable("reading-market-direction", "Reading Market Direction"),
+      {
+        value: "reading-market-direction",
+        label: "Reading Market Direction",
+        slideId: "reading-market-direction",
+      },
       unavailable("support-resistance", "Support & Resistance"),
       unavailable("breakout", "Breakout"),
       unavailable("retest", "Retest"),

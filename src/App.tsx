@@ -16,6 +16,7 @@ import TakeProfitChart from "./components/TakeProfitChart";
 import RetracementReversalChart from "./components/RetracementReversalChart";
 import LongShortExampleChart from "./components/LongShortExampleChart";
 import TradePlaybackChart from "./components/TradePlaybackChart";
+import WistiaLesson from "./components/WistiaLesson";
 
 const SLIDE_ORDER = [
   "cover",
@@ -41,6 +42,7 @@ const SLIDE_ORDER = [
   "nonfarm-payrolls-nfp",
   "consumer-price-index-cpi",
   "where-to-find-news",
+  "reading-market-direction",
 ] as const;
 type SlideId = (typeof SLIDE_ORDER)[number];
 
@@ -75,7 +77,7 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target;
       if (target instanceof Element) {
-        if (target.closest(".branched-menu")) return;
+        if (target.closest(".branched-menu, wistia-player, .video-lesson__player")) return;
         const tag = target.tagName;
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
         if (tag === "A" || target.closest("a")) return;
@@ -1081,6 +1083,45 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
                 className="back-control"
                 type="button"
                 onClick={() => goToSlide("consumer-price-index-cpi")}
+              >
+                <span aria-hidden="true">{copy.text[242]}</span>
+                <span>{copy.text[243]}</span>
+              </button>
+              <button className="back-control" type="button" onClick={() => goToSlide("contents")}>
+                <span>{copy.text[244]}</span>
+              </button>
+            </div>
+            <button
+              className="next-control"
+              type="button"
+              onClick={() => goToSlide("reading-market-direction")}
+            >
+              <span>{copy.text[245]}</span>
+              <span aria-hidden="true">{copy.text[246]}</span>
+            </button>
+          </footer>
+        </section>
+
+        <section
+          id="reading-market-direction"
+          className={`slide lesson-slide video-lesson-slide ${slide === "reading-market-direction" ? "slide--active" : ""}`}
+          aria-hidden={slide !== "reading-market-direction"}
+          aria-labelledby="reading-market-direction-title"
+        >
+          <div className="lesson-content video-lesson-content">
+            <h2 id="reading-market-direction-title">{copy.text[247]}</h2>
+            <WistiaLesson
+              mediaId="0hfa7nksc8"
+              active={slide === "reading-market-direction"}
+              label={copy.text[248]}
+            />
+          </div>
+          <footer className="lesson-footer">
+            <div className="lesson-footer__group">
+              <button
+                className="back-control"
+                type="button"
+                onClick={() => goToSlide("where-to-find-news")}
               >
                 <span aria-hidden="true">{copy.text[242]}</span>
                 <span>{copy.text[243]}</span>
