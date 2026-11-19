@@ -17,7 +17,7 @@ export default function LoginPanel({ error, notice }: LoginPanelProps) {
     <main className="auth-shell">
       <header className="auth-header">
         <Link className="auth-brand" href="/auth/login">
-          THE PLAYBOOK
+          PLAYBOOK
         </Link>
         <span className="auth-header-note">PRIVATE ACCESS</span>
       </header>

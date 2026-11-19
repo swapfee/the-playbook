@@ -5,7 +5,7 @@ export const presentationCopy = {
     "PRESENTED BY: @himnotwho",
     "Begin",
     "→",
-    "THE PLAYBOOK",
+    "PLAYBOOK",
     "Contents",
     "←",
     "Back",

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "../src/index.css";
 
 export const metadata: Metadata = {
-  title: "The Playbook",
+  title: "Playbook",
   description:
     "A trading presentation introduces core foundations, analysis, and execution, sharing practical lessons for learners looking to apply trading knowledge.",
   robots: {

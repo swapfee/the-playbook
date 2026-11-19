@@ -1,6 +1,6 @@
-# The Playbook
+# Playbook
 
-Next.js 16 App Router application for The Playbook trading education presentation.
+Next.js 16 App Router application for Playbook trading education presentation.
 
 ## Project structure
 
