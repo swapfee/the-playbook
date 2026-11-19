@@ -263,7 +263,7 @@ export const presentationCopy = {
     "Next lesson unavailable",
   ],
   words: {
-    title: ["The", "Playbook"],
+    title: ["Playbook"],
     subtitle: ["FOUNDATIONS ·", "ANALYSIS ·", "EXECUTION"],
   },
 } as const;
