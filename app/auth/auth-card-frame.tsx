@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Script from "next/script";
 import type { ReactNode } from "react";
 
 type AuthCardFrameProps = {
@@ -40,7 +41,7 @@ export default function AuthCardFrame({
           </div>
         </div>
       </main>
-      <script src="/login-spotlight.js" defer />
+      <Script src="/login-spotlight.js" strategy="afterInteractive" />
     </>
   );
 }
