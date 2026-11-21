@@ -21,6 +21,8 @@ type PlaybackGrant = {
   viewerId?: string;
 };
 
+// Mux Data environment keys are public by design: they ship to the browser and only allow sending data.
+const MUX_DATA_ENV_KEY = "n5hsiiqm6crsk6b6r2l4fp94l";
 const MUX_DATA_PLAYER_NAME = "playbook-lesson-player";
 const MUX_DATA_VIDEO_SERIES = "The Playbook";
 
@@ -152,7 +154,7 @@ export default function MuxLesson({ lessonId, active, label }: MuxLessonProps) {
                 resume.current.playing = false;
               }}
             />
-            <MuxData metadata={analytics} />
+            <MuxData envKey={MUX_DATA_ENV_KEY} metadata={analytics} />
           </VideoSkin>
         </VideoPlayer>
       ) : null}
