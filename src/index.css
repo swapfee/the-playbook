@@ -1577,38 +1577,52 @@
 }
 
 .video-lesson__player {
+  --video-radius: clamp(12px, 1.6vw, 22px);
   position: relative;
   width: 100%;
   max-width: 1152px;
   margin: auto;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: clamp(12px, 1.6vw, 22px);
+  isolation: isolate;
+  border-radius: var(--video-radius);
+  /* overflow + radius alone does not clip the video and poster layers the browser composites separately */
+  clip-path: inset(0 round var(--video-radius));
   background: #0a0a0a;
   outline: 1px solid rgb(255 255 255 / 0.1);
   outline-offset: -1px;
 }
 
 .video-lesson__skin {
+  --media-border-radius: var(--video-radius);
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: inherit;
+  border-radius: var(--video-radius);
   overflow: hidden;
+  clip-path: inset(0 round var(--video-radius));
+}
+
+.video-lesson__skin video,
+.video-lesson__skin .media-poster,
+.video-lesson__skin .media-poster-image {
+  border-radius: var(--video-radius);
 }
 
 .video-lesson__skin video {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: inherit;
 }
 
 .video-lesson__skin:fullscreen,
-.video-lesson__skin:fullscreen video {
+.video-lesson__skin:fullscreen video,
+.video-lesson__skin:fullscreen .media-poster,
+.video-lesson__skin:fullscreen .media-poster-image {
   border-radius: 0;
+  clip-path: none;
 }
 
 /* Side-by-side lesson panels when the viewport is wide enough */
