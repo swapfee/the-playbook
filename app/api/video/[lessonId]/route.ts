@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { getAccess } from "../../../../lib/auth/access";
-import { signedEmbedUrl } from "../../../../lib/video/bunny";
-import { getLessonSource } from "../../../../lib/video/lessons";
+import { getLessonPlaybackId, isKnownLesson } from "../../../../lib/video/lessons";
+import { signPlaybackTokens } from "../../../../lib/video/mux";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 const headers = { "Cache-Control": "private, no-store" };
 
@@ -19,12 +20,17 @@ export async function GET(_request: Request, { params }: { params: Promise<{ les
   }
 
   const { lessonId } = await params;
-  const source = getLessonSource(lessonId);
-  if (!source) return fail(404, "not_found");
+  if (!isKnownLesson(lessonId)) return fail(404, "not_found");
 
-  const tokenKey = process.env.BUNNY_EMBED_TOKEN_KEY;
-  if (!tokenKey) return fail(503, "unavailable");
+  const playbackId = getLessonPlaybackId(lessonId);
+  const keyId = process.env.MUX_SIGNING_KEY_ID;
+  const privateKey = process.env.MUX_SIGNING_PRIVATE_KEY;
+  if (!playbackId || !keyId || !privateKey) return fail(503, "unavailable");
 
-  const url = signedEmbedUrl(source.libraryId, source.videoId, tokenKey);
-  return NextResponse.json({ url }, { headers });
+  try {
+    return NextResponse.json(signPlaybackTokens(playbackId, keyId, privateKey), { headers });
+  } catch {
+    // A malformed key is a configuration fault; never echo it or the cause.
+    return fail(503, "unavailable");
+  }
 }

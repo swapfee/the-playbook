@@ -16,7 +16,7 @@ import TakeProfitChart from "./components/TakeProfitChart";
 import RetracementReversalChart from "./components/RetracementReversalChart";
 import LongShortExampleChart from "./components/LongShortExampleChart";
 import TradePlaybackChart from "./components/TradePlaybackChart";
-import BunnyLesson from "./components/BunnyLesson";
+import MuxLesson from "./components/MuxLesson";
 
 const SLIDE_ORDER = [
   "cover",
@@ -1116,9 +1116,8 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
         >
           <div className="lesson-content video-lesson-content">
             <h2 id="reading-market-direction-title">{copy.text[247]}</h2>
-            <BunnyLesson
-            lessonId="reading-market-direction"
-
+            <MuxLesson
+              lessonId="reading-market-direction"
               active={slide === "reading-market-direction"}
               label={copy.text[248]}
             />

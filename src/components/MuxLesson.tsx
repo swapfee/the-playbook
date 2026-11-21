@@ -1,0 +1,142 @@
+"use client";
+
+import "@videojs/react/video/skin.css";
+import { MuxVideo } from "@videojs/react/media/mux-video";
+import { VideoPlayer, VideoSkin } from "@videojs/react/video";
+import { useEffect, useMemo, useRef } from "react";
+import useSWR from "swr";
+
+type MuxLessonProps = {
+  lessonId: string;
+  active: boolean;
+  label: string;
+};
+
+type PlaybackGrant = {
+  playbackId: string;
+  expiresAt: number;
+  tokens: { playback: string; poster: string; storyboard: string };
+};
+
+// Renew this long before expiry so segment requests never see an expired token.
+const RENEW_BEFORE_EXPIRY_MS = 10 * 60 * 1000;
+const RETRY_AFTER_FAILURE_MS = 15 * 1000;
+
+async function fetchGrant(path: string): Promise<PlaybackGrant> {
+  const response = await fetch(path, { credentials: "same-origin", cache: "no-store" });
+  if (!response.ok) throw new Error(String(response.status));
+  const body = (await response.json()) as Partial<PlaybackGrant>;
+  const tokens = body.tokens;
+  if (
+    typeof body.playbackId !== "string" ||
+    typeof body.expiresAt !== "number" ||
+    typeof tokens?.playback !== "string" ||
+    typeof tokens.poster !== "string" ||
+    typeof tokens.storyboard !== "string"
+  ) {
+    throw new Error("invalid");
+  }
+  return body as PlaybackGrant;
+}
+
+function msUntilRenewal(grant: PlaybackGrant) {
+  return grant.expiresAt * 1000 - Date.now() - RENEW_BEFORE_EXPIRY_MS;
+}
+
+export default function MuxLesson({ lessonId, active, label }: MuxLessonProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const hasBeenActive = useRef(false);
+  const resume = useRef({ time: 0, playing: false });
+  const renewedToken = useRef<string | null>(null);
+
+  if (active) hasBeenActive.current = true;
+
+  const {
+    data: grant,
+    error,
+    mutate,
+  } = useSWR(hasBeenActive.current ? `/api/video/${lessonId}` : null, fetchGrant, {
+    revalidateIfStale: false,
+    revalidateOnFocus: false,
+    revalidateOnReconnect: false,
+    shouldRetryOnError: false,
+    refreshInterval: (latest) => (latest ? Math.max(RETRY_AFTER_FAILURE_MS, msUntilRenewal(latest)) : 0),
+  });
+
+  const source = useMemo(
+    () =>
+      grant && {
+        playbackId: grant.playbackId,
+        playback: { token: grant.tokens.playback },
+        poster: { token: grant.tokens.poster },
+        storyboard: { token: grant.tokens.storyboard },
+      },
+    [grant],
+  );
+
+  useEffect(() => {
+    if (!active) videoRef.current?.pause();
+  }, [active]);
+
+  // Timers pause in hidden tabs, so check on return whether the token needs renewing.
+  useEffect(() => {
+    if (!grant) return;
+    const renewIfDue = () => {
+      if (document.visibilityState === "visible" && msUntilRenewal(grant) <= 0) void mutate();
+    };
+    document.addEventListener("visibilitychange", renewIfDue);
+    return () => document.removeEventListener("visibilitychange", renewIfDue);
+  }, [grant, mutate]);
+
+  // A renewed token is a new stream URL, so put the viewer back where they were.
+  useEffect(() => {
+    const token = grant?.tokens.playback ?? null;
+    if (!token) return;
+    const previous = renewedToken.current;
+    renewedToken.current = token;
+    const video = videoRef.current;
+    if (!previous || previous === token || !video) return;
+
+    const { time, playing } = resume.current;
+    const restore = () => {
+      video.currentTime = time;
+      if (playing) void video.play().catch(() => undefined);
+    };
+    video.addEventListener("loadedmetadata", restore, { once: true });
+    return () => video.removeEventListener("loadedmetadata", restore);
+  }, [grant]);
+
+  return (
+    <div className="video-lesson__player" role="group" aria-label={label}>
+      {source ? (
+        <VideoPlayer>
+          <VideoSkin className="video-lesson__skin">
+            <MuxVideo
+              ref={videoRef}
+              source={source}
+              playsInline
+              crossOrigin="anonymous"
+              onTimeUpdate={(event) => {
+                if (!event.currentTarget.seeking) resume.current.time = event.currentTarget.currentTime;
+              }}
+              onPlay={() => {
+                resume.current.playing = true;
+              }}
+              onPause={() => {
+                resume.current.playing = false;
+              }}
+            />
+          </VideoSkin>
+        </VideoPlayer>
+      ) : null}
+      {error && !grant ? (
+        <div className="video-lesson__status" role="alert">
+          <p>This video could not be loaded.</p>
+          <button type="button" onClick={() => void mutate()}>
+            Try again
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
