@@ -113,7 +113,7 @@ export default function RetracementReversalChart({
     });
     seriesRef.current = series;
 
-    const fitAndOverlay = () => {
+    const readGeometry = () => {
       const seriesApi = seriesRef.current;
       if (!seriesApi) return;
 
@@ -121,25 +121,12 @@ export default function RetracementReversalChart({
       const height = plot.clientHeight;
       if (width <= 0 || height <= 0) return;
 
-      const barCount = activeDataset.data.length;
-      seriesApi.setData(activeDataset.data);
-
-      chart.resize(Math.floor(width), Math.floor(height));
-      fitCandleSequenceToPlot(chart, {
-        barCount,
-        plotWidth: width,
-        labelReservePx: labelReservePx(width, 0),
-        maxBarSpacing: 12,
-        minBarSpacing: 2,
-      });
-
-      const timeWidth = chart.timeScale().width();
+      const timeScale = chart.timeScale();
+      const timeWidth = timeScale.width();
       if (timeWidth <= 0) return;
 
-      const x0 = chart
-        .timeScale()
-        .logicalToCoordinate(activeDataset.highlightStartIndex as Logical);
-      const x1 = chart.timeScale().logicalToCoordinate(activeDataset.highlightEndIndex as Logical);
+      const x0 = timeScale.logicalToCoordinate(activeDataset.highlightStartIndex as Logical);
+      const x1 = timeScale.logicalToCoordinate(activeDataset.highlightEndIndex as Logical);
       const yReference = seriesApi.priceToCoordinate(activeDataset.referenceHigherLow);
 
       let yHighlightTop: number | null = null;
@@ -175,7 +162,7 @@ export default function RetracementReversalChart({
         return;
       }
 
-      setGeometry({
+      const next: OverlayGeometry = {
         width,
         height,
         timeWidth,
@@ -185,14 +172,56 @@ export default function RetracementReversalChart({
         yHighlightBottom: Math.max(yHighlightTop, yHighlightBottom),
         yReference,
         mode: activeMode,
-      });
+      };
+      setGeometry((prev) =>
+        prev &&
+        prev.width === next.width &&
+        prev.height === next.height &&
+        prev.timeWidth === next.timeWidth &&
+        prev.highlightX0 === next.highlightX0 &&
+        prev.highlightX1 === next.highlightX1 &&
+        prev.yHighlightTop === next.yHighlightTop &&
+        prev.yHighlightBottom === next.yHighlightBottom &&
+        prev.yReference === next.yReference &&
+        prev.mode === next.mode
+          ? prev
+          : next,
+      );
     };
+
+    const fitAndOverlay = () => {
+      const seriesApi = seriesRef.current;
+      if (!seriesApi) return;
+
+      const width = plot.clientWidth;
+      const height = plot.clientHeight;
+      if (width <= 0 || height <= 0) return;
+
+      seriesApi.setData(activeDataset.data);
+
+      chart.resize(Math.floor(width), Math.floor(height));
+      fitCandleSequenceToPlot(chart, {
+        barCount: activeDataset.data.length,
+        plotWidth: width,
+        labelReservePx: labelReservePx(width, 0),
+        maxBarSpacing: 12,
+        minBarSpacing: 2,
+      });
+
+      readGeometry();
+    };
+
+    chart.timeScale().subscribeVisibleLogicalRangeChange(readGeometry);
+    chart.timeScale().subscribeSizeChange(readGeometry);
 
     let fitFrame = 0;
     const scheduleFit = () => {
       cancelAnimationFrame(fitFrame);
       fitFrame = requestAnimationFrame(() => {
-        fitFrame = requestAnimationFrame(fitAndOverlay);
+        fitFrame = requestAnimationFrame(() => {
+          fitAndOverlay();
+          fitFrame = requestAnimationFrame(readGeometry);
+        });
       });
     };
     const observer = new ResizeObserver(scheduleFit);
@@ -202,6 +231,8 @@ export default function RetracementReversalChart({
     return () => {
       cancelAnimationFrame(fitFrame);
       observer.disconnect();
+      chart.timeScale().unsubscribeVisibleLogicalRangeChange(readGeometry);
+      chart.timeScale().unsubscribeSizeChange(readGeometry);
       chart.remove();
       seriesRef.current = null;
       setGeometry(null);
