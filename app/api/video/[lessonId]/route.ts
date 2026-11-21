@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { getAccess } from "../../../../lib/auth/access";
-import { getLessonPlaybackId, isKnownLesson } from "../../../../lib/video/lessons";
+import { getLessonPlaybackId, getLessonTitle, isKnownLesson } from "../../../../lib/video/lessons";
 import { signPlaybackTokens } from "../../../../lib/video/mux";
+import { getAnonymousViewerId } from "../../../../lib/video/viewer";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -28,7 +29,13 @@ export async function GET(_request: Request, { params }: { params: Promise<{ les
   if (!playbackId || !keyId || !privateKey) return fail(503, "unavailable");
 
   try {
-    return NextResponse.json(signPlaybackTokens(playbackId, keyId, privateKey), { headers });
+    const grant = signPlaybackTokens(playbackId, keyId, privateKey);
+    const title = getLessonTitle(lessonId);
+    const viewerId = getAnonymousViewerId(access.userId);
+    return NextResponse.json(
+      { ...grant, ...(title ? { title } : {}), ...(viewerId ? { viewerId } : {}) },
+      { headers },
+    );
   } catch {
     // A malformed key is a configuration fault; never echo it or the cause.
     return fail(503, "unavailable");

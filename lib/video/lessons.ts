@@ -4,6 +4,16 @@ const lessonPlaybackIdVars: Record<string, string> = {
   "reading-market-direction": "MUX_PLAYBACK_ID_READING_MARKET_DIRECTION",
 };
 
+// Stable analytics titles, kept apart from the slide copy so a wording or language
+// change never splits one lesson into two in Mux Data.
+const lessonTitles: Record<string, string> = {
+  "reading-market-direction": "Reading Market Direction",
+};
+
+export function getLessonTitle(lessonId: string): string | null {
+  return Object.hasOwn(lessonTitles, lessonId) ? lessonTitles[lessonId] : null;
+}
+
 export function getLessonPlaybackId(lessonId: string): string | null {
   if (!Object.hasOwn(lessonPlaybackIdVars, lessonId)) return null;
   const playbackId = process.env[lessonPlaybackIdVars[lessonId]]?.trim();

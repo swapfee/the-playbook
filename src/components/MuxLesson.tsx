@@ -1,6 +1,7 @@
 "use client";
 
 import "@videojs/react/video/skin.css";
+import { MuxData } from "@videojs/react/extensions/mux-data";
 import { MuxVideo } from "@videojs/react/media/mux-video";
 import { VideoPlayer, VideoSkin } from "@videojs/react/video";
 import { useEffect, useMemo, useRef } from "react";
@@ -16,7 +17,12 @@ type PlaybackGrant = {
   playbackId: string;
   expiresAt: number;
   tokens: { playback: string; poster: string; storyboard: string };
+  title?: string;
+  viewerId?: string;
 };
+
+const MUX_DATA_PLAYER_NAME = "playbook-lesson-player";
+const MUX_DATA_VIDEO_SERIES = "The Playbook";
 
 // Renew this long before expiry so segment requests never see an expired token.
 const RENEW_BEFORE_EXPIRY_MS = 10 * 60 * 1000;
@@ -36,7 +42,13 @@ async function fetchGrant(path: string): Promise<PlaybackGrant> {
   ) {
     throw new Error("invalid");
   }
-  return body as PlaybackGrant;
+  return {
+    playbackId: body.playbackId,
+    expiresAt: body.expiresAt,
+    tokens: { playback: tokens.playback, poster: tokens.poster, storyboard: tokens.storyboard },
+    title: typeof body.title === "string" ? body.title : undefined,
+    viewerId: typeof body.viewerId === "string" ? body.viewerId : undefined,
+  };
 }
 
 function msUntilRenewal(grant: PlaybackGrant) {
@@ -72,6 +84,20 @@ export default function MuxLesson({ lessonId, active, label }: MuxLessonProps) {
         storyboard: { token: grant.tokens.storyboard },
       },
     [grant],
+  );
+
+  // Keyed on the values, not the grant, so a token renewal never hands Mux Data a new object.
+  const title = grant?.title;
+  const viewerId = grant?.viewerId;
+  const analytics = useMemo(
+    () => ({
+      player_name: MUX_DATA_PLAYER_NAME,
+      video_title: title ?? label,
+      video_series: MUX_DATA_VIDEO_SERIES,
+      video_stream_type: "on-demand" as const,
+      ...(viewerId ? { viewer_user_id: viewerId } : {}),
+    }),
+    [title, viewerId, label],
   );
 
   useEffect(() => {
@@ -126,6 +152,7 @@ export default function MuxLesson({ lessonId, active, label }: MuxLessonProps) {
                 resume.current.playing = false;
               }}
             />
+            <MuxData metadata={analytics} />
           </VideoSkin>
         </VideoPlayer>
       ) : null}
