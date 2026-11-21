@@ -1583,6 +1583,7 @@
   margin: auto;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  border-radius: clamp(12px, 1.6vw, 22px);
   background: #0a0a0a;
   outline: 1px solid rgb(255 255 255 / 0.1);
   outline-offset: -1px;
@@ -1594,12 +1595,20 @@
   display: block;
   width: 100%;
   height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
 }
 
 .video-lesson__skin video {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  border-radius: inherit;
+}
+
+.video-lesson__skin:fullscreen,
+.video-lesson__skin:fullscreen video {
+  border-radius: 0;
 }
 
 /* Side-by-side lesson panels when the viewport is wide enough */
