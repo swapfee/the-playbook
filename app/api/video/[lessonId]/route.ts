@@ -29,7 +29,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ les
   if (!playbackId || !keyId || !privateKey) return fail(503, "unavailable");
 
   try {
-    const grant = signPlaybackTokens(playbackId, keyId, privateKey);
+    const grant = signPlaybackTokens(
+      playbackId,
+      keyId,
+      privateKey,
+      process.env.MUX_PLAYBACK_RESTRICTION_ID || undefined,
+    );
     const title = getLessonTitle(lessonId);
     const viewerId = getAnonymousViewerId(access.userId);
     return NextResponse.json(
