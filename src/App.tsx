@@ -43,6 +43,7 @@ const SLIDE_ORDER = [
   "consumer-price-index-cpi",
   "where-to-find-news",
   "reading-market-direction",
+  "support-resistance",
 ] as const;
 type SlideId = (typeof SLIDE_ORDER)[number];
 
@@ -1128,6 +1129,45 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
                 className="back-control"
                 type="button"
                 onClick={() => goToSlide("where-to-find-news")}
+              >
+                <span aria-hidden="true">{copy.text[242]}</span>
+                <span>{copy.text[243]}</span>
+              </button>
+              <button className="back-control" type="button" onClick={() => goToSlide("contents")}>
+                <span>{copy.text[244]}</span>
+              </button>
+            </div>
+            <button
+              className="next-control"
+              type="button"
+              onClick={() => goToSlide("support-resistance")}
+            >
+              <span>{copy.text[245]}</span>
+              <span aria-hidden="true">{copy.text[246]}</span>
+            </button>
+          </footer>
+        </section>
+
+        <section
+          id="support-resistance"
+          className={`slide lesson-slide video-lesson-slide ${slide === "support-resistance" ? "slide--active" : ""}`}
+          aria-hidden={slide !== "support-resistance"}
+          aria-labelledby="support-resistance-title"
+        >
+          <div className="lesson-content video-lesson-content">
+            <h2 id="support-resistance-title">{copy.text[249]}</h2>
+            <MuxLesson
+              lessonId="support-resistance"
+              active={slide === "support-resistance"}
+              label={copy.text[250]}
+            />
+          </div>
+          <footer className="lesson-footer">
+            <div className="lesson-footer__group">
+              <button
+                className="back-control"
+                type="button"
+                onClick={() => goToSlide("reading-market-direction")}
               >
                 <span aria-hidden="true">{copy.text[242]}</span>
                 <span>{copy.text[243]}</span>

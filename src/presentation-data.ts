@@ -120,7 +120,11 @@ export const presentationMenuItems: BranchedMenuItem[] = [
         label: "Reading Market Direction",
         slideId: "reading-market-direction",
       },
-      unavailable("support-resistance", "Support & Resistance"),
+      {
+        value: "support-resistance",
+        label: "Support & Resistance",
+        slideId: "support-resistance",
+      },
       unavailable("breakout", "Breakout"),
       unavailable("retest", "Retest"),
       unavailable("continuation", "Continuation"),
