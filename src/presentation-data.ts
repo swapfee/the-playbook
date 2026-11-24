@@ -60,7 +60,7 @@ export const presentationMenuItems: BranchedMenuItem[] = [
     label: "02 — Trading Terminology",
     children: [
       { value: "bullish-bearish", label: "Bullish & Bearish", slideId: "bullish-bearish" },
-      { value: "chart-basics", label: "Chart Basics", group: true },
+      { value: "chart-basics", label: "Chart Basics", group: true, collapsible: true },
       { value: "candlesticks", label: "Candlesticks", slideId: "candlesticks", nested: true },
       {
         value: "reading-candlesticks",
