@@ -271,7 +271,7 @@ export const presentationCopy = {
       paragraphs: [
         "A candlestick summarizes price movement over one period. It shows four prices: the open, high, low, and close. The body spans the open and close, while the wicks extend to the high and low.",
         "A bullish candle closes above its open. A bearish candle closes below its open. The timeframe you select sets the period each candle represents, so a 1-hour chart shows one candle per hour and a daily chart shows one candle per day.",
-        "Platforms often color bullish candles green or blue and bearish candles red, but colors are a chart setting. Judge a candle by where it closed compared with where it opened.",
+        "In these lessons, bullish candles are green and bearish candles are red. Other platforms may use different colors, so compare the close with the open to judge each candle.",
       ],
       diagram: {
         description:

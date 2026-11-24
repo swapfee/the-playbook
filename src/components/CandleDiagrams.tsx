@@ -26,7 +26,13 @@ function Leader({ x1, x2, y }: { x1: number; x2: number; y: number }) {
 function AnatomyCandle({ x, bullish }: { x: number; bullish: boolean }) {
   return (
     <g>
-      <line className="candle-diagram__wick" x1={x} x2={x} y1={Y_HIGH} y2={Y_LOW} />
+      <line
+        className={`candle-diagram__wick ${bullish ? "candle-diagram__wick--bullish" : "candle-diagram__wick--bearish"}`}
+        x1={x}
+        x2={x}
+        y1={Y_HIGH}
+        y2={Y_LOW}
+      />
       <rect
         className={`candle-diagram__body ${bullish ? "candle-diagram__body--bullish" : "candle-diagram__body--bearish"}`}
         x={x - BODY_HALF}

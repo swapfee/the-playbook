@@ -57,6 +57,10 @@
 
 @layer base {
   :root {
+    --candle-up-body: #2c9f7a;
+    --candle-up-edge: #5fd6ad;
+    --candle-down-body: #c9453f;
+    --candle-down-edge: #f0807a;
     color: #f4f4f3;
     background: #060606;
     font-family: Raleway, "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -1188,21 +1192,29 @@
 }
 
 .candle-diagram__wick {
-  stroke: #fff;
   stroke-width: 2;
 }
 
+.candle-diagram__wick--bullish {
+  stroke: var(--candle-up-edge);
+}
+
+.candle-diagram__wick--bearish {
+  stroke: var(--candle-down-edge);
+}
+
 .candle-diagram__body {
-  stroke: #fff;
   stroke-width: 2;
 }
 
 .candle-diagram__body--bullish {
-  fill: #fff;
+  fill: var(--candle-up-body);
+  stroke: var(--candle-up-edge);
 }
 
 .candle-diagram__body--bearish {
-  fill: #060606;
+  fill: var(--candle-down-body);
+  stroke: var(--candle-down-edge);
 }
 
 .candle-diagram__leader {
@@ -1234,13 +1246,12 @@
 .reading-candles__header {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0;
 }
 
 .reading-candles__heading {
   display: flex;
   align-items: baseline;
-  gap: 14px;
 }
 
 .reading-candles__heading strong {
@@ -1250,20 +1261,12 @@
   letter-spacing: 0.08em;
 }
 
-.reading-candles__heading span {
-  color: rgb(255 255 255 / 0.6);
-  font-size: clamp(11px, 0.75vw, 13px);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .reading-candles__readout[data-direction="up"] dd {
-  color: #5fd6ad;
+  color: var(--candle-up-edge);
 }
 
 .reading-candles__readout[data-direction="down"] dd {
-  color: #f0807a;
+  color: var(--candle-down-edge);
 }
 
 .reading-candles__readout {

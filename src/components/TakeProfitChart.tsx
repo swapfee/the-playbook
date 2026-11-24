@@ -10,6 +10,7 @@ import {
 } from "lightweight-charts";
 import type { PresentationChartData } from "../presentation-data";
 import { fitCandleSequenceToPlot, labelReservePx } from "../utils/chartTimeScale";
+import { getCandleColors } from "../utils/candleColors";
 
 interface OverlayGeometry {
   width: number;
@@ -86,13 +87,14 @@ export default function TakeProfitChart({ active = true, dataset }: TakeProfitCh
       handleScale: false,
     });
 
+    const candleColors = getCandleColors();
     const series = chart.addSeries(CandlestickSeries, {
-      upColor: "#ffffff",
-      downColor: "#050505",
-      borderUpColor: "#ffffff",
-      borderDownColor: "#ffffff",
-      wickUpColor: "#ffffff",
-      wickDownColor: "#ffffff",
+      upColor: candleColors.upBody,
+      downColor: candleColors.downBody,
+      borderUpColor: candleColors.upEdge,
+      borderDownColor: candleColors.downEdge,
+      wickUpColor: candleColors.upEdge,
+      wickDownColor: candleColors.downEdge,
       priceLineVisible: false,
       lastValueVisible: false,
       priceFormat: { type: "price", precision: 2, minMove: 0.01 },

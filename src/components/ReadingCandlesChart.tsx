@@ -11,6 +11,7 @@ import {
 } from "lightweight-charts";
 import type { PresentationChartData } from "../presentation-data";
 import { fitCandleSequenceToPlot } from "../utils/chartTimeScale";
+import { getCandleColors } from "../utils/candleColors";
 
 interface ReadingCandlesChartProps {
   active?: boolean;
@@ -28,13 +29,6 @@ const READOUT_FIELDS = [
   { key: "low", label: "L", name: "Low" },
   { key: "close", label: "C", name: "Close" },
 ] as const;
-
-const COLORS = {
-  upBody: "#2c9f7a",
-  upEdge: "#5fd6ad",
-  downBody: "#c9453f",
-  downEdge: "#f0807a",
-} as const;
 
 const fmt = (value: number) =>
   value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -61,6 +55,7 @@ export default function ReadingCandlesChart({ active = true, dataset }: ReadingC
     if (!plot || !host) return;
 
     const latestBar = toOhlc(data[data.length - 1]);
+    const candleColors = getCandleColors();
     let pointerType = "mouse";
     const trackPointer = (event: PointerEvent) => {
       pointerType = event.pointerType;
@@ -110,12 +105,12 @@ export default function ReadingCandlesChart({ active = true, dataset }: ReadingC
     });
 
     const series = chart.addSeries(CandlestickSeries, {
-      upColor: COLORS.upBody,
-      downColor: COLORS.downBody,
-      borderUpColor: COLORS.upEdge,
-      borderDownColor: COLORS.downEdge,
-      wickUpColor: COLORS.upEdge,
-      wickDownColor: COLORS.downEdge,
+      upColor: candleColors.upBody,
+      downColor: candleColors.downBody,
+      borderUpColor: candleColors.upEdge,
+      borderDownColor: candleColors.downEdge,
+      wickUpColor: candleColors.upEdge,
+      wickDownColor: candleColors.downEdge,
       priceLineVisible: false,
       lastValueVisible: false,
       priceFormat: { type: "price", precision: 2, minMove: 0.01 },
@@ -197,7 +192,6 @@ export default function ReadingCandlesChart({ active = true, dataset }: ReadingC
           <strong>
             {SYMBOL} · {TIMEFRAME}
           </strong>
-          <span>Example data</span>
         </div>
         <dl
           className="reading-candles__readout"
