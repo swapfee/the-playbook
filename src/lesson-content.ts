@@ -1,0 +1,82 @@
+import "server-only";
+
+import { isLessonId, type LessonId, type LessonPayloads, type LessonResponse } from "./lesson-types";
+import { presentationCopy } from "./presentation-copy";
+import { pickCopy, presentationChartData } from "./presentation-data";
+
+const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
+// Each lesson's slice of presentationCopy.text, including its own footer labels.
+const textIndices: Record<LessonId, readonly number[]> = {
+  "what-is-trading": range(7, 12),
+  "how-a-trade-works": range(13, 19),
+  "three-ways-to-analyze-a-market": range(20, 34),
+  "bullish-bearish": range(35, 41),
+  candlesticks: [],
+  "reading-candlesticks": [],
+  "long-short": range(42, 48),
+  "bid-ask": range(49, 60),
+  spread: range(61, 79),
+  "lot-size": range(80, 106),
+  "lot-size-continued": range(107, 134),
+  "stop-loss": [135, 136, ...range(144, 148)],
+  "take-profit": [149, 150, ...range(158, 162)],
+  leverage: range(163, 169),
+  margin: range(170, 176),
+  "retracement-reversal": range(177, 184),
+  "reading-market-direction": range(242, 248),
+  "support-resistance": [...range(242, 246), 249, 250],
+  "why-fundamentals-matter": range(185, 192),
+  "gdp-gross-domestic-product": range(193, 200),
+  inflation: range(201, 208),
+  "fomc-monetary-policy-interest-rates": range(209, 217),
+  "nonfarm-payrolls-nfp": range(218, 226),
+  "consumer-price-index-cpi": range(227, 235),
+  "where-to-find-news": range(236, 246),
+};
+
+const attributeIndices: Partial<Record<LessonId, readonly number[]>> = {
+  "bullish-bearish": [0, 1],
+  "bid-ask": [2],
+  spread: [3, 4],
+  "lot-size": [5],
+  "lot-size-continued": [6],
+  "where-to-find-news": [7],
+};
+
+const { chartBasics } = presentationCopy;
+
+const copyExtras: Partial<Record<LessonId, object>> = {
+  candlesticks: { chartBasics: { nav: chartBasics.nav, candlesticks: chartBasics.candlesticks } },
+  "reading-candlesticks": {
+    chartBasics: { nav: chartBasics.nav, readingCandlesticks: chartBasics.readingCandlesticks },
+  },
+};
+
+const { tradePlayback, marketStructure, readingCandles, longShort, stopLoss, retracementReversal } =
+  presentationChartData;
+
+const lessonCharts: Partial<Record<LessonId, object>> = {
+  "how-a-trade-works": { tradePlayback },
+  "bullish-bearish": { marketStructure },
+  "reading-candlesticks": { readingCandles },
+  "long-short": { longShort },
+  "stop-loss": { stopLoss },
+  "retracement-reversal": { retracementReversal },
+};
+
+// Returns only the requested lesson. Callers must authorize the member first.
+export function getLessonPayload(lessonId: string): LessonResponse | null {
+  if (!isLessonId(lessonId)) return null;
+
+  const payload: LessonPayloads[LessonId] = {
+    copy: {
+      text: pickCopy(presentationCopy.text, textIndices[lessonId]),
+      attributes: pickCopy(presentationCopy.attributes, attributeIndices[lessonId] ?? []),
+      ...copyExtras[lessonId],
+    },
+    charts: lessonCharts[lessonId] ?? {},
+  };
+
+  return { id: lessonId, ...payload } as LessonResponse;
+}

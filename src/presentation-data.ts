@@ -32,6 +32,18 @@ import {
 } from "./data/takeProfitData";
 import { XAUUSD_TRADE_DATA, XAUUSD_TRADE_LEVELS } from "./data/xauusdTradeData";
 import { presentationCopy } from "./presentation-copy";
+import type { PresentationShell } from "./lesson-types";
+
+export function pickCopy(source: readonly string[], indices: readonly number[]) {
+  return Object.fromEntries(indices.map((index) => [index, source[index]])) as Record<number, string>;
+}
+
+// Cover and contents copy plus shared button labels. Lesson text is served per lesson.
+export const presentationShell: PresentationShell = {
+  text: pickCopy(presentationCopy.text, [1, 2, 3, 4, 5, 6, 11, 12]),
+  words: presentationCopy.words,
+  nav: presentationCopy.chartBasics.nav,
+};
 
 const unavailable = (
   value: string,

@@ -1,6 +1,5 @@
 import { requireActiveMember } from "../lib/auth/access";
-import { presentationChartData, presentationMenuItems } from "../src/presentation-data";
-import { presentationCopy } from "../src/presentation-copy";
+import { presentationMenuItems, presentationShell } from "../src/presentation-data";
 import PresentationLoader from "./PresentationLoader";
 
 export const dynamic = "force-dynamic";
@@ -9,11 +8,6 @@ export const revalidate = 0;
 export default async function HomePage() {
   await requireActiveMember();
 
-  return (
-    <PresentationLoader
-      copy={presentationCopy}
-      menuItems={presentationMenuItems}
-      chartData={presentationChartData}
-    />
-  );
+  // Lesson text and chart data are not part of this response; they load per lesson.
+  return <PresentationLoader shell={presentationShell} menuItems={presentationMenuItems} />;
 }

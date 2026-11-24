@@ -1954,7 +1954,44 @@
     max-width: none;
   }
 
-  .lesson-footer__group {
+.lesson-pending {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgb(255 255 255 / 0.5);
+  font-size: clamp(14px, 1.2vw, 18px);
+  animation: lesson-pending-in 0.2s ease-out 0.15s both;
+}
+
+.lesson-pending__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgb(255 255 255 / 0.2);
+  border-top-color: rgb(255 255 255 / 0.7);
+  border-radius: 50%;
+  animation: lesson-pending-spin 0.8s linear infinite;
+}
+
+@keyframes lesson-pending-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lesson-pending-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-pending,
+  .lesson-pending__spinner {
+    animation: none;
+  }
+}
+
+.lesson-footer__group {
     flex-wrap: wrap;
     gap: 8px 16px;
   }
