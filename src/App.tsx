@@ -38,6 +38,8 @@ const SLIDE_ORDER = [
   "leverage",
   "margin",
   "retracement-reversal",
+  "reading-market-direction",
+  "support-resistance",
   "why-fundamentals-matter",
   "gdp-gross-domestic-product",
   "inflation",
@@ -45,8 +47,6 @@ const SLIDE_ORDER = [
   "nonfarm-payrolls-nfp",
   "consumer-price-index-cpi",
   "where-to-find-news",
-  "reading-market-direction",
-  "support-resistance",
 ] as const;
 type SlideId = (typeof SLIDE_ORDER)[number];
 
@@ -910,7 +910,7 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
             <button
               className="next-control"
               type="button"
-              onClick={() => goToSlide("why-fundamentals-matter")}
+              onClick={() => goToSlide("reading-market-direction")}
             >
               <span>{copy.text[183]}</span>
               <span aria-hidden="true">{copy.text[184]}</span>
@@ -934,7 +934,7 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
               <button
                 className="back-control"
                 type="button"
-                onClick={() => goToSlide("retracement-reversal")}
+                onClick={() => goToSlide("support-resistance")}
               >
                 <span aria-hidden="true">{copy.text[188]}</span>
                 <span>{copy.text[189]}</span>
@@ -1175,11 +1175,7 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
                 <span>{copy.text[244]}</span>
               </button>
             </div>
-            <button
-              className="next-control"
-              type="button"
-              onClick={() => goToSlide("reading-market-direction")}
-            >
+            <button className="next-control" type="button" disabled aria-label={copy.attributes[7]}>
               <span>{copy.text[245]}</span>
               <span aria-hidden="true">{copy.text[246]}</span>
             </button>
@@ -1205,7 +1201,7 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
               <button
                 className="back-control"
                 type="button"
-                onClick={() => goToSlide("where-to-find-news")}
+                onClick={() => goToSlide("retracement-reversal")}
               >
                 <span aria-hidden="true">{copy.text[242]}</span>
                 <span>{copy.text[243]}</span>
@@ -1253,7 +1249,7 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
                 <span>{copy.text[244]}</span>
               </button>
             </div>
-            <button className="next-control" type="button" disabled aria-label={copy.attributes[7]}>
+            <button className="next-control" type="button" onClick={() => goToSlide("why-fundamentals-matter")}>
               <span>{copy.text[245]}</span>
               <span aria-hidden="true">{copy.text[246]}</span>
             </button>

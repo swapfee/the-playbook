@@ -60,13 +60,11 @@ export const presentationMenuItems: BranchedMenuItem[] = [
     label: "02 — Trading Terminology",
     children: [
       { value: "bullish-bearish", label: "Bullish & Bearish", slideId: "bullish-bearish" },
-      { value: "chart-basics", label: "Chart Basics", group: true },
-      { value: "candlesticks", label: "Candlesticks", slideId: "candlesticks", nested: true },
+      { value: "candlesticks", label: "Candlesticks", slideId: "candlesticks" },
       {
         value: "reading-candlesticks",
         label: "Reading Candlesticks",
         slideId: "reading-candlesticks",
-        nested: true,
       },
       { value: "long-short", label: "Long & Short", slideId: "long-short" },
       { value: "bid-ask", label: "Bid & Ask", slideId: "bid-ask" },
@@ -89,7 +87,25 @@ export const presentationMenuItems: BranchedMenuItem[] = [
     ],
   },
   {
-    label: "03 — Fundamentals",
+    label: "03 — Technical Analysis",
+    children: [
+      {
+        value: "reading-market-direction",
+        label: "Reading Market Direction",
+        slideId: "reading-market-direction",
+      },
+      {
+        value: "support-resistance",
+        label: "Support & Resistance",
+        slideId: "support-resistance",
+      },
+      unavailable("breakout", "Breakout"),
+      unavailable("retest", "Retest"),
+      unavailable("continuation", "Continuation"),
+    ],
+  },
+  {
+    label: "04 — Fundamentals",
     children: [
       {
         value: "why-fundamentals-matter",
@@ -121,33 +137,7 @@ export const presentationMenuItems: BranchedMenuItem[] = [
     ],
   },
   {
-    label: "04 — Top Down Analysis",
-    children: [
-      {
-        value: "reading-market-direction",
-        label: "Reading Market Direction",
-        slideId: "reading-market-direction",
-      },
-      {
-        value: "support-resistance",
-        label: "Support & Resistance",
-        slideId: "support-resistance",
-      },
-      unavailable("breakout", "Breakout"),
-      unavailable("retest", "Retest"),
-      unavailable("continuation", "Continuation"),
-    ],
-  },
-  {
-    label: "05 — Planning & Execution",
-    children: [{ value: "planning-execution-coming-soon", label: "Coming soon", disabled: true }],
-  },
-  {
-    label: "06 — Risk & Discipline",
-    children: [{ value: "risk-discipline-coming-soon", label: "Coming soon", disabled: true }],
-  },
-  {
-    label: "07 — Trading in Practice",
+    label: "05 — Backtesting",
     children: [{ value: "trading-practice-coming-soon", label: "Coming soon", disabled: true }],
   },
 ];
