@@ -6,6 +6,7 @@ import { MuxVideo } from "@videojs/react/media/mux-video";
 import { VideoPlayer, VideoSkin } from "@videojs/react/video";
 import { useEffect, useMemo, useRef } from "react";
 import useSWR from "swr";
+import { ACTIVITY_EVENT, SESSION_CHECK_EVENT } from "../../lib/auth/inactivity-config";
 
 type MuxLessonProps = {
   lessonId: string;
@@ -32,6 +33,10 @@ const RETRY_AFTER_FAILURE_MS = 15 * 1000;
 
 async function fetchGrant(path: string): Promise<PlaybackGrant> {
   const response = await fetch(path, { credentials: "same-origin", cache: "no-store" });
+  if (response.status === 401 || response.status === 403) {
+    // Let the session guard ask the server whether the session has ended.
+    window.dispatchEvent(new Event(SESSION_CHECK_EVENT));
+  }
   if (!response.ok) throw new Error(String(response.status));
   const body = (await response.json()) as Partial<PlaybackGrant>;
   const tokens = body.tokens;
@@ -57,11 +62,20 @@ function msUntilRenewal(grant: PlaybackGrant) {
   return grant.expiresAt * 1000 - Date.now() - RENEW_BEFORE_EXPIRY_MS;
 }
 
+// Playback only counts as activity while media time is genuinely moving forward
+// at about real-time speed. Paused, ended, buffering, seeking, or stalled video
+// reports nothing, so it can never keep a session alive.
+const PLAYBACK_REPORT_INTERVAL_MS = 1000;
+const PLAYBACK_SLACK_SECONDS = 0.75;
+
+type PlaybackBaseline = { time: number; at: number; reportedAt: number };
+
 export default function MuxLesson({ lessonId, active, label }: MuxLessonProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const hasBeenActive = useRef(false);
   const resume = useRef({ time: 0, playing: false });
   const renewedToken = useRef<string | null>(null);
+  const playback = useRef<PlaybackBaseline>({ time: 0, at: 0, reportedAt: 0 });
 
   if (active) hasBeenActive.current = true;
 
@@ -145,7 +159,32 @@ export default function MuxLesson({ lessonId, active, label }: MuxLessonProps) {
               playsInline
               crossOrigin="anonymous"
               onTimeUpdate={(event) => {
-                if (!event.currentTarget.seeking) resume.current.time = event.currentTarget.currentTime;
+                const video = event.currentTarget;
+                if (!video.seeking) resume.current.time = video.currentTime;
+
+                const now = performance.now();
+                const baseline = playback.current;
+                const moving = !video.paused && !video.ended && !video.seeking && video.readyState >= 3;
+                const advanced = video.currentTime - baseline.time;
+                const elapsedSeconds = (now - baseline.at) / 1000;
+                const realTime =
+                  advanced > 0 && advanced <= elapsedSeconds * Math.max(video.playbackRate, 1) + PLAYBACK_SLACK_SECONDS;
+
+                let reportedAt = baseline.reportedAt;
+                if (moving && realTime && now - reportedAt >= PLAYBACK_REPORT_INTERVAL_MS) {
+                  window.dispatchEvent(new Event(ACTIVITY_EVENT));
+                  reportedAt = now;
+                }
+                playback.current = { time: video.currentTime, at: now, reportedAt };
+              }}
+              onPlaying={(event) => {
+                playback.current = { ...playback.current, time: event.currentTarget.currentTime, at: performance.now() };
+              }}
+              onSeeked={(event) => {
+                playback.current = { ...playback.current, time: event.currentTarget.currentTime, at: performance.now() };
+              }}
+              onWaiting={(event) => {
+                playback.current = { ...playback.current, time: event.currentTarget.currentTime, at: performance.now() };
               }}
               onPlay={() => {
                 resume.current.playing = true;

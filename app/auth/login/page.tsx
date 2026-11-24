@@ -15,6 +15,7 @@ const errors: Record<string, string> = {
 const notices: Record<string, string> = {
   "signed-out": "You have been signed out.",
   "password-set": "Your password is set. Sign in with it to continue.",
+  inactive: "You were signed out due to inactivity.",
 };
 
 export default async function LoginPage({
@@ -30,7 +31,13 @@ export default async function LoginPage({
     <>
       <LoginPanel
         error={params.error ? (errors[params.error] ?? errors.unavailable) : undefined}
-        notice={params.notice ? notices[params.notice] : undefined}
+        notice={
+          params.notice
+            ? notices[params.notice]
+            : session.state === "timed-out"
+              ? notices.inactive
+              : undefined
+        }
       />
       <Script src="/login-spotlight.js" strategy="afterInteractive" />
     </>

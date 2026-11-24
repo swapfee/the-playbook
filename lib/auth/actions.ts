@@ -4,7 +4,13 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getAuthClient, getPasswordPolicy } from "../descope/auth";
 import { getManagementClient } from "../descope/management";
-import { REFRESH_COOKIE, clearedSessionEntries, sessionCookieEntries } from "./cookies";
+import {
+  REFRESH_COOKIE,
+  activityCookieEntry,
+  clearedSessionEntries,
+  jwtSubject,
+  sessionCookieEntries,
+} from "./cookies";
 import { classifyPasswordUpdateFailure } from "./password-update";
 import { MAX_PASSWORD_LENGTH, unmetRequirements } from "./password-policy";
 import { clearPending, readPending, storePending, type LinkPurpose } from "./pending";
@@ -22,6 +28,11 @@ function readEmail(formData: FormData) {
 async function writeSession(sessionJwt: string, refreshJwt?: string) {
   const store = await cookies();
   for (const entry of sessionCookieEntries(sessionJwt, refreshJwt)) store.set(entry.name, entry.value, entry.options);
+
+  // Signing in or setting a password is the start of the member's inactivity clock.
+  const userId = jwtSubject(sessionJwt);
+  const activity = userId ? activityCookieEntry(userId, Date.now()) : null;
+  if (activity) store.set(activity.name, activity.value, activity.options);
 }
 
 async function clearSession() {

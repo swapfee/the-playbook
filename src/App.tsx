@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SLIDE_ORDER, type LessonId, type PresentationShell, type SlideId } from "./lesson-types";
 import { useLessons } from "./hooks/use-lessons";
+import { clearProtectedClientState, useInactivityGuard } from "./hooks/use-inactivity";
+import { TIMED_OUT_LOGIN_PATH } from "../lib/auth/inactivity-config";
 import { useSignOut } from "../lib/auth/use-sign-out";
 import BranchedMenu, {
   type BranchedMenuChild,
@@ -39,13 +41,43 @@ const VIDEO_LESSONS = [
 // The cover is the public landing page at "/", so the playbook starts at the contents.
 const FIRST_SLIDE_INDEX = SLIDE_ORDER.indexOf("contents");
 
+// The open lesson lives in the URL hash, so a refresh lands on the same lesson.
+// Anything missing, unknown, or not part of the playbook opens the contents.
+function readSlideFromHash(): SlideId {
+  let id = "";
+  try {
+    id = decodeURIComponent(window.location.hash.slice(1));
+  } catch {
+    return "contents";
+  }
+  const index = SLIDE_ORDER.indexOf(id as SlideId);
+  return index > FIRST_SLIDE_INDEX ? SLIDE_ORDER[index] : "contents";
+}
+
+function writeSlideToHash(slide: SlideId) {
+  const { pathname, search } = window.location;
+  window.history.replaceState(window.history.state, "", slide === "contents" ? `${pathname}${search}` : `#${slide}`);
+}
+
 export default function App({ shell, menuItems }: AppProps) {
   const router = useRouter();
   const { signOut, pending: signingOut } = useSignOut();
   const { lessons, states, open, close } = useLessons();
-  const [slide, setSlide] = useState<SlideId>("contents");
+  const [initialSlide] = useState(readSlideFromHash);
+  const [slide, setSlide] = useState<SlideId>(initialSlide);
   const [lastLesson, setLastLesson] = useState<SlideId | "">("");
-  const slideRef = useRef<SlideId>("contents");
+  const slideRef = useRef<SlideId>(initialSlide);
+
+  const expireSession = useCallback(() => {
+    close();
+    clearProtectedClientState();
+    window.location.replace(TIMED_OUT_LOGIN_PATH);
+  }, [close]);
+  useInactivityGuard(expireSession);
+
+  useEffect(() => {
+    open(initialSlide);
+  }, [open, initialSlide]);
   const stageRef = useRef<HTMLDivElement>(null);
   const slideIndex = SLIDE_ORDER.indexOf(slide) - FIRST_SLIDE_INDEX;
   const slideCount = SLIDE_ORDER.length - FIRST_SLIDE_INDEX;
@@ -55,6 +87,7 @@ export default function App({ shell, menuItems }: AppProps) {
       if (slideRef.current === nextSlide) return;
       slideRef.current = nextSlide;
       setSlide(nextSlide);
+      writeSlideToHash(nextSlide);
       open(nextSlide);
     },
     [open],

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { getSessionFromCookies } from "../lib/auth/session";
+import { redirect } from "next/navigation";
+import { getAccess } from "../lib/auth/access";
 import { LOGIN_PATH, PLAYBOOK_PATH } from "../lib/auth/routes";
 import { presentationShell } from "../src/presentation-data";
 import AnimatedWords from "../src/components/AnimatedWords";
@@ -8,9 +9,18 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 // Public cover. It carries only the title copy; lessons stay behind /playbook.
-export default async function LandingPage() {
-  const session = await getSessionFromCookies();
-  const signedIn = session.state === "valid";
+// Signed-in members skip it and open on the table of contents; "/?cover" is how
+// Back from the contents still reaches it.
+export default async function LandingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ cover?: string }>;
+}) {
+  const params = await searchParams;
+  const access = await getAccess();
+  if (access.ok && params.cover === undefined) redirect(PLAYBOOK_PATH);
+
+  const signedIn = access.ok || (!access.ok && access.reason === "inactive");
   const { words, text } = presentationShell;
 
   return (

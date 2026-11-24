@@ -17,6 +17,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ les
   const access = await getAccess();
   if (!access.ok) {
     if (access.reason === "unavailable") return fail(503, "unavailable");
+    if (access.reason === "timed-out") return fail(401, "timed_out");
     return fail(access.reason === "unauthenticated" ? 401 : 403, "forbidden");
   }
 

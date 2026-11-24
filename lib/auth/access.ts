@@ -1,15 +1,17 @@
 import { redirect } from "next/navigation";
+import { TIMED_OUT_LOGIN_PATH } from "./inactivity-config";
 import { getLiveMembership } from "./membership";
 import { getSessionFromCookies, type SessionResult } from "./session";
 
 export type AccessDecision =
   | { ok: true; userId: string }
-  | { ok: false; reason: "unauthenticated" | "inactive" | "unavailable" };
+  | { ok: false; reason: "unauthenticated" | "timed-out" | "inactive" | "unavailable" };
 
 // Pages and API routes: the signed session proves who the user is, and the role
 // is re-read from Descope so a revoked member loses access on the next request.
 async function decideLiveAccess(session: SessionResult): Promise<AccessDecision> {
   if (session.state === "unavailable") return { ok: false, reason: "unavailable" };
+  if (session.state === "timed-out") return { ok: false, reason: "timed-out" };
   if (session.state !== "valid") return { ok: false, reason: "unauthenticated" };
 
   const membership = await getLiveMembership(session.userId);
@@ -28,6 +30,7 @@ export async function requireActiveMember() {
   if (access.ok) return { userId: access.userId };
 
   if (access.reason === "unauthenticated") redirect("/auth/login");
+  if (access.reason === "timed-out") redirect(TIMED_OUT_LOGIN_PATH);
   if (access.reason === "inactive") redirect("/auth/access-pending");
   redirect("/auth/error?reason=unavailable");
 }
