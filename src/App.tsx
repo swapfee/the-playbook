@@ -12,7 +12,6 @@ import { LogOut } from "@/components/ui/icons-log-out";
 import MarketStructureChart from "./components/MarketStructureChart";
 import PresentationGlow from "./components/PresentationGlow";
 import StopLossChart from "./components/StopLossChart";
-import TakeProfitChart from "./components/TakeProfitChart";
 import RetracementReversalChart from "./components/RetracementReversalChart";
 import LongShortExampleChart from "./components/LongShortExampleChart";
 import TradePlaybackChart from "./components/TradePlaybackChart";
@@ -798,14 +797,9 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
           aria-hidden={slide !== "take-profit"}
           aria-labelledby="take-profit-title"
         >
-          <div className="stop-loss-lesson-layout">
-            <div className="lesson-content stop-loss-lesson-copy">
-              <h2 id="take-profit-title">{copy.text[149]}</h2>
-              <p>{copy.text[150]}</p>
-            </div>
-            <div className="stop-loss-example">
-              <TakeProfitChart active={slide === "take-profit"} dataset={chartData.takeProfit} />
-            </div>
+          <div className="lesson-content stop-loss-lesson-copy take-profit-lesson-copy">
+            <h2 id="take-profit-title">{copy.text[149]}</h2>
+            <p>{copy.text[150]}</p>
           </div>
           <footer className="lesson-footer">
             <div className="lesson-footer__group">
