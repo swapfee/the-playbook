@@ -1640,10 +1640,6 @@
   animation: none;
 }
 
-.take-profit-lesson-slide.slide--active .stop-loss-lesson-layout {
-  animation: lesson-enter 0.8s ease-out both;
-}
-
 .take-profit-lesson-slide.slide--active .lesson-content {
   animation: none;
 }
@@ -2079,9 +2075,6 @@
     animation: none;
   }
 
-  .take-profit-lesson-slide.slide--active .stop-loss-lesson-layout {
-    animation: none;
-  }
 }
 
 .presentation-account {
