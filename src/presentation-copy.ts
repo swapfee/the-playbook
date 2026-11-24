@@ -290,8 +290,8 @@ export const presentationCopy = {
     readingCandlesticks: {
       title: "Reading Candlesticks",
       paragraphs: [
-        "Every candle covers one period and has four prices, shown in the readout above the chart. O is the open, the price at the start of the period. H is the high, the highest price reached. L is the low, the lowest price reached. C is the close, the price at the end of the period. Hover over or tap a candle to see its values.",
-        "The body is the thick part of the candle, between the open and the close. A longer body means price moved further from open to close. The wicks are the thin lines above and below the body, reaching to the high and the low. A long wick means price travelled to that level but pulled back before the period ended. White candles close above their open, and dark candles close below it.",
+        "Every candle covers one period and has four prices, shown in the readout above the chart. O is the open, the price at the start of the period. H is the high, the highest price reached. L is the low, the lowest price reached. C is the close, the price at the end of the period. Hover over or tap a candle to see its values; move away and the readout returns to the latest candle. The prices here are example data, not a live feed.",
+        "The body is the thick part of the candle, between the open and the close. A longer body means price moved further from open to close. The wicks are the thin lines above and below the body, reaching to the high and the low. A long wick means price travelled to that level but pulled back before the period ended. Green candles close above their open, and red candles close below it.",
         "Read candles from left to right, oldest to newest. On a live chart, the latest candle keeps changing until its period ends, so treat it as unfinished. A single candle does not tell you which way price will move next. Detailed patterns are covered later in Top Down Analysis.",
       ],
     },
