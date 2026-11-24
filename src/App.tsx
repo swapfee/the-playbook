@@ -17,6 +17,7 @@ import RetracementReversalChart from "./components/RetracementReversalChart";
 import LongShortExampleChart from "./components/LongShortExampleChart";
 import TradePlaybackChart from "./components/TradePlaybackChart";
 import MuxLesson from "./components/MuxLesson";
+import { CandleAnatomyDiagram, CandleSequenceDiagram } from "./components/CandleDiagrams";
 
 const SLIDE_ORDER = [
   "cover",
@@ -25,6 +26,8 @@ const SLIDE_ORDER = [
   "how-a-trade-works",
   "three-ways-to-analyze-a-market",
   "bullish-bearish",
+  "candlesticks",
+  "reading-candlesticks",
   "long-short",
   "bid-ask",
   "spread",
@@ -383,9 +386,85 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
                 <span>{copy.text[39]}</span>
               </button>
             </div>
-            <button className="next-control" type="button" onClick={() => goToSlide("long-short")}>
+            <button className="next-control" type="button" onClick={() => goToSlide("candlesticks")}>
               <span>{copy.text[40]}</span>
               <span aria-hidden="true">{copy.text[41]}</span>
+            </button>
+          </footer>
+        </section>
+
+        <section
+          id="candlesticks"
+          className={`slide lesson-slide bid-ask-lesson-slide ${slide === "candlesticks" ? "slide--active" : ""}`}
+          aria-hidden={slide !== "candlesticks"}
+          aria-labelledby="candlesticks-title"
+        >
+          <div className="bid-ask-lesson-layout">
+            <div className="lesson-content bid-ask-lesson-copy">
+              <h2 id="candlesticks-title">{copy.chartBasics.candlesticks.title}</h2>
+              {copy.chartBasics.candlesticks.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <CandleAnatomyDiagram labels={copy.chartBasics.candlesticks.diagram} />
+          </div>
+          <footer className="lesson-footer">
+            <div className="lesson-footer__group">
+              <button
+                className="back-control"
+                type="button"
+                onClick={() => goToSlide("bullish-bearish")}
+              >
+                <span aria-hidden="true">{copy.chartBasics.nav.back}</span>
+                <span>{copy.chartBasics.nav.previous}</span>
+              </button>
+              <button className="back-control" type="button" onClick={() => goToSlide("contents")}>
+                <span>{copy.chartBasics.nav.contents}</span>
+              </button>
+            </div>
+            <button
+              className="next-control"
+              type="button"
+              onClick={() => goToSlide("reading-candlesticks")}
+            >
+              <span>{copy.chartBasics.nav.next}</span>
+              <span aria-hidden="true">{copy.chartBasics.nav.forward}</span>
+            </button>
+          </footer>
+        </section>
+
+        <section
+          id="reading-candlesticks"
+          className={`slide lesson-slide bid-ask-lesson-slide ${slide === "reading-candlesticks" ? "slide--active" : ""}`}
+          aria-hidden={slide !== "reading-candlesticks"}
+          aria-labelledby="reading-candlesticks-title"
+        >
+          <div className="bid-ask-lesson-layout">
+            <div className="lesson-content bid-ask-lesson-copy">
+              <h2 id="reading-candlesticks-title">{copy.chartBasics.readingCandlesticks.title}</h2>
+              {copy.chartBasics.readingCandlesticks.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <CandleSequenceDiagram labels={copy.chartBasics.readingCandlesticks.diagram} />
+          </div>
+          <footer className="lesson-footer">
+            <div className="lesson-footer__group">
+              <button
+                className="back-control"
+                type="button"
+                onClick={() => goToSlide("candlesticks")}
+              >
+                <span aria-hidden="true">{copy.chartBasics.nav.back}</span>
+                <span>{copy.chartBasics.nav.previous}</span>
+              </button>
+              <button className="back-control" type="button" onClick={() => goToSlide("contents")}>
+                <span>{copy.chartBasics.nav.contents}</span>
+              </button>
+            </div>
+            <button className="next-control" type="button" onClick={() => goToSlide("long-short")}>
+              <span>{copy.chartBasics.nav.next}</span>
+              <span aria-hidden="true">{copy.chartBasics.nav.forward}</span>
             </button>
           </footer>
         </section>
@@ -408,7 +487,7 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
               <button
                 className="back-control"
                 type="button"
-                onClick={() => goToSlide("bullish-bearish")}
+                onClick={() => goToSlide("reading-candlesticks")}
               >
                 <span aria-hidden="true">{copy.text[44]}</span>
                 <span>{copy.text[45]}</span>

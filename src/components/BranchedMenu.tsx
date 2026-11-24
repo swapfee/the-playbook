@@ -7,6 +7,10 @@ export interface BranchedMenuChild {
   slideId?: string;
   disabled?: boolean;
   status?: string;
+  /** Non-interactive subsection label that groups the nested rows following it. */
+  group?: boolean;
+  /** Lesson that belongs to the preceding group; drawn with a longer branch. */
+  nested?: boolean;
 }
 
 export interface BranchedMenuItem {
@@ -142,14 +146,18 @@ export default function BranchedMenu({
   };
 
   const radiusValue = Math.min(radius, rowHeight / 2 - 2);
-  const endX = indent - 8;
+  const nest = Math.round(indent / 2);
   const rowY = (index: number) => PAD + index * rowHeight + rowHeight / 2;
-  const branch = (index: number) =>
-    `M ${trunk} ${rowY(index) - radiusValue} A ${radiusValue} ${radiusValue} 0 0 0 ${trunk + radiusValue} ${rowY(index)} H ${endX}`;
-  const reach = (index: number) =>
-    `M ${trunk} 0 V ${rowY(index) - radiusValue} A ${radiusValue} ${radiusValue} 0 0 0 ${trunk + radiusValue} ${rowY(index)} H ${endX}`;
-  const length = (index: number) =>
-    rowY(index) - radiusValue + (Math.PI * radiusValue) / 2 + (endX - trunk - radiusValue);
+  const endXFor = (nested?: boolean) => indent - 8 + (nested ? nest : 0);
+  const branch = (index: number, nested?: boolean) =>
+    `M ${trunk} ${rowY(index) - radiusValue} A ${radiusValue} ${radiusValue} 0 0 0 ${trunk + radiusValue} ${rowY(index)} H ${endXFor(nested)}`;
+  const reach = (index: number, nested?: boolean) =>
+    `M ${trunk} 0 V ${rowY(index) - radiusValue} A ${radiusValue} ${radiusValue} 0 0 0 ${trunk + radiusValue} ${rowY(index)} H ${endXFor(nested)}`;
+  const length = (index: number, nested?: boolean) =>
+    rowY(index) -
+    radiusValue +
+    (Math.PI * radiusValue) / 2 +
+    (endXFor(nested) - trunk - radiusValue);
 
   return (
     <nav
@@ -166,6 +174,7 @@ export default function BranchedMenu({
           "--bm-font": `${fontSize}px`,
           "--bm-row": `${rowHeight}px`,
           "--bm-indent": `${indent}px`,
+          "--bm-nest": `${nest}px`,
           "--bm-line-w": lineWidth,
           "--bm-draw": `${drawDuration}ms`,
           "--bm-fold": `${foldDuration}ms`,
@@ -200,7 +209,7 @@ export default function BranchedMenu({
                 <div className="branched-menu__tree" style={{ height: bodyHeight }}>
                   <svg
                     className="branched-menu__lines"
-                    width={indent}
+                    width={indent + nest}
                     height={bodyHeight}
                     aria-hidden="true"
                   >
@@ -212,41 +221,50 @@ export default function BranchedMenu({
                       <path
                         key={child.value}
                         className="branched-menu__base"
-                        d={branch(childIndex)}
+                        d={branch(childIndex, child.nested)}
                       />
                     ))}
-                    {children.map((child, childIndex) => (
-                      <path
-                        key={child.value}
-                        className="branched-menu__reach"
-                        d={reach(childIndex)}
-                        style={{
-                          strokeDasharray: length(childIndex),
-                          strokeDashoffset: child.value === activeValue ? 0 : length(childIndex),
-                        }}
-                      />
-                    ))}
+                    {children.map((child, childIndex) =>
+                      child.group ? null : (
+                        <path
+                          key={child.value}
+                          className="branched-menu__reach"
+                          d={reach(childIndex, child.nested)}
+                          style={{
+                            strokeDasharray: length(childIndex, child.nested),
+                            strokeDashoffset:
+                              child.value === activeValue ? 0 : length(childIndex, child.nested),
+                          }}
+                        />
+                      ),
+                    )}
                   </svg>
-                  {children.map((child) => (
-                    <button
-                      key={child.value}
-                      ref={(element) => {
-                        itemRefs.current[child.value] = element;
-                      }}
-                      type="button"
-                      className="branched-menu__item"
-                      aria-current={child.value === activeValue ? "page" : undefined}
-                      data-active={child.value === activeValue ? "" : undefined}
-                      disabled={child.disabled}
-                      tabIndex={isOpen ? 0 : -1}
-                      onClick={() => latest.current.onSelect?.(child.value, child)}
-                    >
-                      <span className="branched-menu__label">{child.label}</span>
-                      {child.status ? (
-                        <span className="branched-menu__status">{child.status}</span>
-                      ) : null}
-                    </button>
-                  ))}
+                  {children.map((child) =>
+                    child.group ? (
+                      <div key={child.value} className="branched-menu__group">
+                        {child.label}
+                      </div>
+                    ) : (
+                      <button
+                        key={child.value}
+                        ref={(element) => {
+                          itemRefs.current[child.value] = element;
+                        }}
+                        type="button"
+                        className={`branched-menu__item${child.nested ? " branched-menu__item--nested" : ""}`}
+                        aria-current={child.value === activeValue ? "page" : undefined}
+                        data-active={child.value === activeValue ? "" : undefined}
+                        disabled={child.disabled}
+                        tabIndex={isOpen ? 0 : -1}
+                        onClick={() => latest.current.onSelect?.(child.value, child)}
+                      >
+                        <span className="branched-menu__label">{child.label}</span>
+                        {child.status ? (
+                          <span className="branched-menu__status">{child.status}</span>
+                        ) : null}
+                      </button>
+                    ),
+                  )}
                 </div>
               </div>
             </div>

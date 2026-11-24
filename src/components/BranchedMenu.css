@@ -171,6 +171,23 @@
   }
 }
 
+.branched-menu__item--nested {
+  padding-left: calc(var(--bm-indent) + var(--bm-nest, 0px));
+}
+
+.branched-menu__group {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--bm-row);
+  padding: 0 8px 0 var(--bm-indent);
+  color: rgb(255 255 255 / 0.42);
+  font-size: 0.72em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .branched-menu__item[data-active] {
   color: var(--bm-accent);
   font-weight: 500;
