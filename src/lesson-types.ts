@@ -22,6 +22,8 @@ export const SLIDE_ORDER = [
   "retracement-reversal",
   "reading-market-direction",
   "support-resistance",
+  "breakout-retest",
+  "continuation-execution",
   "why-fundamentals-matter",
   "gdp-gross-domestic-product",
   "inflation",
@@ -45,9 +47,15 @@ type LessonCopy = {
   attributes: Record<number, string>;
 };
 
+// A lesson description is plain paragraphs and simple bullet lists, rendered as text only.
+export type LessonDescriptionBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "list"; items: string[] };
+
 type Payload<Charts extends object = object, Extra extends object = object> = {
   copy: LessonCopy & Extra;
   charts: Charts;
+  description?: LessonDescriptionBlock[];
 };
 
 type SpecialLessons = {

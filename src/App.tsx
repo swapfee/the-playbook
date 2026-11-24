@@ -18,6 +18,7 @@ import RetracementReversalChart from "./components/RetracementReversalChart";
 import LongShortExampleChart from "./components/LongShortExampleChart";
 import TradePlaybackChart from "./components/TradePlaybackChart";
 import MuxLesson from "./components/MuxLesson";
+import LessonDescription from "./components/LessonDescription";
 import LessonSection from "./components/LessonSection";
 import { CandleAnatomyDiagram } from "./components/CandleDiagrams";
 import ReadingCandlesChart from "./components/ReadingCandlesChart";
@@ -26,6 +27,14 @@ export type AppProps = {
   shell: PresentationShell;
   menuItems: BranchedMenuItem[];
 };
+
+// Video lessons share one layout; each is a signed Mux video with optional description text.
+const VIDEO_LESSONS = [
+  { id: "reading-market-direction", titleIndex: 247, labelIndex: 248 },
+  { id: "support-resistance", titleIndex: 249, labelIndex: 250 },
+  { id: "breakout-retest", titleIndex: 251, labelIndex: 252 },
+  { id: "continuation-execution", titleIndex: 253, labelIndex: 254 },
+] as const satisfies readonly { id: LessonId; titleIndex: number; labelIndex: number }[];
 
 // The cover is the public landing page at "/", so the playbook starts at the contents.
 const FIRST_SLIDE_INDEX = SLIDE_ORDER.indexOf("contents");
@@ -1221,85 +1230,53 @@ export default function App({ shell, menuItems }: AppProps) {
           )}
         </LessonSection>
 
-        <LessonSection
-          {...lessonProps("reading-market-direction")}
-          className="lesson-slide video-lesson-slide"
-          titleId="reading-market-direction-title"
-        >
-          {({ copy }) => (
-            <>
-              <div className="lesson-content video-lesson-content">
-                <h2 id="reading-market-direction-title">{copy.text[247]}</h2>
-                <MuxLesson
-                  lessonId="reading-market-direction"
-                  active={slide === "reading-market-direction"}
-                  label={copy.text[248]}
-                />
-              </div>
-              <footer className="lesson-footer">
-                <div className="lesson-footer__group">
-                  <button
-                    className="back-control"
-                    type="button"
-                    onClick={() => goToSlide("retracement-reversal")}
+        {VIDEO_LESSONS.map(({ id, titleIndex, labelIndex }) => {
+          const props = lessonProps(id);
+          return (
+            <LessonSection
+              key={id}
+              {...props}
+              className="lesson-slide video-lesson-slide"
+              titleId={`${id}-title`}
+            >
+              {({ copy, description }) => (
+                <>
+                  <div
+                    className={`lesson-content video-lesson-content${description?.length ? " video-lesson-content--described" : ""}`}
                   >
-                    <span aria-hidden="true">{copy.text[242]}</span>
-                    <span>{copy.text[243]}</span>
-                  </button>
-                  <button className="back-control" type="button" onClick={() => goToSlide("contents")}>
-                    <span>{copy.text[244]}</span>
-                  </button>
-                </div>
-                <button
-                  className="next-control"
-                  type="button"
-                  onClick={() => goToSlide("support-resistance")}
-                >
-                  <span>{copy.text[245]}</span>
-                  <span aria-hidden="true">{copy.text[246]}</span>
-                </button>
-              </footer>
-            </>
-          )}
-        </LessonSection>
-
-        <LessonSection
-          {...lessonProps("support-resistance")}
-          className="lesson-slide video-lesson-slide"
-          titleId="support-resistance-title"
-        >
-          {({ copy }) => (
-            <>
-              <div className="lesson-content video-lesson-content">
-                <h2 id="support-resistance-title">{copy.text[249]}</h2>
-                <MuxLesson
-                  lessonId="support-resistance"
-                  active={slide === "support-resistance"}
-                  label={copy.text[250]}
-                />
-              </div>
-              <footer className="lesson-footer">
-                <div className="lesson-footer__group">
-                  <button
-                    className="back-control"
-                    type="button"
-                    onClick={() => goToSlide("reading-market-direction")}
-                  >
-                    <span aria-hidden="true">{copy.text[242]}</span>
-                    <span>{copy.text[243]}</span>
-                  </button>
-                  <button className="back-control" type="button" onClick={() => goToSlide("contents")}>
-                    <span>{copy.text[244]}</span>
-                  </button>
-                </div>
-                <button className="next-control" type="button" onClick={() => goToSlide("why-fundamentals-matter")}>
-                  <span>{copy.text[245]}</span>
-                  <span aria-hidden="true">{copy.text[246]}</span>
-                </button>
-              </footer>
-            </>
-          )}
-        </LessonSection>
+                    <h2 id={`${id}-title`}>{copy.text[titleIndex]}</h2>
+                    <MuxLesson lessonId={id} active={slide === id} label={copy.text[labelIndex]} />
+                    <LessonDescription id={id} blocks={description} />
+                  </div>
+                  <footer className="lesson-footer">
+                    <div className="lesson-footer__group">
+                      <button
+                        className="back-control"
+                        type="button"
+                        onClick={() => goToSlide(props.previousId)}
+                      >
+                        <span aria-hidden="true">{copy.text[242]}</span>
+                        <span>{copy.text[243]}</span>
+                      </button>
+                      <button className="back-control" type="button" onClick={() => goToSlide("contents")}>
+                        <span>{copy.text[244]}</span>
+                      </button>
+                    </div>
+                    <button
+                      className="next-control"
+                      type="button"
+                      disabled={!props.nextId}
+                      onClick={() => props.nextId && goToSlide(props.nextId)}
+                    >
+                      <span>{copy.text[245]}</span>
+                      <span aria-hidden="true">{copy.text[246]}</span>
+                    </button>
+                  </footer>
+                </>
+              )}
+            </LessonSection>
+          );
+        })}
         </div>
       </div>
     </main>

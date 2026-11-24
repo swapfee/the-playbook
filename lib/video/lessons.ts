@@ -1,8 +1,11 @@
-// Lesson id -> the environment variable holding that lesson's signed Mux playback ID.
+// Lesson id -> the signed Mux playback ID of that lesson's video. Signed playback IDs are
+// not secrets: without a token minted server-side for a verified member they play nothing.
 // The mapping stays on the server; the browser only ever sends a lesson id.
-const lessonPlaybackIdVars: Record<string, string> = {
-  "reading-market-direction": "MUX_PLAYBACK_ID_READING_MARKET_DIRECTION",
-  "support-resistance": "MUX_PLAYBACK_ID_SUPPORT_RESISTANCE",
+const lessonPlaybackIds: Record<string, string> = {
+  "reading-market-direction": "9f015sorZKnsch3XwvfD1mWj5TX3Y15o00J00OcZ9mQXjs",
+  "support-resistance": "B215UWp2chnAJ30201hJimzQ01FZ01PtyLon4E1Q00kYIcjI",
+  "breakout-retest": "cVxOwf6G5ePTPzWNOsx6aBVW94dNY7PZUu3FziGVnOY",
+  "continuation-execution": "YGaHiYmKTC9pgCqjMmq9zWP2gXMfsrfp7boCetv1owE",
 };
 
 // Stable analytics titles, kept apart from the slide copy so a wording or language
@@ -10,6 +13,8 @@ const lessonPlaybackIdVars: Record<string, string> = {
 const lessonTitles: Record<string, string> = {
   "reading-market-direction": "Reading Market Direction",
   "support-resistance": "Support & Resistance",
+  "breakout-retest": "Breakout Retest",
+  "continuation-execution": "Continuation & Execution",
 };
 
 export function getLessonTitle(lessonId: string): string | null {
@@ -17,11 +22,9 @@ export function getLessonTitle(lessonId: string): string | null {
 }
 
 export function getLessonPlaybackId(lessonId: string): string | null {
-  if (!Object.hasOwn(lessonPlaybackIdVars, lessonId)) return null;
-  const playbackId = process.env[lessonPlaybackIdVars[lessonId]]?.trim();
-  return playbackId ? playbackId : null;
+  return Object.hasOwn(lessonPlaybackIds, lessonId) ? lessonPlaybackIds[lessonId] : null;
 }
 
 export function isKnownLesson(lessonId: string): boolean {
-  return Object.hasOwn(lessonPlaybackIdVars, lessonId);
+  return Object.hasOwn(lessonPlaybackIds, lessonId);
 }

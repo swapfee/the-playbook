@@ -111,9 +111,12 @@ export const presentationMenuItems: BranchedMenuItem[] = [
         label: "Support & Resistance",
         slideId: "support-resistance",
       },
-      unavailable("breakout", "Breakout"),
-      unavailable("retest", "Retest"),
-      unavailable("continuation", "Continuation"),
+      { value: "breakout-retest", label: "Breakout Retest", slideId: "breakout-retest" },
+      {
+        value: "continuation-execution",
+        label: "Continuation & Execution",
+        slideId: "continuation-execution",
+      },
     ],
   },
   {

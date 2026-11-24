@@ -253,6 +253,10 @@ export const presentationCopy = {
     "Reading Market Direction video",
     "Support & Resistance",
     "Support & Resistance video",
+    "Breakout Retest",
+    "Breakout Retest video",
+    "Continuation & Execution",
+    "Continuation & Execution video",
   ],
   attributes: [
     "BULLISH",

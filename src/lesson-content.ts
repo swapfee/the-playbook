@@ -1,6 +1,7 @@
 import "server-only";
 
 import { isLessonId, type LessonId, type LessonPayloads, type LessonResponse } from "./lesson-types";
+import { lessonDescriptions } from "./lesson-descriptions";
 import { presentationCopy } from "./presentation-copy";
 import { pickCopy, presentationChartData } from "./presentation-data";
 
@@ -26,6 +27,8 @@ const textIndices: Record<LessonId, readonly number[]> = {
   "retracement-reversal": range(177, 184),
   "reading-market-direction": range(242, 248),
   "support-resistance": [...range(242, 246), 249, 250],
+  "breakout-retest": [...range(242, 246), 251, 252],
+  "continuation-execution": [...range(242, 246), 253, 254],
   "why-fundamentals-matter": range(185, 192),
   "gdp-gross-domestic-product": range(193, 200),
   inflation: range(201, 208),
@@ -77,6 +80,11 @@ export function getLessonPayload(lessonId: string): LessonResponse | null {
     },
     charts: lessonCharts[lessonId] ?? {},
   };
+  const description = lessonDescriptions[lessonId];
 
-  return { id: lessonId, ...payload } as LessonResponse;
+  return {
+    id: lessonId,
+    ...payload,
+    ...(description?.length ? { description } : {}),
+  } as LessonResponse;
 }
