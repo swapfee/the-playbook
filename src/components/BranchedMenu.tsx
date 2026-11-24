@@ -7,10 +7,8 @@ export interface BranchedMenuChild {
   slideId?: string;
   disabled?: boolean;
   status?: string;
-  /** Subsection label that groups the nested rows following it. */
+  /** Non-interactive subsection label that groups the nested rows following it. */
   group?: boolean;
-  /** Allow this subsection to collapse its nested rows. */
-  collapsible?: boolean;
   /** Lesson that belongs to the preceding group; drawn with a longer branch. */
   nested?: boolean;
 }
@@ -68,7 +66,6 @@ export default function BranchedMenu({
   visible = true,
 }: BranchedMenuProps) {
   const [openSection, setOpenSection] = useState(defaultOpen);
-  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const navRef = useRef<HTMLElement>(null);
   const heads = useRef<Array<HTMLButtonElement | null>>([]);
   const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -84,26 +81,6 @@ export default function BranchedMenu({
   useEffect(() => {
     if (activeSection >= 0) setOpenSection(activeSection);
   }, [activeSection]);
-
-  useEffect(() => {
-    if (!activeValue) return;
-
-    for (const item of items) {
-      const children = item.children ?? [];
-      const activeIndex = children.findIndex((child) => child.value === activeValue);
-      if (activeIndex < 0) continue;
-
-      for (let index = activeIndex - 1; index >= 0; index -= 1) {
-        const group = children[index];
-        if (!group.group) continue;
-        if (group.collapsible) {
-          setCollapsedGroups((current) => ({ ...current, [group.value]: false }));
-        }
-        break;
-      }
-      return;
-    }
-  }, [activeValue, items]);
 
   useEffect(() => {
     if (!visible || !activeValue || openSection !== activeSection) return;
@@ -208,16 +185,7 @@ export default function BranchedMenu({
       {items.map((item, index) => {
         const children = item.children ?? [];
         const isOpen = openSection === index;
-        const visibleChildren = children.filter((child, childIndex) => {
-          if (!child.nested) return true;
-          for (let index = childIndex - 1; index >= 0; index -= 1) {
-            const group = children[index];
-            if (!group.group) continue;
-            return !group.collapsible || !collapsedGroups[group.value];
-          }
-          return true;
-        });
-        const bodyHeight = PAD * 2 + visibleChildren.length * rowHeight;
+        const bodyHeight = PAD * 2 + children.length * rowHeight;
 
         return (
           <div
@@ -247,16 +215,16 @@ export default function BranchedMenu({
                   >
                     <path
                       className="branched-menu__base"
-                      d={`M ${trunk} 0 V ${rowY(visibleChildren.length - 1) - radiusValue}`}
+                      d={`M ${trunk} 0 V ${rowY(children.length - 1) - radiusValue}`}
                     />
-                    {visibleChildren.map((child, childIndex) => (
+                    {children.map((child, childIndex) => (
                       <path
                         key={child.value}
                         className="branched-menu__base"
                         d={branch(childIndex, child.nested)}
                       />
                     ))}
-                    {visibleChildren.map((child, childIndex) =>
+                    {children.map((child, childIndex) =>
                       child.group ? null : (
                         <path
                           key={child.value}
@@ -271,30 +239,11 @@ export default function BranchedMenu({
                       ),
                     )}
                   </svg>
-                  {visibleChildren.map((child) =>
+                  {children.map((child) =>
                     child.group ? (
-                      child.collapsible ? (
-                        <button
-                          key={child.value}
-                          type="button"
-                          className="branched-menu__group branched-menu__group--toggle"
-                          aria-expanded={!collapsedGroups[child.value]}
-                          data-open={!collapsedGroups[child.value] ? "" : undefined}
-                          onClick={() =>
-                            setCollapsedGroups((current) => ({
-                              ...current,
-                              [child.value]: !current[child.value],
-                            }))
-                          }
-                        >
-                          {child.label}
-                          <span className="branched-menu__group-chevron" aria-hidden="true" />
-                        </button>
-                      ) : (
-                        <div key={child.value} className="branched-menu__group">
-                          {child.label}
-                        </div>
-                      )
+                      <div key={child.value} className="branched-menu__group">
+                        {child.label}
+                      </div>
                     ) : (
                       <button
                         key={child.value}
