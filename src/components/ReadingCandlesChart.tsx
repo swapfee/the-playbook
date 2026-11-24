@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   CandlestickSeries,
   ColorType,
@@ -17,6 +17,11 @@ interface ReadingCandlesChartProps {
   dataset: PresentationChartData["readingCandles"];
 }
 
+type Ohlc = Pick<CandlestickData, "open" | "high" | "low" | "close">;
+
+const SYMBOL = "XAUUSD";
+const TIMEFRAME = "4H";
+
 const READOUT_FIELDS = [
   { key: "open", label: "O", name: "Open" },
   { key: "high", label: "H", name: "High" },
@@ -24,19 +29,28 @@ const READOUT_FIELDS = [
   { key: "close", label: "C", name: "Close" },
 ] as const;
 
+const COLORS = {
+  upBody: "#2c9f7a",
+  upEdge: "#5fd6ad",
+  downBody: "#c9453f",
+  downEdge: "#f0807a",
+} as const;
+
 const fmt = (value: number) =>
   value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+const toOhlc = ({ open, high, low, close }: Ohlc): Ohlc => ({ open, high, low, close });
+
 export default function ReadingCandlesChart({ active = true, dataset }: ReadingCandlesChartProps) {
-  const { data, initialIndex } = dataset;
+  const { data } = dataset;
+  const latest = toOhlc(data[data.length - 1]);
   const plotRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
-  const [selectedIndex, setSelectedIndex] = useState(initialIndex);
+  const keyboardIndexRef = useRef<number | null>(null);
+  const [legend, setLegend] = useState<Ohlc>(latest);
 
-  const indexByTime = useMemo(() => {
-    const map = new Map<number, number>();
-    data.forEach((bar, index) => map.set(bar.time as number, index));
-    return map;
+  useEffect(() => {
+    setLegend(toOhlc(data[data.length - 1]));
   }, [data]);
 
   useEffect(() => {
@@ -46,40 +60,48 @@ export default function ReadingCandlesChart({ active = true, dataset }: ReadingC
     const host = hostRef.current;
     if (!plot || !host) return;
 
+    const latestBar = toOhlc(data[data.length - 1]);
+    let pointerType = "mouse";
+    const trackPointer = (event: PointerEvent) => {
+      pointerType = event.pointerType;
+    };
+    host.addEventListener("pointerdown", trackPointer);
+    host.addEventListener("pointermove", trackPointer);
+
     const chart = createChart(host, {
       width: Math.max(plot.clientWidth, 1),
       height: Math.max(plot.clientHeight, 1),
       layout: {
         background: { type: ColorType.Solid, color: "transparent" },
-        textColor: "rgba(229, 231, 235, 0.58)",
+        textColor: "rgba(229, 231, 235, 0.78)",
         fontFamily: "Raleway, sans-serif",
-        fontSize: 10,
+        fontSize: 12,
         attributionLogo: true,
       },
       grid: {
-        vertLines: { color: "rgba(255, 255, 255, 0.03)" },
-        horzLines: { color: "rgba(255, 255, 255, 0.03)" },
+        vertLines: { color: "rgba(255, 255, 255, 0.04)" },
+        horzLines: { color: "rgba(255, 255, 255, 0.04)" },
       },
       rightPriceScale: {
-        borderColor: "rgba(255, 255, 255, 0.1)",
+        borderColor: "rgba(255, 255, 255, 0.14)",
         scaleMargins: { top: 0.12, bottom: 0.12 },
       },
       timeScale: {
-        borderColor: "rgba(255, 255, 255, 0.1)",
+        borderColor: "rgba(255, 255, 255, 0.14)",
         timeVisible: true,
         secondsVisible: false,
         rightOffset: 0,
-        barSpacing: 40,
-        minBarSpacing: 8,
+        barSpacing: 14,
+        minBarSpacing: 3,
       },
       crosshair: {
         mode: CrosshairMode.Normal,
         vertLine: {
-          color: "rgba(255, 255, 255, 0.16)",
+          color: "rgba(255, 255, 255, 0.22)",
           labelBackgroundColor: "#3a3b40",
         },
         horzLine: {
-          color: "rgba(255, 255, 255, 0.16)",
+          color: "rgba(255, 255, 255, 0.22)",
           labelBackgroundColor: "#3a3b40",
         },
       },
@@ -88,25 +110,32 @@ export default function ReadingCandlesChart({ active = true, dataset }: ReadingC
     });
 
     const series = chart.addSeries(CandlestickSeries, {
-      upColor: "#ffffff",
-      downColor: "#050505",
-      borderUpColor: "#ffffff",
-      borderDownColor: "#ffffff",
-      wickUpColor: "#ffffff",
-      wickDownColor: "#ffffff",
+      upColor: COLORS.upBody,
+      downColor: COLORS.downBody,
+      borderUpColor: COLORS.upEdge,
+      borderDownColor: COLORS.downEdge,
+      wickUpColor: COLORS.upEdge,
+      wickDownColor: COLORS.downEdge,
       priceLineVisible: false,
       lastValueVisible: false,
       priceFormat: { type: "price", precision: 2, minMove: 0.01 },
     });
     series.setData(data as CandlestickData<UTCTimestamp>[]);
 
-    const selectFromEvent = (param: MouseEventParams<Time>) => {
-      if (param.time === undefined) return;
-      const index = indexByTime.get(param.time as number);
-      if (index !== undefined) setSelectedIndex(index);
+    const updateLegend = (param: MouseEventParams<Time>) => {
+      const bar = (param.time === undefined ? undefined : param.seriesData.get(series)) as
+        | CandlestickData<Time>
+        | undefined;
+      if (bar) {
+        keyboardIndexRef.current = null;
+        setLegend(toOhlc(bar));
+        return;
+      }
+      // Touch keeps the tapped candle selected; a mouse leaving the chart returns to the latest candle.
+      if (pointerType === "mouse" && keyboardIndexRef.current === null) setLegend(latestBar);
     };
-    chart.subscribeCrosshairMove(selectFromEvent);
-    chart.subscribeClick(selectFromEvent);
+    chart.subscribeCrosshairMove(updateLegend);
+    chart.subscribeClick(updateLegend);
 
     const fit = () => {
       const width = plot.clientWidth;
@@ -118,8 +147,8 @@ export default function ReadingCandlesChart({ active = true, dataset }: ReadingC
         plotWidth: width,
         labelReservePx: 8,
         leadingPaddingBars: 0.6,
-        minBarSpacing: 8,
-        maxBarSpacing: 64,
+        minBarSpacing: 3,
+        maxBarSpacing: 24,
       });
     };
 
@@ -137,45 +166,64 @@ export default function ReadingCandlesChart({ active = true, dataset }: ReadingC
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      host.removeEventListener("pointerdown", trackPointer);
+      host.removeEventListener("pointermove", trackPointer);
       chart.remove();
     };
-  }, [active, data, indexByTime]);
+  }, [active, data]);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     event.stopPropagation();
     const step = event.key === "ArrowRight" ? 1 : -1;
-    setSelectedIndex((current) => Math.min(data.length - 1, Math.max(0, current + step)));
+    const current = keyboardIndexRef.current ?? data.length - 1;
+    const next = Math.min(data.length - 1, Math.max(0, current + step));
+    keyboardIndexRef.current = next;
+    setLegend(toOhlc(data[next]));
   };
 
-  const selected = data[selectedIndex];
+  const handleBlur = () => {
+    keyboardIndexRef.current = null;
+    setLegend(toOhlc(data[data.length - 1]));
+  };
+
+  const direction = legend.close >= legend.open ? "up" : "down";
 
   return (
     <div className="long-short-example reading-candles">
-      <dl
-        className="reading-candles__readout"
-        aria-label="Selected candle open, high, low, and close"
-        data-selected-index={selectedIndex}
-      >
-        {READOUT_FIELDS.map((field) => (
-          <div key={field.key} className="reading-candles__field">
-            <dt title={field.name}>
-              <span aria-hidden="true">{field.label}</span>
-              <span className="sr-only">{field.name}</span>
-            </dt>
-            <dd data-ohlc={field.key}>{fmt(selected[field.key])}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="reading-candles__header">
+        <div className="reading-candles__heading">
+          <strong>
+            {SYMBOL} · {TIMEFRAME}
+          </strong>
+          <span>Example data</span>
+        </div>
+        <dl
+          className="reading-candles__readout"
+          aria-label="Open, high, low, and close of the selected candle. Shows the latest candle when nothing is selected."
+          data-direction={direction}
+        >
+          {READOUT_FIELDS.map((field) => (
+            <div key={field.key} className="reading-candles__field">
+              <dt title={field.name}>
+                <span aria-hidden="true">{field.label}</span>
+                <span className="sr-only">{field.name}</span>
+              </dt>
+              <dd data-ohlc={field.key}>{fmt(legend[field.key])}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
       <div ref={plotRef} className="long-short-example__plot">
         <div
           ref={hostRef}
           className="long-short-example__host"
           role="application"
           tabIndex={0}
-          aria-label="Candlestick chart. Use the left and right arrow keys to choose a candle, or hover or tap one."
+          aria-label="Candlestick chart of example data. Hover or tap a candle, or use the left and right arrow keys, to read its open, high, low, and close."
           onKeyDown={handleKeyDown}
+          onBlur={handleBlur}
         />
       </div>
     </div>
