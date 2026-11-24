@@ -290,19 +290,10 @@ export const presentationCopy = {
     readingCandlesticks: {
       title: "Reading Candlesticks",
       paragraphs: [
-        "Read candles from left to right to see how price has moved over time. Each candle shows where price opened, how far it moved, and where it closed, so a series of candles gives you a record of the movement. A longer body means price travelled further between its open and close. A long wick means price reached that level during the period but did not close there.",
-        "The latest candle keeps changing until its period ends. Its high, low, and close can still change, so treat a forming candle as incomplete. A single candle does not guarantee the next price direction. Detailed patterns are covered later in Top Down Analysis.",
+        "Every candle covers one period and has four prices, shown in the readout above the chart. O is the open, the price at the start of the period. H is the high, the highest price reached. L is the low, the lowest price reached. C is the close, the price at the end of the period. Hover over or tap a candle to see its values.",
+        "The body is the thick part of the candle, between the open and the close. A longer body means price moved further from open to close. The wicks are the thin lines above and below the body, reaching to the high and the low. A long wick means price travelled to that level but pulled back before the period ended. White candles close above their open, and dark candles close below it.",
+        "Read candles from left to right, oldest to newest. On a live chart, the latest candle keeps changing until its period ends, so treat it as unfinished. A single candle does not tell you which way price will move next. Detailed patterns are covered later in Top Down Analysis.",
       ],
-      diagram: {
-        title: "Candle sequence",
-        description:
-          "Six candlesticks in time order from left to right. The first five are closed candles. The sixth is a forming candle, drawn with a dashed outline, and it can still change until its period ends.",
-        earlier: "Earlier",
-        later: "Later",
-        closed: "Closed candles",
-        forming: "Forming",
-        note: "A forming candle can change until its period closes.",
-      },
     },
   },
   words: {

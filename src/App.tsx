@@ -17,7 +17,8 @@ import RetracementReversalChart from "./components/RetracementReversalChart";
 import LongShortExampleChart from "./components/LongShortExampleChart";
 import TradePlaybackChart from "./components/TradePlaybackChart";
 import MuxLesson from "./components/MuxLesson";
-import { CandleAnatomyDiagram, CandleSequenceDiagram } from "./components/CandleDiagrams";
+import { CandleAnatomyDiagram } from "./components/CandleDiagrams";
+import ReadingCandlesChart from "./components/ReadingCandlesChart";
 
 const SLIDE_ORDER = [
   "cover",
@@ -446,7 +447,10 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <CandleSequenceDiagram labels={copy.chartBasics.readingCandlesticks.diagram} />
+            <ReadingCandlesChart
+              active={slide === "reading-candlesticks"}
+              dataset={chartData.readingCandles}
+            />
           </div>
           <footer className="lesson-footer">
             <div className="lesson-footer__group">

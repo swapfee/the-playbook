@@ -155,6 +155,7 @@ export const presentationMenuItems: BranchedMenuItem[] = [
 export const presentationChartData = {
   marketStructure: { bullish: BULLISH_STRUCTURE, bearish: BEARISH_STRUCTURE },
   longShort: { long: LONG_BUY_DATASET, short: SHORT_SELL_DATASET },
+  readingCandles: { data: SHORT_SELL_DATASET.data.slice(34, 43), initialIndex: 2 },
   tradePlayback: { data: XAUUSD_TRADE_DATA, levels: XAUUSD_TRADE_LEVELS },
   stopLoss: {
     data: STOP_LOSS_DATA,
@@ -175,6 +176,7 @@ export const presentationChartData = {
 } satisfies {
   marketStructure: { bullish: MarketStructureDataset; bearish: MarketStructureDataset };
   longShort: { long: DirectionTradeDataset; short: DirectionTradeDataset };
+  readingCandles: { data: DirectionTradeDataset["data"]; initialIndex: number };
   tradePlayback: {
     data: typeof XAUUSD_TRADE_DATA;
     levels: typeof XAUUSD_TRADE_LEVELS;
