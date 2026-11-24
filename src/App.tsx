@@ -408,7 +408,7 @@ export default function App({ shell, menuItems }: AppProps) {
                     <span>{copy.text[39]}</span>
                   </button>
                 </div>
-                <button className="next-control" type="button" onClick={() => goToSlide("candlesticks")}>
+                <button className="next-control" type="button" onClick={() => goToSlide("long-short")}>
                   <span>{copy.text[40]}</span>
                   <span aria-hidden="true">{copy.text[41]}</span>
                 </button>
@@ -438,7 +438,7 @@ export default function App({ shell, menuItems }: AppProps) {
                   <button
                     className="back-control"
                     type="button"
-                    onClick={() => goToSlide("bullish-bearish")}
+                    onClick={() => goToSlide("retracement-reversal")}
                   >
                     <span aria-hidden="true">{copy.chartBasics.nav.back}</span>
                     <span>{copy.chartBasics.nav.previous}</span>
@@ -493,7 +493,11 @@ export default function App({ shell, menuItems }: AppProps) {
                     <span>{copy.chartBasics.nav.contents}</span>
                   </button>
                 </div>
-                <button className="next-control" type="button" onClick={() => goToSlide("long-short")}>
+                <button
+                  className="next-control"
+                  type="button"
+                  onClick={() => goToSlide("reading-market-direction")}
+                >
                   <span>{copy.chartBasics.nav.next}</span>
                   <span aria-hidden="true">{copy.chartBasics.nav.forward}</span>
                 </button>
@@ -521,7 +525,7 @@ export default function App({ shell, menuItems }: AppProps) {
                   <button
                     className="back-control"
                     type="button"
-                    onClick={() => goToSlide("reading-candlesticks")}
+                    onClick={() => goToSlide("bullish-bearish")}
                   >
                     <span aria-hidden="true">{copy.text[44]}</span>
                     <span>{copy.text[45]}</span>
@@ -968,7 +972,7 @@ export default function App({ shell, menuItems }: AppProps) {
                 <button
                   className="next-control"
                   type="button"
-                  onClick={() => goToSlide("reading-market-direction")}
+                  onClick={() => goToSlide("candlesticks")}
                 >
                   <span>{copy.text[183]}</span>
                   <span aria-hidden="true">{copy.text[184]}</span>

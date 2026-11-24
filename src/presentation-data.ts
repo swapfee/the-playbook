@@ -72,12 +72,6 @@ export const presentationMenuItems: BranchedMenuItem[] = [
     label: "02 — Trading Terminology",
     children: [
       { value: "bullish-bearish", label: "Bullish & Bearish", slideId: "bullish-bearish" },
-      { value: "candlesticks", label: "Candlesticks", slideId: "candlesticks" },
-      {
-        value: "reading-candlesticks",
-        label: "Reading Candlesticks",
-        slideId: "reading-candlesticks",
-      },
       { value: "long-short", label: "Long & Short", slideId: "long-short" },
       { value: "bid-ask", label: "Bid & Ask", slideId: "bid-ask" },
       { value: "understanding-spread", label: "Spread", slideId: "spread" },
@@ -101,6 +95,12 @@ export const presentationMenuItems: BranchedMenuItem[] = [
   {
     label: "03 — Technical Analysis",
     children: [
+      { value: "candlesticks", label: "Candlesticks", slideId: "candlesticks" },
+      {
+        value: "reading-candlesticks",
+        label: "Reading Candlesticks",
+        slideId: "reading-candlesticks",
+      },
       {
         value: "reading-market-direction",
         label: "Reading Market Direction",
