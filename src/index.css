@@ -2516,7 +2516,11 @@
 @media (max-width: 959px) {
   .presentation-stage {
     display: flex;
+    height: 100dvh;
+    min-height: 100dvh;
     flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: hidden;
   }
 
   .presentation-account {
@@ -2541,11 +2545,19 @@
   }
 
   .presentation-slides {
-    flex: 1 0 auto;
-    min-height: calc(100dvh - 56px - env(safe-area-inset-top, 0px));
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   .presentation-slides > .slide.slide--active {
     min-height: calc(100dvh - 56px - env(safe-area-inset-top, 0px));
+  }
+
+  .retracement-reversal-example__caption {
+    margin-bottom: clamp(20px, 6vw, 32px);
   }
 }
