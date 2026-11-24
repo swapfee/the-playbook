@@ -1,5 +1,6 @@
 import Script from "next/script";
 import { redirect } from "next/navigation";
+import { PLAYBOOK_PATH } from "../../../lib/auth/routes";
 import { getSessionFromCookies } from "../../../lib/auth/session";
 import LoginPanel from "./login-panel";
 
@@ -23,7 +24,7 @@ export default async function LoginPage({
 }) {
   const params = await searchParams;
   const session = await getSessionFromCookies();
-  if (session.state === "valid") redirect("/");
+  if (session.state === "valid") redirect(PLAYBOOK_PATH);
 
   return (
     <>

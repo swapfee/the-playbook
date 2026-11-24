@@ -2142,6 +2142,11 @@
   transition: color 0.2s ease;
 }
 
+a.presentation-account__signout,
+a.begin-control {
+  text-decoration: none;
+}
+
 .presentation-account__signout:hover,
 .presentation-account__signout:focus-visible {
   color: #fff;

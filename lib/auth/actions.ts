@@ -8,6 +8,7 @@ import { REFRESH_COOKIE, clearedSessionEntries, sessionCookieEntries } from "./c
 import { classifyPasswordUpdateFailure } from "./password-update";
 import { MAX_PASSWORD_LENGTH, unmetRequirements } from "./password-policy";
 import { clearPending, readPending, storePending, type LinkPurpose } from "./pending";
+import { PLAYBOOK_PATH } from "./routes";
 import { getSessionFromCookies } from "./session";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -69,7 +70,7 @@ export async function signInAction(formData: FormData) {
   await writeSession(result.data.sessionJwt, result.data.refreshJwt);
   // Signing in proves identity only; the lesson page still requires the
   // playbook_member role before it renders anything.
-  redirect("/");
+  redirect(PLAYBOOK_PATH);
 }
 
 // Invite and reset emails link to a confirmation screen rather than consuming
@@ -145,7 +146,7 @@ export async function setPasswordAction(formData: FormData) {
   if (!signedIn?.ok || !signedIn.data?.sessionJwt) redirect("/auth/login?notice=password-set");
 
   await writeSession(signedIn.data.sessionJwt, signedIn.data.refreshJwt);
-  redirect("/");
+  redirect(PLAYBOOK_PATH);
 }
 
 export async function requestPasswordResetAction(formData: FormData) {

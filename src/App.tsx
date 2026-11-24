@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { SLIDE_ORDER, type LessonId, type PresentationShell, type SlideId } from "./lesson-types";
 import { useLessons } from "./hooks/use-lessons";
 import { useSignOut } from "../lib/auth/use-sign-out";
@@ -26,25 +27,19 @@ export type AppProps = {
   menuItems: BranchedMenuItem[];
 };
 
-function AnimatedWords({ words, startDelay }: { words: readonly string[]; startDelay: number }) {
-  return words.map((word, index) => (
-    <span key={`${word}-${index}`}>
-      <span className="animated-word" style={{ animationDelay: `${startDelay + index * 0.15}s` }}>
-        {word}
-      </span>
-      {index < words.length - 1 ? " " : null}
-    </span>
-  ));
-}
+// The cover is the public landing page at "/", so the playbook starts at the contents.
+const FIRST_SLIDE_INDEX = SLIDE_ORDER.indexOf("contents");
 
 export default function App({ shell, menuItems }: AppProps) {
+  const router = useRouter();
   const { signOut, pending: signingOut } = useSignOut();
   const { lessons, states, open, close } = useLessons();
-  const [slide, setSlide] = useState<SlideId>("cover");
+  const [slide, setSlide] = useState<SlideId>("contents");
   const [lastLesson, setLastLesson] = useState<SlideId | "">("");
-  const slideRef = useRef<SlideId>("cover");
+  const slideRef = useRef<SlideId>("contents");
   const stageRef = useRef<HTMLDivElement>(null);
-  const slideIndex = SLIDE_ORDER.indexOf(slide);
+  const slideIndex = SLIDE_ORDER.indexOf(slide) - FIRST_SLIDE_INDEX;
+  const slideCount = SLIDE_ORDER.length - FIRST_SLIDE_INDEX;
 
   const goToSlide = useCallback(
     (nextSlide: SlideId) => {
@@ -76,7 +71,7 @@ export default function App({ shell, menuItems }: AppProps) {
 
       if (event.key === "ArrowLeft" || event.key === "PageUp") {
         event.preventDefault();
-        goToSlide(SLIDE_ORDER[Math.max(0, current - 1)]);
+        goToSlide(SLIDE_ORDER[Math.max(FIRST_SLIDE_INDEX, current - 1)]);
       }
     };
 
@@ -131,7 +126,7 @@ export default function App({ shell, menuItems }: AppProps) {
       <div
         ref={stageRef}
         className="presentation-stage"
-        aria-label={`Slide ${slideIndex + 1} of ${SLIDE_ORDER.length}`}
+        aria-label={`Slide ${slideIndex + 1} of ${slideCount}`}
       >
         <PresentationGlow containerRef={stageRef} />
         <header className="presentation-account" aria-label="Account controls">
@@ -149,30 +144,6 @@ export default function App({ shell, menuItems }: AppProps) {
         </header>
 
         <div className="presentation-slides">
-          <section
-          className={`slide cover-slide ${slide === "cover" ? "slide--active" : ""}`}
-          aria-hidden={slide !== "cover"}
-        >
-          <div className="cover-content">
-            <h1 className="cover-title">
-              <span>
-                <AnimatedWords words={shell.words.title} startDelay={0} />
-              </span>
-            </h1>
-            <div className="cover-hairline" />
-            <p className="cover-subtitle">
-              <AnimatedWords words={shell.words.subtitle} startDelay={1.4} />
-            </p>
-          </div>
-
-          <button className="begin-control" type="button" onClick={() => goToSlide("contents")}>
-            <span>{shell.text[1]}</span>
-            <span aria-hidden="true" className="begin-arrow">
-              {shell.text[2]}
-            </span>
-          </button>
-        </section>
-
         <section
           className={`slide contents-slide ${slide === "contents" ? "slide--active" : ""}`}
           aria-hidden={slide !== "contents"}
@@ -203,7 +174,7 @@ export default function App({ shell, menuItems }: AppProps) {
             />
           </div>
           <footer className="contents-footer">
-            <button className="back-control" type="button" onClick={() => goToSlide("cover")}>
+            <button className="back-control" type="button" onClick={() => router.push("/")}>
               <span aria-hidden="true">{shell.text[5]}</span>
               <span>{shell.text[6]}</span>
             </button>
