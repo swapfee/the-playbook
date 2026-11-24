@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import type { LessonState } from "../hooks/use-lessons";
-import LiquidWaveSpinner from "./ui/spinner-10";
 import type { LessonId, LessonResponse, PresentationShell, SlideId } from "../lesson-types";
 
 type LessonSectionProps<K extends LessonId> = {
@@ -52,9 +51,9 @@ export default function LessonSection<K extends LessonId>({
       ) : (
         <>
           {state === "loading" ? (
-            <div className="lesson-pending lesson-pending--wave" role="status">
-              <span className="sr-only">Loading lesson</span>
-              <LiquidWaveSpinner size="md" aria-hidden="true" />
+            <div className="lesson-pending" role="status">
+              <span className="lesson-pending__spinner" aria-hidden="true" />
+              <span>Loading lesson</span>
             </div>
           ) : null}
           {state === "failed" ? (
