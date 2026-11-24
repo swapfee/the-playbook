@@ -1986,7 +1986,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .lesson-pending,
-  .lesson-pending__spinner {
+.lesson-pending--wave {
+  flex: 1;
+  width: 100%;
+  min-height: 50vh;
+  justify-content: center;
+  background: var(--color-background);
+}
+
+.lesson-pending__spinner {
     animation: none;
   }
 }
