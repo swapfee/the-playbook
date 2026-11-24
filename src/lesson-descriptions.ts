@@ -39,5 +39,14 @@ export const lessonDescriptions: Partial<Record<LessonId, LessonDescriptionBlock
       text: "Compare these examples with false breakouts that return to consolidation. See how support and resistance can exchange roles, and why a break alone does not guarantee that price will continue.",
     },
   ],
-  "continuation-execution": [],
+  "continuation-execution": [
+{
+type: "paragraph",
+text: "Connect higher-timeframe market direction with potential entries on a lower timeframe. You move from a four-hour lower high to the 15-minute chart to examine bearish signals around resistance, including a head-and-shoulders formation, an evening-star example, and candle closes below nearby lows.",
+},
+{
+type: "paragraph",
+text: "Follow potential entry setups around a neckline retest and a break of local support, with four-hour lows used as downside targets. The examples bring market structure, key levels, and lower-timeframe price action together when assessing a possible continuation.",
+},
+],
 };
