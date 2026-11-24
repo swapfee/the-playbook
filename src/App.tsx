@@ -137,7 +137,7 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
         aria-label={`Slide ${slideIndex + 1} of ${SLIDE_ORDER.length}`}
       >
         <PresentationGlow containerRef={stageRef} />
-        <div className="presentation-account">
+        <header className="presentation-account" aria-label="Account controls">
           <AnimateIcon animateOnHover asChild>
             <button
               className="presentation-account__signout"
@@ -149,9 +149,10 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
               <span>Sign out</span>
             </button>
           </AnimateIcon>
-        </div>
+        </header>
 
-        <section
+        <div className="presentation-slides">
+          <section
           className={`slide cover-slide ${slide === "cover" ? "slide--active" : ""}`}
           aria-hidden={slide !== "cover"}
         >
@@ -1255,6 +1256,7 @@ export default function App({ copy, menuItems, chartData }: AppProps) {
             </button>
           </footer>
         </section>
+        </div>
       </div>
     </main>
   );

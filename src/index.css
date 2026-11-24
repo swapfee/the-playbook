@@ -2512,3 +2512,40 @@
     padding: 24px;
   }
 }
+
+@media (max-width: 959px) {
+  .presentation-stage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .presentation-account {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    display: flex;
+    width: 100%;
+    min-height: calc(56px + env(safe-area-inset-top, 0px));
+    align-items: center;
+    justify-content: flex-end;
+    margin: 0;
+    padding: env(safe-area-inset-top, 0px) max(12px, env(safe-area-inset-right, 0px)) 0
+      max(12px, env(safe-area-inset-left, 0px));
+    box-sizing: border-box;
+  }
+
+  .presentation-account__signout {
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  .presentation-slides {
+    flex: 1 0 auto;
+    min-height: calc(100dvh - 56px - env(safe-area-inset-top, 0px));
+  }
+
+  .presentation-slides > .slide.slide--active {
+    min-height: calc(100dvh - 56px - env(safe-area-inset-top, 0px));
+  }
+}
