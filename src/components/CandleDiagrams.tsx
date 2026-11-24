@@ -1,5 +1,4 @@
 export interface CandleAnatomyLabels {
-  title: string;
   description: string;
   bullish: string;
   bearish: string;
@@ -10,7 +9,6 @@ export interface CandleAnatomyLabels {
   upperWick: string;
   body: string;
   lowerWick: string;
-  note: string;
 }
 
 export interface CandleSequenceLabels {
@@ -59,7 +57,6 @@ export function CandleAnatomyDiagram({ labels }: { labels: CandleAnatomyLabels }
 
   return (
     <figure className="candle-diagram">
-      <figcaption className="candle-diagram__title">{labels.title}</figcaption>
       <svg viewBox="0 0 640 380" role="img" aria-label={labels.description}>
         <text className="candle-diagram__heading" x={BULL_X} y={26} textAnchor="middle">
           {labels.bullish}
@@ -114,7 +111,6 @@ export function CandleAnatomyDiagram({ labels }: { labels: CandleAnatomyLabels }
           </g>
         ))}
       </svg>
-      <p className="candle-diagram__note">{labels.note}</p>
     </figure>
   );
 }

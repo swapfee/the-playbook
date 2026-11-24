@@ -271,9 +271,9 @@ export const presentationCopy = {
       paragraphs: [
         "A candlestick summarizes price movement over one period. It shows four prices: the open, high, low, and close. The body spans the open and close, while the wicks extend to the high and low.",
         "A bullish candle closes above its open. A bearish candle closes below its open. The timeframe you select sets the period each candle represents, so a 1-hour chart shows one candle per hour and a daily chart shows one candle per day.",
+        "Platforms often color bullish candles green or blue and bearish candles red, but colors are a chart setting. Judge a candle by where it closed compared with where it opened.",
       ],
       diagram: {
-        title: "Candlestick anatomy",
         description:
           "Two candlesticks with labeled parts. The bullish candle closes above its open. The bearish candle closes below its open. Each has an upper wick to the high, a body between the open and close, and a lower wick to the low.",
         bullish: "Bullish",
@@ -285,14 +285,13 @@ export const presentationCopy = {
         upperWick: "Upper wick",
         body: "Body",
         lowerWick: "Lower wick",
-        note: "Each candle represents one period of the selected timeframe. On a 1-hour chart, one candle equals one hour.",
       },
     },
     readingCandlesticks: {
       title: "Reading Candlesticks",
       paragraphs: [
-        "Read candles from left to right to see how price has moved over time. Each candle shows where price opened, how far it moved, and where it closed, so a series of candles gives you a record of the movement.",
-        "The latest candle keeps changing until its period ends. Its high, low, and close can all move, so treat a forming candle as incomplete. A single candle does not guarantee the next price direction. Detailed patterns are covered later in Top Down Analysis.",
+        "Read candles from left to right to see how price has moved over time. Each candle shows where price opened, how far it moved, and where it closed, so a series of candles gives you a record of the movement. A longer body means price travelled further between its open and close. A long wick means price reached that level during the period but did not close there.",
+        "The latest candle keeps changing until its period ends. Its high, low, and close can still change, so treat a forming candle as incomplete. A single candle does not guarantee the next price direction. Detailed patterns are covered later in Top Down Analysis.",
       ],
       diagram: {
         title: "Candle sequence",

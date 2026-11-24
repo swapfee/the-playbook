@@ -1191,6 +1191,10 @@
   overflow: visible;
 }
 
+.candle-diagram > svg:first-child {
+  margin-top: 0;
+}
+
 .candle-diagram__wick {
   stroke: #fff;
   stroke-width: 2;
