@@ -147,7 +147,7 @@ export const candlePatternLessons: Record<
     title: "Marubozu",
     paragraphs: [
       "A marubozu has a long body and little or no wick on either end. A bullish marubozu opens near its low and closes near its high; a bearish marubozu opens near its high and closes near its low.",
-      "The close near the period's extreme shows that price moved steadily in one direction during that candle. Treat it as information about that period only. Price can still stall, retrace, or reverse on the next candle, so look at the surrounding structure and nearby levels before drawing conclusions.",
+      "The long body shows a large difference between the opening and closing prices, with little or no movement beyond those prices. Treat it as information about that period only. Price can still stall, retrace, or reverse on the next candle, so look at the surrounding structure and nearby levels before drawing conclusions.",
     ],
     examples: [
       {
