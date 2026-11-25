@@ -101,6 +101,33 @@ export const presentationMenuItems: BranchedMenuItem[] = [
         label: "Reading Candlesticks",
         slideId: "reading-candlesticks",
       },
+      { value: "doji-spinning-top", label: "Doji & Spinning Top", slideId: "doji-spinning-top" },
+      { value: "marubozu", label: "Marubozu", slideId: "marubozu" },
+      {
+        value: "hammer-hanging-man",
+        label: "Hammer & Hanging Man",
+        slideId: "hammer-hanging-man",
+      },
+      {
+        value: "inverted-hammer-shooting-star",
+        label: "Inverted Hammer & Shooting Star",
+        slideId: "inverted-hammer-shooting-star",
+      },
+      {
+        value: "bullish-bearish-engulfing",
+        label: "Bullish & Bearish Engulfing",
+        slideId: "bullish-bearish-engulfing",
+      },
+      {
+        value: "tweezer-tops-bottoms",
+        label: "Tweezer Tops & Bottoms",
+        slideId: "tweezer-tops-bottoms",
+      },
+      {
+        value: "morning-evening-star",
+        label: "Morning Star & Evening Star",
+        slideId: "morning-evening-star",
+      },
       {
         value: "reading-market-direction",
         label: "Reading Market Direction",
@@ -111,6 +138,12 @@ export const presentationMenuItems: BranchedMenuItem[] = [
         label: "Support & Resistance",
         slideId: "support-resistance",
       },
+      {
+        value: "double-top-bottom",
+        label: "Double Top & Double Bottom",
+        slideId: "double-top-bottom",
+      },
+      { value: "head-and-shoulders", label: "Head & Shoulders", slideId: "head-and-shoulders" },
       { value: "breakout-retest", label: "Breakout Retest", slideId: "breakout-retest" },
       {
         value: "continuation-execution",

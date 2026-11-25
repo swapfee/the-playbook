@@ -2,7 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { SLIDE_ORDER, type LessonId, type PresentationShell, type SlideId } from "./lesson-types";
+import {
+  PATTERN_LESSON_IDS,
+  SLIDE_ORDER,
+  type LessonId,
+  type PresentationShell,
+  type SlideId,
+} from "./lesson-types";
 import { useLessons } from "./hooks/use-lessons";
 import { clearProtectedClientState, useInactivityGuard } from "./hooks/use-inactivity";
 import { TIMED_OUT_LOGIN_PATH } from "../lib/auth/inactivity-config";
@@ -24,6 +30,7 @@ import LessonDescription from "./components/LessonDescription";
 import LessonSection from "./components/LessonSection";
 import { CandleAnatomyDiagram } from "./components/CandleDiagrams";
 import ReadingCandlesChart from "./components/ReadingCandlesChart";
+import CandlePatternDiagram from "./components/CandlePatternDiagram";
 
 export type AppProps = {
   shell: PresentationShell;
@@ -496,7 +503,7 @@ export default function App({ shell, menuItems }: AppProps) {
                 <button
                   className="next-control"
                   type="button"
-                  onClick={() => goToSlide("reading-market-direction")}
+                  onClick={() => goToSlide("doji-spinning-top")}
                 >
                   <span>{copy.chartBasics.nav.next}</span>
                   <span aria-hidden="true">{copy.chartBasics.nav.forward}</span>
@@ -505,6 +512,60 @@ export default function App({ shell, menuItems }: AppProps) {
             </>
           )}
         </LessonSection>
+
+        {PATTERN_LESSON_IDS.map((id) => {
+          const props = lessonProps(id);
+          return (
+            <LessonSection
+              key={id}
+              {...props}
+              className="lesson-slide bid-ask-lesson-slide"
+              titleId={`${id}-title`}
+            >
+              {({ copy, charts }) => (
+                <>
+                  <div className="bid-ask-lesson-layout">
+                    <div className="lesson-content bid-ask-lesson-copy">
+                      <h2 id={`${id}-title`}>{copy.pattern.title}</h2>
+                      {copy.pattern.paragraphs.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
+                    <CandlePatternDiagram examples={charts.examples} />
+                  </div>
+                  <footer className="lesson-footer">
+                    <div className="lesson-footer__group">
+                      <button
+                        className="back-control"
+                        type="button"
+                        onClick={() => goToSlide(props.previousId)}
+                      >
+                        <span aria-hidden="true">{copy.chartBasics.nav.back}</span>
+                        <span>{copy.chartBasics.nav.previous}</span>
+                      </button>
+                      <button
+                        className="back-control"
+                        type="button"
+                        onClick={() => goToSlide("contents")}
+                      >
+                        <span>{copy.chartBasics.nav.contents}</span>
+                      </button>
+                    </div>
+                    <button
+                      className="next-control"
+                      type="button"
+                      disabled={!props.nextId}
+                      onClick={() => props.nextId && goToSlide(props.nextId)}
+                    >
+                      <span>{copy.chartBasics.nav.next}</span>
+                      <span aria-hidden="true">{copy.chartBasics.nav.forward}</span>
+                    </button>
+                  </footer>
+                </>
+              )}
+            </LessonSection>
+          );
+        })}
 
         <LessonSection
           {...lessonProps("long-short")}
@@ -999,7 +1060,7 @@ export default function App({ shell, menuItems }: AppProps) {
                   <button
                     className="back-control"
                     type="button"
-                    onClick={() => goToSlide("support-resistance")}
+                    onClick={() => goToSlide("continuation-execution")}
                   >
                     <span aria-hidden="true">{copy.text[188]}</span>
                     <span>{copy.text[189]}</span>

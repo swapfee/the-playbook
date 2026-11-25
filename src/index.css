@@ -1243,6 +1243,55 @@
   text-transform: uppercase;
 }
 
+.pattern-examples {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 3vh, 32px);
+  width: 100%;
+  max-width: 560px;
+  color: #f5f5f2;
+}
+
+.pattern-diagram {
+  margin: 0;
+}
+
+.pattern-diagram__title {
+  margin-bottom: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pattern-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(300px, 32vh);
+  overflow: visible;
+}
+
+.pattern-diagram__highlight {
+  fill: rgb(255 255 255 / 0.04);
+  stroke: rgb(255 255 255 / 0.22);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.pattern-diagram__level {
+  stroke: rgb(255 255 255 / 0.4);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.pattern-diagram__label {
+  fill: rgb(255 255 255 / 0.74);
+  font-size: 12px;
+  font-weight: 400;
+}
+
 .reading-candles__header {
   display: flex;
   flex-direction: column;

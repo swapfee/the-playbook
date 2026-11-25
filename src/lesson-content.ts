@@ -1,6 +1,13 @@
 import "server-only";
 
-import { isLessonId, type LessonId, type LessonPayloads, type LessonResponse } from "./lesson-types";
+import {
+  isLessonId,
+  PATTERN_LESSON_IDS,
+  type LessonId,
+  type LessonPayloads,
+  type LessonResponse,
+} from "./lesson-types";
+import { candlePatternLessons } from "./data/candlePatternLessons";
 import { lessonDescriptions } from "./lesson-descriptions";
 import { presentationCopy } from "./presentation-copy";
 import { pickCopy, presentationChartData } from "./presentation-data";
@@ -15,6 +22,15 @@ const textIndices: Record<LessonId, readonly number[]> = {
   "bullish-bearish": range(35, 41),
   candlesticks: [],
   "reading-candlesticks": [],
+  "doji-spinning-top": [],
+  marubozu: [],
+  "hammer-hanging-man": [],
+  "inverted-hammer-shooting-star": [],
+  "bullish-bearish-engulfing": [],
+  "tweezer-tops-bottoms": [],
+  "morning-evening-star": [],
+  "double-top-bottom": [],
+  "head-and-shoulders": [],
   "long-short": range(42, 48),
   "bid-ask": range(49, 60),
   spread: range(61, 79),
@@ -49,11 +65,26 @@ const attributeIndices: Partial<Record<LessonId, readonly number[]>> = {
 
 const { chartBasics } = presentationCopy;
 
+const patternCopy = Object.fromEntries(
+  PATTERN_LESSON_IDS.map((id) => [
+    id,
+    {
+      chartBasics: { nav: chartBasics.nav },
+      pattern: { title: candlePatternLessons[id].title, paragraphs: candlePatternLessons[id].paragraphs },
+    },
+  ]),
+);
+
+const patternCharts = Object.fromEntries(
+  PATTERN_LESSON_IDS.map((id) => [id, { examples: candlePatternLessons[id].examples }]),
+);
+
 const copyExtras: Partial<Record<LessonId, object>> = {
   candlesticks: { chartBasics: { nav: chartBasics.nav, candlesticks: chartBasics.candlesticks } },
   "reading-candlesticks": {
     chartBasics: { nav: chartBasics.nav, readingCandlesticks: chartBasics.readingCandlesticks },
   },
+  ...patternCopy,
 };
 
 const { tradePlayback, marketStructure, readingCandles, longShort, stopLoss, retracementReversal } =
@@ -66,6 +97,7 @@ const lessonCharts: Partial<Record<LessonId, object>> = {
   "long-short": { longShort },
   "stop-loss": { stopLoss },
   "retracement-reversal": { retracementReversal },
+  ...patternCharts,
 };
 
 // Returns only the requested lesson. Callers must authorize the member first.

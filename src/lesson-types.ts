@@ -20,8 +20,17 @@ export const SLIDE_ORDER = [
   "retracement-reversal",
   "candlesticks",
   "reading-candlesticks",
+  "doji-spinning-top",
+  "marubozu",
+  "hammer-hanging-man",
+  "inverted-hammer-shooting-star",
+  "bullish-bearish-engulfing",
+  "tweezer-tops-bottoms",
+  "morning-evening-star",
   "reading-market-direction",
   "support-resistance",
+  "double-top-bottom",
+  "head-and-shoulders",
   "breakout-retest",
   "continuation-execution",
   "why-fundamentals-matter",
@@ -58,7 +67,57 @@ type Payload<Charts extends object = object, Extra extends object = object> = {
   description?: LessonDescriptionBlock[];
 };
 
-type SpecialLessons = {
+export const PATTERN_LESSON_IDS = [
+  "doji-spinning-top",
+  "marubozu",
+  "hammer-hanging-man",
+  "inverted-hammer-shooting-star",
+  "bullish-bearish-engulfing",
+  "tweezer-tops-bottoms",
+  "morning-evening-star",
+  "double-top-bottom",
+  "head-and-shoulders",
+] as const satisfies readonly LessonId[];
+
+export type PatternLessonId = (typeof PATTERN_LESSON_IDS)[number];
+
+// One candle as [open, high, low, close], in any consistent price units.
+export type PatternCandle = readonly [open: number, high: number, low: number, close: number];
+
+// A short text label near a candle. A fractional index sits between candles, and an explicit
+// price overrides the candle's high (above) or low (below) as the anchor.
+export type PatternLabel = {
+  text: string;
+  index: number;
+  place: "above" | "below";
+  price?: number;
+};
+
+// A dashed level through [candleIndex, price] points. Text, when present, sits at the right edge.
+export type PatternLine = {
+  from: readonly [index: number, price: number];
+  to: readonly [index: number, price: number];
+  text?: string;
+};
+
+export type PatternExample = {
+  title: string;
+  description: string;
+  candles: PatternCandle[];
+  highlight?: readonly [first: number, last: number];
+  labels?: PatternLabel[];
+  lines?: PatternLine[];
+};
+
+type PatternPayload = Payload<
+  { examples: PatternExample[] },
+  {
+    chartBasics: Pick<ChartBasics, "nav">;
+    pattern: { title: string; paragraphs: string[] };
+  }
+>;
+
+type SpecialLessons = Record<PatternLessonId, PatternPayload> & {
   "how-a-trade-works": Payload<Pick<PresentationChartData, "tradePlayback">>;
   "bullish-bearish": Payload<
     Pick<PresentationChartData, "marketStructure">,
