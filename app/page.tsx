@@ -26,15 +26,6 @@ export default async function LandingPage({
   return (
     <main className="presentation-shell">
       <div className="presentation-stage">
-        <header className="presentation-account" aria-label="Account controls">
-          <Link
-            className="presentation-account__signout"
-            href={signedIn ? PLAYBOOK_PATH : LOGIN_PATH}
-          >
-            <span>{signedIn ? "Open playbook" : "Sign in"}</span>
-          </Link>
-        </header>
-
         <div className="presentation-slides">
           <section className="slide cover-slide slide--active">
             <div className="cover-content">
@@ -50,7 +41,7 @@ export default async function LandingPage({
             </div>
 
             <Link className="begin-control" href={signedIn ? PLAYBOOK_PATH : LOGIN_PATH}>
-              <span>{text[1]}</span>
+              <span>{signedIn ? "Open Playbook" : "Sign In"}</span>
               <span aria-hidden="true" className="begin-arrow">
                 {text[2]}
               </span>

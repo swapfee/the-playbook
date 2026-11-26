@@ -310,13 +310,27 @@
 }
 
 .begin-arrow {
+  display: inline-block;
   font-size: 1.35em;
   line-height: 1;
-  transition: transform 180ms ease;
+  transition: transform 220ms ease;
+  animation: begin-arrow-nudge 1.8s ease-in-out 2.4s infinite;
 }
 
-.begin-control:hover .begin-arrow {
-  transform: translateX(3px);
+.begin-control:hover .begin-arrow,
+.begin-control:focus-visible .begin-arrow {
+  animation: none;
+  transform: translateX(8px);
+}
+
+@keyframes begin-arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
 }
 
 .contents-slide {
