@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   PATTERN_LESSON_IDS,
+  READING_LESSON_IDS,
   SLIDE_ORDER,
   type LessonId,
   type PresentationShell,
@@ -260,7 +261,7 @@ export default function App({ shell, menuItems }: AppProps) {
                 <button
                   className="next-control"
                   type="button"
-                  onClick={() => goToSlide("how-a-trade-works")}
+                  onClick={() => goToSlide("forex-vs-stocks")}
                 >
                   <span>{copy.text[11]}</span>
                   <span aria-hidden="true">{copy.text[12]}</span>
@@ -292,7 +293,7 @@ export default function App({ shell, menuItems }: AppProps) {
                   <button
                     className="back-control"
                     type="button"
-                    onClick={() => goToSlide("what-is-trading")}
+                    onClick={() => goToSlide("trading-sessions")}
                   >
                     <span aria-hidden="true">{copy.text[15]}</span>
                     <span>{copy.text[16]}</span>
@@ -925,7 +926,11 @@ export default function App({ shell, menuItems }: AppProps) {
                     <span>{copy.text[160]}</span>
                   </button>
                 </div>
-                <button className="next-control" type="button" onClick={() => goToSlide("leverage")}>
+                <button
+                  className="next-control"
+                  type="button"
+                  onClick={() => goToSlide("lot-size-risk-management")}
+                >
                   <span>{copy.text[161]}</span>
                   <span aria-hidden="true">{copy.text[162]}</span>
                 </button>
@@ -950,7 +955,7 @@ export default function App({ shell, menuItems }: AppProps) {
                   <button
                     className="back-control"
                     type="button"
-                    onClick={() => goToSlide("take-profit")}
+                    onClick={() => goToSlide("lot-size-risk-management")}
                   >
                     <span aria-hidden="true">{copy.text[165]}</span>
                     <span>{copy.text[166]}</span>
@@ -1327,6 +1332,52 @@ export default function App({ shell, menuItems }: AppProps) {
             </>
           )}
         </LessonSection>
+
+        {READING_LESSON_IDS.map((id) => {
+          const props = lessonProps(id);
+          return (
+            <LessonSection key={id} {...props} className="lesson-slide" titleId={`${id}-title`}>
+              {({ copy }) => (
+                <>
+                  <div className="lesson-content leverage-lesson-copy">
+                    <h2 id={`${id}-title`}>{copy.reading.title}</h2>
+                    {copy.reading.paragraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                  <footer className="lesson-footer">
+                    <div className="lesson-footer__group">
+                      <button
+                        className="back-control"
+                        type="button"
+                        onClick={() => goToSlide(props.previousId)}
+                      >
+                        <span aria-hidden="true">{copy.chartBasics.nav.back}</span>
+                        <span>{copy.chartBasics.nav.previous}</span>
+                      </button>
+                      <button
+                        className="back-control"
+                        type="button"
+                        onClick={() => goToSlide("contents")}
+                      >
+                        <span>{copy.chartBasics.nav.contents}</span>
+                      </button>
+                    </div>
+                    <button
+                      className="next-control"
+                      type="button"
+                      disabled={!props.nextId}
+                      onClick={() => props.nextId && goToSlide(props.nextId)}
+                    >
+                      <span>{copy.chartBasics.nav.next}</span>
+                      <span aria-hidden="true">{copy.chartBasics.nav.forward}</span>
+                    </button>
+                  </footer>
+                </>
+              )}
+            </LessonSection>
+          );
+        })}
 
         {VIDEO_LESSONS.map(({ id, titleIndex, labelIndex }) => {
           const props = lessonProps(id);

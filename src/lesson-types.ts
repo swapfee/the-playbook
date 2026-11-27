@@ -5,6 +5,8 @@ export const SLIDE_ORDER = [
   "cover",
   "contents",
   "what-is-trading",
+  "forex-vs-stocks",
+  "trading-sessions",
   "how-a-trade-works",
   "three-ways-to-analyze-a-market",
   "bullish-bearish",
@@ -15,6 +17,7 @@ export const SLIDE_ORDER = [
   "lot-size-continued",
   "stop-loss",
   "take-profit",
+  "lot-size-risk-management",
   "leverage",
   "margin",
   "retracement-reversal",
@@ -81,6 +84,15 @@ export const PATTERN_LESSON_IDS = [
 
 export type PatternLessonId = (typeof PATTERN_LESSON_IDS)[number];
 
+// Reading-only lessons: a title and paragraphs, with no chart, video, or other visual.
+export const READING_LESSON_IDS = [
+  "forex-vs-stocks",
+  "trading-sessions",
+  "lot-size-risk-management",
+] as const satisfies readonly LessonId[];
+
+export type ReadingLessonId = (typeof READING_LESSON_IDS)[number];
+
 // One candle as [open, high, low, close], in any consistent price units.
 export type PatternCandle = readonly [open: number, high: number, low: number, close: number];
 
@@ -117,7 +129,16 @@ type PatternPayload = Payload<
   }
 >;
 
-type SpecialLessons = Record<PatternLessonId, PatternPayload> & {
+type ReadingPayload = Payload<
+  object,
+  {
+    chartBasics: Pick<ChartBasics, "nav">;
+    reading: { title: string; paragraphs: string[] };
+  }
+>;
+
+type SpecialLessons = Record<PatternLessonId, PatternPayload> &
+  Record<ReadingLessonId, ReadingPayload> & {
   "how-a-trade-works": Payload<Pick<PresentationChartData, "tradePlayback">>;
   "bullish-bearish": Payload<
     Pick<PresentationChartData, "marketStructure">,

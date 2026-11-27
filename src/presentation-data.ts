@@ -60,6 +60,8 @@ export const presentationMenuItems: BranchedMenuItem[] = [
     label: "01 — Foundations",
     children: [
       { value: "what-is-trading", label: "What Is Trading?", slideId: "what-is-trading" },
+      { value: "forex-vs-stocks", label: "Forex vs. Stocks", slideId: "forex-vs-stocks" },
+      { value: "trading-sessions", label: "Trading Sessions", slideId: "trading-sessions" },
       { value: "how-a-trade-works", label: "How a Trade Works", slideId: "how-a-trade-works" },
       {
         value: "three-ways-to-analyze-a-market",
@@ -83,6 +85,11 @@ export const presentationMenuItems: BranchedMenuItem[] = [
       },
       { value: "stop-loss", label: "Stop Loss", slideId: "stop-loss" },
       { value: "take-profit", label: "Take Profit", slideId: "take-profit" },
+      {
+        value: "lot-size-risk-management",
+        label: "Lot Size (Risk Management)",
+        slideId: "lot-size-risk-management",
+      },
       { value: "leverage", label: "Leverage", slideId: "leverage" },
       { value: "margin", label: "Margin", slideId: "margin" },
       {

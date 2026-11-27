@@ -3,11 +3,13 @@ import "server-only";
 import {
   isLessonId,
   PATTERN_LESSON_IDS,
+  READING_LESSON_IDS,
   type LessonId,
   type LessonPayloads,
   type LessonResponse,
 } from "./lesson-types";
 import { candlePatternLessons } from "./data/candlePatternLessons";
+import { readingLessons } from "./data/readingLessons";
 import { lessonDescriptions } from "./lesson-descriptions";
 import { presentationCopy } from "./presentation-copy";
 import { pickCopy, presentationChartData } from "./presentation-data";
@@ -17,6 +19,9 @@ const range = (from: number, to: number) => Array.from({ length: to - from + 1 }
 // Each lesson's slice of presentationCopy.text, including its own footer labels.
 const textIndices: Record<LessonId, readonly number[]> = {
   "what-is-trading": range(7, 12),
+  "forex-vs-stocks": [],
+  "trading-sessions": [],
+  "lot-size-risk-management": [],
   "how-a-trade-works": range(13, 19),
   "three-ways-to-analyze-a-market": range(20, 34),
   "bullish-bearish": range(35, 41),
@@ -79,12 +84,23 @@ const patternCharts = Object.fromEntries(
   PATTERN_LESSON_IDS.map((id) => [id, { examples: candlePatternLessons[id].examples }]),
 );
 
+const readingCopy = Object.fromEntries(
+  READING_LESSON_IDS.map((id) => [
+    id,
+    {
+      chartBasics: { nav: chartBasics.nav },
+      reading: { title: readingLessons[id].title, paragraphs: readingLessons[id].paragraphs },
+    },
+  ]),
+);
+
 const copyExtras: Partial<Record<LessonId, object>> = {
   candlesticks: { chartBasics: { nav: chartBasics.nav, candlesticks: chartBasics.candlesticks } },
   "reading-candlesticks": {
     chartBasics: { nav: chartBasics.nav, readingCandlesticks: chartBasics.readingCandlesticks },
   },
   ...patternCopy,
+  ...readingCopy,
 };
 
 const { tradePlayback, marketStructure, readingCandles, longShort, stopLoss, retracementReversal } =
