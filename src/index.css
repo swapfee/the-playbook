@@ -576,19 +576,6 @@
   font-weight: 500;
 }
 
-.trade-chart__footer {
-  display: flex;
-  min-height: 30px;
-  align-items: center;
-  justify-content: space-between;
-  margin: 11px 0 0;
-}
-
-.trade-chart__footer span {
-  color: rgb(255 255 255 / 0.78);
-  font-size: clamp(11px, 0.82vw, 14px);
-  font-variant-numeric: tabular-nums;
-}
 
 .analysis-lesson-content {
   width: min(84%, 1240px);
@@ -2152,12 +2139,6 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-  }
-
-  .trade-chart__footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
   }
 }
 

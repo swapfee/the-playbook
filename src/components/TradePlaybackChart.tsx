@@ -231,10 +231,7 @@ export default function TradePlaybackChart({ active, dataset }: TradePlaybackCha
           role="img"
           aria-label="Simulated XAUUSD candlestick sequence with a short entry at 3,972.72, stop loss at 3,984.95, and actual exit at 3,936.67"
         />
-      </div>
-      <div className="trade-chart__footer">
-        <span>Profit before costs: 504.70</span>
-      </div>
-    </div>
+  </div>
+  </div>
   );
 }
