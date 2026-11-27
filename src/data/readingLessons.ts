@@ -9,15 +9,15 @@ export const readingLessons: Record<ReadingLessonId, ReadingLesson> = {
   "forex-vs-stocks": {
     title: "Forex vs. Stocks",
     paragraphs: [
-      "When you trade forex, you trade one currency against another, such as EUR/USD. You are trading changes in their relative value. When you buy a company’s stock, you own a share of that company. A stock CFD is a different product: it gives you exposure to price changes without ownership of the underlying shares.",
-      "Forex generally operates around the clock during the trading week. Stocks follow their exchange’s trading hours, although some brokers offer extended trading. You can use technical and fundamental analysis in both markets. Trading costs depend on the product and broker and may include spreads, commissions, financing, or other fees.",
+      "When you trade forex, you trade one currency against another, such as EUR/USD, so you are trading changes in their relative value. You can buy one pair and sell another, depending on the move you expect. When you buy a company’s stock, you own a share of that company. A stock CFD is different: it gives you exposure to price changes without owning the underlying shares.",
+      "Forex generally runs around the clock during the trading week, while stocks follow their exchange’s trading hours, although some brokers offer extended trading. Forex traders tend to lean more on technical analysis and stock traders on fundamentals, but you can use both in either market. Trading costs depend on the product and broker and may include spreads, commissions, financing, or other fees.",
     ],
   },
   "trading-sessions": {
     title: "Trading Sessions",
     paragraphs: [
-      "Forex activity moves across financial centers throughout the trading week, commonly grouped into Sydney, Tokyo, London, and New York sessions. These sessions overlap as one region’s business day continues and another begins. You can use them to understand when participation in the market may change.",
-      "The London–New York overlap often brings increased activity, particularly in heavily traded currency pairs. Asian-session activity can be more relevant to currencies such as the yen and Australian dollar. Conditions vary by instrument, holidays, and economic announcements; an active session does not guarantee a clear trend.",
+      "Forex trades around the clock during the week, and activity moves across financial centers as one region’s business day ends and another begins. The sessions are commonly grouped into Sydney, Tokyo, London, and New York, and they overlap. Knowing them helps you see when participation in the market is likely to change.",
+      "The London–New York overlap often brings more activity, particularly in heavily traded currency pairs. Asian-session activity can be more relevant to currencies such as the yen and Australian dollar, and liquidity there can be thinner. Much of the major U.S. economic news is released in the morning, New York time, though some events, such as the FOMC announcement, come later in the day. Conditions vary by instrument, holidays, and announcements; an active session does not guarantee a clear trend.",
       "Check session hours in your own timezone and account for daylight-saving changes. Your broker’s trading hours may also include maintenance breaks, especially for products such as gold.",
     ],
   },

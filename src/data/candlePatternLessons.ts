@@ -121,7 +121,7 @@ export const candlePatternLessons: Record<
     title: "Doji & Spinning Top",
     paragraphs: [
       "A doji opens and closes at nearly the same price, so its body is a thin line. A spinning top has a small body with upper and lower wicks, showing that price moved in both directions before settling near where it began.",
-      "Both candles point to indecision: neither buyers nor sellers made lasting progress during that period. This does not mean the two sides were equal, and it does not signal an automatic reversal. Check the preceding trend and the next candle, because price can pause and then continue in the same direction.",
+      "Both candles point to indecision: neither buyers nor sellers made lasting progress during that period. That does not mean the two sides were equal, and it is not an automatic reversal signal. Check the trend before it and the next candle, because price can pause and then keep going in the same direction.",
     ],
     examples: [
       {
@@ -147,7 +147,7 @@ export const candlePatternLessons: Record<
     title: "Marubozu",
     paragraphs: [
       "A marubozu has a long body and little or no wick on either end. A bullish marubozu opens near its low and closes near its high; a bearish marubozu opens near its high and closes near its low.",
-      "The long body shows a large difference between the opening and closing prices, with little or no movement beyond those prices. Treat it as information about that period only. Price can still stall, retrace, or reverse on the next candle, so look at the surrounding structure and nearby levels before drawing conclusions.",
+      "The long body shows a large difference between the opening and closing prices, with little or no movement beyond them. It only tells you about that one period. Price can still stall, pull back, or reverse on the next candle, so check the surrounding structure and nearby levels before you draw conclusions.",
     ],
     examples: [
       {
