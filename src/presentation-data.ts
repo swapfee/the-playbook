@@ -83,13 +83,13 @@ export const presentationMenuItems: BranchedMenuItem[] = [
         label: "Lot Size (Continued)",
         slideId: "lot-size-continued",
       },
-      { value: "stop-loss", label: "Stop Loss", slideId: "stop-loss" },
-      { value: "take-profit", label: "Take Profit", slideId: "take-profit" },
       {
         value: "lot-size-risk-management",
         label: "Lot Size (Risk Management)",
         slideId: "lot-size-risk-management",
       },
+      { value: "stop-loss", label: "Stop Loss", slideId: "stop-loss" },
+      { value: "take-profit", label: "Take Profit", slideId: "take-profit" },
       { value: "leverage", label: "Leverage", slideId: "leverage" },
       { value: "margin", label: "Margin", slideId: "margin" },
       {

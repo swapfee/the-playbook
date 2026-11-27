@@ -857,7 +857,11 @@ export default function App({ shell, menuItems }: AppProps) {
                     <span>{copy.text[132]}</span>
                   </button>
                 </div>
-                <button className="next-control" type="button" onClick={() => goToSlide("stop-loss")}>
+                <button
+                  className="next-control"
+                  type="button"
+                  onClick={() => goToSlide("lot-size-risk-management")}
+                >
                   <span>{copy.text[133]}</span>
                   <span aria-hidden="true">{copy.text[134]}</span>
                 </button>
@@ -887,7 +891,7 @@ export default function App({ shell, menuItems }: AppProps) {
                   <button
                     className="back-control"
                     type="button"
-                    onClick={() => goToSlide("lot-size-continued")}
+                    onClick={() => goToSlide("lot-size-risk-management")}
                   >
                     <span aria-hidden="true">{copy.text[144]}</span>
                     <span>{copy.text[145]}</span>
@@ -926,11 +930,7 @@ export default function App({ shell, menuItems }: AppProps) {
                     <span>{copy.text[160]}</span>
                   </button>
                 </div>
-                <button
-                  className="next-control"
-                  type="button"
-                  onClick={() => goToSlide("lot-size-risk-management")}
-                >
+                <button className="next-control" type="button" onClick={() => goToSlide("leverage")}>
                   <span>{copy.text[161]}</span>
                   <span aria-hidden="true">{copy.text[162]}</span>
                 </button>
@@ -952,11 +952,7 @@ export default function App({ shell, menuItems }: AppProps) {
               </div>
               <footer className="lesson-footer">
                 <div className="lesson-footer__group">
-                  <button
-                    className="back-control"
-                    type="button"
-                    onClick={() => goToSlide("lot-size-risk-management")}
-                  >
+                  <button className="back-control" type="button" onClick={() => goToSlide("take-profit")}>
                     <span aria-hidden="true">{copy.text[165]}</span>
                     <span>{copy.text[166]}</span>
                   </button>
