@@ -24,9 +24,9 @@ export const readingLessons: Record<ReadingLessonId, ReadingLesson> = {
   "lot-size-risk-management": {
     title: "Lot Size (Risk Management)",
     paragraphs: [
-      "Choose your lot size by considering how much you plan to risk and the distance between your entry and stop loss. There is no single lot size that suits every account or trade. For the same instrument and account currency, a wider stop requires a smaller position to keep the planned monetary risk unchanged.",
-      "Before entering, calculate the potential loss using the instrument’s contract size and price movement. Include trading costs and allow for slippage, because a stop loss does not guarantee an exact exit price. Margin required to open a position is not the same as the amount you could lose.",
-      "If the potential loss exceeds your risk limit, reduce the position size or skip the trade. Recalculate as your account equity changes, and practise checking position sizes on a demo account before using real funds.",
+      "Before choosing your lot size, decide how much you are prepared to lose if the trade goes against you. Use that amount and the distance between your entry and stop loss to calculate your position size. There is no single lot size that fits every account or setup.",
+      "If the potential loss exceeds your risk limit, lower your lot size or skip the trade. A wider stop requires a smaller position to keep the same planned risk. Check the instrument’s contract specifications and trading costs, and remember that slippage can increase the actual loss.",
+      "Recalculate your position size as your account balance changes. Avoid increasing it just to recover losses or grow the account quickly. Practise sizing trades on a demo account until you understand the potential loss before entering.",
     ],
   },
 };
