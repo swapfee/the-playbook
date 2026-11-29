@@ -90,6 +90,11 @@ export const presentationMenuItems: BranchedMenuItem[] = [
       },
       { value: "stop-loss", label: "Stop Loss", slideId: "stop-loss" },
       { value: "take-profit", label: "Take Profit", slideId: "take-profit" },
+      {
+        value: "risk-to-reward",
+        label: "Risk-to-Reward Ratio",
+        slideId: "risk-to-reward",
+      },
       { value: "leverage", label: "Leverage", slideId: "leverage" },
       { value: "margin", label: "Margin", slideId: "margin" },
       {
@@ -146,6 +151,11 @@ export const presentationMenuItems: BranchedMenuItem[] = [
         slideId: "support-resistance",
       },
       {
+        value: "psychological-levels",
+        label: "Psychological Levels",
+        slideId: "psychological-levels",
+      },
+      {
         value: "double-top-bottom",
         label: "Double Top & Double Bottom",
         slideId: "double-top-bottom",
@@ -193,7 +203,9 @@ export const presentationMenuItems: BranchedMenuItem[] = [
   },
   {
     label: "05 — Backtesting",
-    children: [{ value: "trading-practice-coming-soon", label: "Coming soon", disabled: true }],
+    children: [
+      { value: "backtesting", label: "Backtesting & Trade Journal", slideId: "backtesting" },
+    ],
   },
 ];
 

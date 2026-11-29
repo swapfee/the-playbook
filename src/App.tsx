@@ -930,7 +930,7 @@ export default function App({ shell, menuItems }: AppProps) {
                     <span>{copy.text[160]}</span>
                   </button>
                 </div>
-                <button className="next-control" type="button" onClick={() => goToSlide("leverage")}>
+                <button className="next-control" type="button" onClick={() => goToSlide("risk-to-reward")}>
                   <span>{copy.text[161]}</span>
                   <span aria-hidden="true">{copy.text[162]}</span>
                 </button>
@@ -952,7 +952,7 @@ export default function App({ shell, menuItems }: AppProps) {
               </div>
               <footer className="lesson-footer">
                 <div className="lesson-footer__group">
-                  <button className="back-control" type="button" onClick={() => goToSlide("take-profit")}>
+                  <button className="back-control" type="button" onClick={() => goToSlide("risk-to-reward")}>
                     <span aria-hidden="true">{copy.text[165]}</span>
                     <span>{copy.text[166]}</span>
                   </button>
@@ -1320,7 +1320,7 @@ export default function App({ shell, menuItems }: AppProps) {
                     <span>{copy.text[244]}</span>
                   </button>
                 </div>
-                <button className="next-control" type="button" disabled aria-label={copy.attributes[7]}>
+                <button className="next-control" type="button" onClick={() => goToSlide("backtesting")}>
                   <span>{copy.text[245]}</span>
                   <span aria-hidden="true">{copy.text[246]}</span>
                 </button>

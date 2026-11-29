@@ -189,7 +189,7 @@ export const presentationCopy = {
     "→",
     "Why Fundamentals Matter",
     "Fundamentals help you understand how economic conditions, central bank decisions, and major news events can influence the market. Following these developments gives you context for price movements and helps you make more informed trading decisions.",
-    "Before you trade, check which economic announcements are scheduled and when they will be released. Major announcements can cause rapid price movements and wider spreads. Even when a result seems positive or negative, the market may react differently from what you expect.",
+    "Before you trade, check which economic announcements affect the currencies or instrument you follow and when they will be released. Compare the actual result with the forecast and previous reading, then observe the reaction. Scheduled releases and unexpected headlines can change conditions quickly and widen spreads. A result that seems positive or negative does not guarantee a particular price direction.",
     "←",
     "Previous",
     "Contents",
@@ -295,7 +295,7 @@ export const presentationCopy = {
       title: "Reading Candlesticks",
       paragraphs: [
         "Hover over or tap a candle to see its prices in the readout above the chart: O means open, H means high, L means low, and C means close. Compare these values with the candle’s body and wicks.",
-        "Read the chart from left to right, from oldest to newest. Compare nearby candles to see how price moved over time. A longer body shows a larger difference between the opening and closing prices, while a long wick shows how far price reached beyond the body.",
+        "Read the chart from left to right, from oldest to newest. Start with the broader trend, then compare how candles close near areas where price reacted before. Look at where a pattern forms as well as its shape; the surrounding price action gives it context.",
         "On a live chart, the latest candle can change until its period ends. Treat it as unfinished until it closes. Use candles to understand what price has done; a single candle does not guarantee what happens next.",
       ],
     },

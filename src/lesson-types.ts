@@ -18,6 +18,7 @@ export const SLIDE_ORDER = [
   "lot-size-risk-management",
   "stop-loss",
   "take-profit",
+  "risk-to-reward",
   "leverage",
   "margin",
   "retracement-reversal",
@@ -32,6 +33,7 @@ export const SLIDE_ORDER = [
   "morning-evening-star",
   "reading-market-direction",
   "support-resistance",
+  "psychological-levels",
   "double-top-bottom",
   "head-and-shoulders",
   "breakout-retest",
@@ -43,6 +45,7 @@ export const SLIDE_ORDER = [
   "nonfarm-payrolls-nfp",
   "consumer-price-index-cpi",
   "where-to-find-news",
+  "backtesting",
 ] as const;
 
 export type SlideId = (typeof SLIDE_ORDER)[number];
@@ -89,6 +92,9 @@ export const READING_LESSON_IDS = [
   "forex-vs-stocks",
   "trading-sessions",
   "lot-size-risk-management",
+  "risk-to-reward",
+  "psychological-levels",
+  "backtesting",
 ] as const satisfies readonly LessonId[];
 
 export type ReadingLessonId = (typeof READING_LESSON_IDS)[number];
