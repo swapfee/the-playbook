@@ -135,8 +135,8 @@ type PatternPayload = Payload<
   }
 >;
 
-type ReadingPayload = Payload<
-  object,
+type ReadingPayload<Charts extends object = object> = Payload<
+  Charts,
   {
     chartBasics: Pick<ChartBasics, "nav">;
     reading: { title: string; paragraphs: string[] };
@@ -144,7 +144,8 @@ type ReadingPayload = Payload<
 >;
 
 type SpecialLessons = Record<PatternLessonId, PatternPayload> &
-  Record<ReadingLessonId, ReadingPayload> & {
+  Record<Exclude<ReadingLessonId, "risk-to-reward">, ReadingPayload> & {
+  "risk-to-reward": ReadingPayload<Pick<PresentationChartData, "riskToReward">>;
   "how-a-trade-works": Payload<Pick<PresentationChartData, "tradePlayback">>;
   "bullish-bearish": Payload<
     Pick<PresentationChartData, "marketStructure">,
