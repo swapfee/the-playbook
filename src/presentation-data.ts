@@ -212,6 +212,8 @@ export const presentationMenuItems: BranchedMenuItem[] = [
 export const presentationChartData = {
   marketStructure: { bullish: BULLISH_STRUCTURE, bearish: BEARISH_STRUCTURE },
   longShort: { long: LONG_BUY_DATASET, short: SHORT_SELL_DATASET },
+  // 0.10 lot of gold is treated as 10 ounces for the worked example.
+  riskToReward: { long: LONG_BUY_DATASET, exposureOunces: 10 },
   readingCandles: { data: SHORT_SELL_DATASET.data.slice(24, 54) },
   tradePlayback: { data: XAUUSD_TRADE_DATA, levels: XAUUSD_TRADE_LEVELS },
   stopLoss: {
@@ -233,6 +235,7 @@ export const presentationChartData = {
 } satisfies {
   marketStructure: { bullish: MarketStructureDataset; bearish: MarketStructureDataset };
   longShort: { long: DirectionTradeDataset; short: DirectionTradeDataset };
+  riskToReward: { long: DirectionTradeDataset; exposureOunces: number };
   readingCandles: { data: DirectionTradeDataset["data"] };
   tradePlayback: {
     data: typeof XAUUSD_TRADE_DATA;

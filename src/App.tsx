@@ -25,6 +25,7 @@ import PresentationGlow from "./components/PresentationGlow";
 import StopLossChart from "./components/StopLossChart";
 import RetracementReversalChart from "./components/RetracementReversalChart";
 import LongShortExampleChart from "./components/LongShortExampleChart";
+import RiskRewardExample from "./components/RiskRewardExample";
 import TradePlaybackChart from "./components/TradePlaybackChart";
 import MuxLesson from "./components/MuxLesson";
 import LessonDescription from "./components/LessonDescription";
@@ -1329,7 +1330,60 @@ export default function App({ shell, menuItems }: AppProps) {
           )}
         </LessonSection>
 
-        {READING_LESSON_IDS.map((id) => {
+        {(() => {
+          const props = lessonProps("risk-to-reward");
+          return (
+            <LessonSection
+              {...props}
+              className="lesson-slide long-short-lesson-slide risk-reward-lesson-slide"
+              titleId="risk-to-reward-title"
+            >
+              {({ copy, charts }) => (
+                <>
+                  <div className="long-short-lesson-layout">
+                    <div className="lesson-content long-short-lesson-copy">
+                      <h2 id="risk-to-reward-title">{copy.reading.title}</h2>
+                      {copy.reading.paragraphs.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
+                    <RiskRewardExample active={slide === "risk-to-reward"} example={charts.riskToReward} />
+                  </div>
+                  <footer className="lesson-footer">
+                    <div className="lesson-footer__group">
+                      <button
+                        className="back-control"
+                        type="button"
+                        onClick={() => goToSlide(props.previousId)}
+                      >
+                        <span aria-hidden="true">{copy.chartBasics.nav.back}</span>
+                        <span>{copy.chartBasics.nav.previous}</span>
+                      </button>
+                      <button
+                        className="back-control"
+                        type="button"
+                        onClick={() => goToSlide("contents")}
+                      >
+                        <span>{copy.chartBasics.nav.contents}</span>
+                      </button>
+                    </div>
+                    <button
+                      className="next-control"
+                      type="button"
+                      disabled={!props.nextId}
+                      onClick={() => props.nextId && goToSlide(props.nextId)}
+                    >
+                      <span>{copy.chartBasics.nav.next}</span>
+                      <span aria-hidden="true">{copy.chartBasics.nav.forward}</span>
+                    </button>
+                  </footer>
+                </>
+              )}
+            </LessonSection>
+          );
+        })()}
+
+        {READING_LESSON_IDS.filter((id) => id !== "risk-to-reward").map((id) => {
           const props = lessonProps(id);
           return (
             <LessonSection key={id} {...props} className="lesson-slide" titleId={`${id}-title`}>

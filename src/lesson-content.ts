@@ -106,14 +106,22 @@ const copyExtras: Partial<Record<LessonId, object>> = {
   ...readingCopy,
 };
 
-const { tradePlayback, marketStructure, readingCandles, longShort, stopLoss, retracementReversal } =
-  presentationChartData;
+const {
+  tradePlayback,
+  marketStructure,
+  readingCandles,
+  longShort,
+  riskToReward,
+  stopLoss,
+  retracementReversal,
+} = presentationChartData;
 
 const lessonCharts: Partial<Record<LessonId, object>> = {
   "how-a-trade-works": { tradePlayback },
   "bullish-bearish": { marketStructure },
   "reading-candlesticks": { readingCandles },
   "long-short": { longShort },
+  "risk-to-reward": { riskToReward },
   "stop-loss": { stopLoss },
   "retracement-reversal": { retracementReversal },
   ...patternCharts,
