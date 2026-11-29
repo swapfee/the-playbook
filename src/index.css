@@ -361,12 +361,7 @@
 .contents-menu-region {
   min-height: 0;
   width: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
   padding: 8px 22px 28px 2px;
-  scrollbar-color: rgb(255 255 255 / 0.2) transparent;
-  scrollbar-width: thin;
-  overscroll-behavior: contain;
 }
 
 .contents-menu-region .branched-menu {
