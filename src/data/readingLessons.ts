@@ -21,12 +21,20 @@ export const readingLessons: Record<ReadingLessonId, ReadingLesson> = {
       "Choose a session that fits your schedule, energy and the pairs you follow. It is okay not to trade London. Check the hours in your own timezone, including daylight-saving changes and any broker maintenance breaks. If you change sessions, practise on a demo account first and keep the same risk rules instead of increasing your size to force an opportunity.",
     ],
   },
+  "risk-per-trade": {
+    title: "Risk Per Trade",
+    paragraphs: [
+      "Before you enter a trade, decide the most you are willing to lose on it, in dollars. Many traders set this as a percentage of current account equity, so the amount adjusts as the account grows or shrinks. There is no percentage that suits everyone; choose one you could accept losing several times in a row.",
+      "For example, 2% of $5,000 is $100. Your planned risk is the distance from entry to stop loss multiplied by your position size. It is not the margin your broker holds to keep the trade open, and a gap or slippage can make the actual loss larger than planned.",
+      "Count your risk across every open trade. Two trades that each risk $100 put $200, or 4% of a $5,000 account, at risk at the same time, especially if both react to the same news or move together.",
+    ],
+  },
   "lot-size-risk-management": {
     title: "Lot Size (Risk Management)",
     paragraphs: [
       "Before choosing your lot size, decide how much you are prepared to lose if the trade goes against you. Use that amount and the distance between your entry and stop loss to calculate your position size. There is no single lot size that fits every account or setup.",
-      "If the potential loss exceeds your risk limit, lower your lot size or skip the trade. A wider stop requires a smaller position to keep the same planned risk. Check the instrument’s contract specifications and trading costs, and remember that slippage can increase the actual loss.",
-      "Recalculate your position size as your account value changes. Avoid increasing it because you just won, lost, or want to recover quickly. Set limits for both each trade and the trading day; several small losses can still add up. If you reach your limit or start chasing entries, stop and review. Practise the process on a demo account.",
+      "Position size equals your planned risk divided by the stop distance multiplied by the value of each price unit. In this example, 1.00 lot of gold is 100 ounces. A $10 stop with $100 of planned risk gives $100 ÷ ($10 × 100) = 0.10 lot. A $20 stop for the same $100 gives 0.05 lot, so a wider stop requires a smaller position to keep the same planned risk.",
+      "Contract sizes and tick values differ by instrument and broker, so check the contract specifications before you calculate. If the position you need is smaller than the broker’s minimum lot, or the loss would be more than you planned, reduce the size or skip the trade. Trading costs and slippage can make the actual loss larger.",
     ],
   },
   "risk-to-reward": {
@@ -35,6 +43,30 @@ export const readingLessons: Record<ReadingLessonId, ReadingLesson> = {
       "Risk-to-reward compares your planned loss with your potential profit. If you plan to risk $100 to make $300, the ratio is 1:3: one unit of risk for three units of potential reward. This describes the plan before costs, not a guaranteed outcome.",
       "For a simple illustration, assume every loss is $100 and every win reaches the full $300 target. Across ten trades, three wins total $900 and seven losses total $700, leaving $200 before costs. This shows why the size of your wins and losses matters alongside how often you win.",
       "A larger target can be harder to reach, and actual exits can differ from the plan. Review the results of your setup instead of assuming a particular ratio will make it profitable. Choose your position size separately so the potential loss fits your risk limit.",
+    ],
+  },
+  "managing-open-trades": {
+    title: "Managing Open Trades",
+    paragraphs: [
+      "While a trade is open, its profit or loss floats with price. Floating profit is not yours until you close the trade, and it can shrink or turn into a loss. Equity shows your balance plus that floating result: with $2,000 and a trade down $77, equity is $1,923, although the balance still shows $2,000 until you close.",
+      "Decide your exits before you enter: where the stop loss goes, where the target goes, and what would make you close early. If your plan includes trailing a stop behind market structure, define that rule beforehand. Moving a stop closer can reduce what you can lose, but price can still gap or slip past it.",
+      "Do not widen a stop loss because you cannot accept the loss, and do not remove it. That raises your risk beyond what you sized for. Watching every tick and closing out of nerves can also change your risk-to-reward without any new information. If you close early, record why.",
+    ],
+  },
+  "drawdown-loss-limits": {
+    title: "Drawdown & Loss Limits",
+    paragraphs: [
+      "A trade can move against you while it is open, but drawdown is a measure of your account: how far equity has fallen from its previous peak. If equity drops from $5,000 to $4,500, you are $500 below the peak, a 10% drawdown.",
+      "Recovering takes a larger gain than the loss. From $4,500 you need about 11.1% to get back to $5,000, and a 50% loss needs a 100% gain. Small risk per trade slows a drawdown, but several losses in a row still accumulate.",
+      "Set loss limits before you trade, for the day and for the week, in dollars or as a percentage of equity. Choose limits that fit your account and plan. When you reach one, stop opening new trades, review what happened, and recalculate your size on your current equity. A limit does not close trades that are already open, so those still need their stops.",
+    ],
+  },
+  "discipline-overtrading": {
+    title: "Discipline & Overtrading",
+    paragraphs: [
+      "Many large losses come from decisions rather than the chart. Revenge trading is entering again just to win back a loss. FOMO is entering because price moved without you. Raising your lot size after a win or a loss, or taking lower-quality setups to feel active, increases risk for emotional reasons.",
+      "More trades do not mean more opportunity. Each one adds exposure and costs, and several open at once can stop you from taking a better setup later. Wait for the setup in your plan, risk the amount you decided, and accept that some days have no trade.",
+      "A loss is not automatically a mistake. If you followed your plan, review it and move on. If you broke your rules, write down which one and what triggered it. After a loss or an urge to chase, step away from the screen before your next entry. A demo account lets you rehearse the process, but real money feels different.",
     ],
   },
   "psychological-levels": {

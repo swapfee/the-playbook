@@ -15,10 +15,8 @@ export const SLIDE_ORDER = [
   "spread",
   "lot-size",
   "lot-size-continued",
-  "lot-size-risk-management",
   "stop-loss",
   "take-profit",
-  "risk-to-reward",
   "leverage",
   "margin",
   "retracement-reversal",
@@ -45,6 +43,12 @@ export const SLIDE_ORDER = [
   "nonfarm-payrolls-nfp",
   "consumer-price-index-cpi",
   "where-to-find-news",
+  "risk-per-trade",
+  "lot-size-risk-management",
+  "risk-to-reward",
+  "managing-open-trades",
+  "drawdown-loss-limits",
+  "discipline-overtrading",
   "backtesting",
 ] as const;
 
@@ -91,8 +95,12 @@ export type PatternLessonId = (typeof PATTERN_LESSON_IDS)[number];
 export const READING_LESSON_IDS = [
   "forex-vs-stocks",
   "trading-sessions",
+  "risk-per-trade",
   "lot-size-risk-management",
   "risk-to-reward",
+  "managing-open-trades",
+  "drawdown-loss-limits",
+  "discipline-overtrading",
   "psychological-levels",
   "backtesting",
 ] as const satisfies readonly LessonId[];

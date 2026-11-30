@@ -83,18 +83,8 @@ export const presentationMenuItems: BranchedMenuItem[] = [
         label: "Lot Size (Continued)",
         slideId: "lot-size-continued",
       },
-      {
-        value: "lot-size-risk-management",
-        label: "Lot Size (Risk Management)",
-        slideId: "lot-size-risk-management",
-      },
       { value: "stop-loss", label: "Stop Loss", slideId: "stop-loss" },
       { value: "take-profit", label: "Take Profit", slideId: "take-profit" },
-      {
-        value: "risk-to-reward",
-        label: "Risk-to-Reward Ratio",
-        slideId: "risk-to-reward",
-      },
       { value: "leverage", label: "Leverage", slideId: "leverage" },
       { value: "margin", label: "Margin", slideId: "margin" },
       {
@@ -202,7 +192,38 @@ export const presentationMenuItems: BranchedMenuItem[] = [
     ],
   },
   {
-    label: "05 — Backtesting",
+    label: "05 — Risk Management",
+    children: [
+      { value: "risk-per-trade", label: "Risk Per Trade", slideId: "risk-per-trade" },
+      {
+        value: "lot-size-risk-management",
+        label: "Lot Size (Risk Management)",
+        slideId: "lot-size-risk-management",
+      },
+      {
+        value: "risk-to-reward",
+        label: "Risk-to-Reward Ratio",
+        slideId: "risk-to-reward",
+      },
+      {
+        value: "managing-open-trades",
+        label: "Managing Open Trades",
+        slideId: "managing-open-trades",
+      },
+      {
+        value: "drawdown-loss-limits",
+        label: "Drawdown & Loss Limits",
+        slideId: "drawdown-loss-limits",
+      },
+      {
+        value: "discipline-overtrading",
+        label: "Discipline & Overtrading",
+        slideId: "discipline-overtrading",
+      },
+    ],
+  },
+  {
+    label: "06 — Backtesting",
     children: [
       { value: "backtesting", label: "Backtesting & Trade Journal", slideId: "backtesting" },
     ],
