@@ -23,7 +23,6 @@ import { LogOut } from "@/components/ui/icons-log-out";
 import PresentationGlow from "./components/PresentationGlow";
 import StopLossChart from "./components/StopLossChart";
 import RetracementReversalChart from "./components/RetracementReversalChart";
-import LongShortExampleChart from "./components/LongShortExampleChart";
 import RiskRewardExample from "./components/RiskRewardExample";
 import TradePlaybackChart from "./components/TradePlaybackChart";
 import MuxLesson from "./components/MuxLesson";
@@ -563,17 +562,23 @@ export default function App({ shell, menuItems }: AppProps) {
 
         <LessonSection
           {...lessonProps("long-short")}
-          className="lesson-slide long-short-lesson-slide"
+          className="lesson-slide structure-lesson-slide"
           titleId="long-short-title"
         >
-          {({ copy, charts }) => (
+          {({ copy }) => (
             <>
-              <div className="long-short-lesson-layout">
-                <div className="lesson-content long-short-lesson-copy">
+              <div className="structure-lesson-layout">
+                <div className="lesson-content structure-lesson-copy">
                   <h2 id="long-short-title">{copy.text[42]}</h2>
                   <p>{copy.text[43]}</p>
                 </div>
-                <LongShortExampleChart active={slide === "long-short"} datasets={charts.longShort} />
+                <div className="market-structure-examples">
+                  <MuxLesson
+                    lessonId="long-short"
+                    active={slide === "long-short"}
+                    label={copy.text[42]}
+                  />
+                </div>
               </div>
               <footer className="lesson-footer">
                 <div className="lesson-footer__group">
