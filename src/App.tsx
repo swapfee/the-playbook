@@ -20,7 +20,6 @@ import BranchedMenu, {
 } from "./components/BranchedMenu";
 import { AnimateIcon } from "@/components/animate-ui/icons/icon";
 import { LogOut } from "@/components/ui/icons-log-out";
-import MarketStructureChart from "./components/MarketStructureChart";
 import PresentationGlow from "./components/PresentationGlow";
 import StopLossChart from "./components/StopLossChart";
 import RetracementReversalChart from "./components/RetracementReversalChart";
@@ -381,7 +380,7 @@ export default function App({ shell, menuItems }: AppProps) {
           className="lesson-slide structure-lesson-slide"
           titleId="bullish-bearish-title"
         >
-          {({ copy, charts }) => (
+          {({ copy }) => (
             <>
               <div className="structure-lesson-layout">
                 <div className="lesson-content structure-lesson-copy">
@@ -389,18 +388,11 @@ export default function App({ shell, menuItems }: AppProps) {
                   <p>{copy.text[36]}</p>
                 </div>
                 <div className="market-structure-examples">
-                  <div className="market-structure-examples__charts">
-                    <MarketStructureChart
-                      title={copy.attributes[0]}
-                      dataset={charts.marketStructure.bullish}
-                      active={slide === "bullish-bearish"}
-                    />
-                    <MarketStructureChart
-                      title={copy.attributes[1]}
-                      dataset={charts.marketStructure.bearish}
-                      active={slide === "bullish-bearish"}
-                    />
-                  </div>
+                  <MuxLesson
+                    lessonId="bullish-bearish"
+                    active={slide === "bullish-bearish"}
+                    label={copy.text[35]}
+                  />
                 </div>
               </div>
               <footer className="lesson-footer">
