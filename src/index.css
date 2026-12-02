@@ -2019,6 +2019,10 @@
     align-items: start;
   }
 
+  .structure-lesson-layout .market-structure-examples {
+    padding-top: 72px;
+  }
+
   .long-short-lesson-layout {
     display: grid;
     grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.6fr);
