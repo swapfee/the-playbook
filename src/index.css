@@ -2799,3 +2799,30 @@ a.begin-control {
     margin-bottom: clamp(20px, 6vw, 32px);
   }
 }
+
+/* Video lessons are taller than the viewport; keep Previous/Contents/Next reachable without scrolling */
+.video-lesson-slide {
+  padding-bottom: 96px;
+}
+
+.video-lesson-slide .lesson-footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: auto;
+  padding: 24px clamp(20px, 5vw, 112px) max(12px, env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to bottom, rgb(5 5 5 / 0), #050505 20px);
+}
+
+.video-lesson-slide:not(.slide--active) .lesson-footer {
+  display: none;
+}
+
+/* Keep the chart clear of the fixed Sign out button */
+@media (min-width: 960px) {
+  .risk-reward-lesson-slide .risk-reward-example {
+    margin-top: 40px;
+  }
+}
