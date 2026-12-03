@@ -2,7 +2,6 @@
 // not secrets: without a token minted server-side for a verified member they play nothing.
 // The mapping stays on the server; the browser only ever sends a lesson id.
 const lessonPlaybackIds: Record<string, string> = {
-  "reading-market-direction": "9f015sorZKnsch3XwvfD1mWj5TX3Y15o00J00OcZ9mQXjs",
   "support-resistance": "B215UWp2chnAJ30201hJimzQ01FZ01PtyLon4E1Q00kYIcjI",
   "breakout-retest": "cVxOwf6G5ePTPzWNOsx6aBVW94dNY7PZUu3FziGVnOY",
   "continuation-execution": "YGaHiYmKTC9pgCqjMmq9zWP2gXMfsrfp7boCetv1owE",
@@ -13,7 +12,6 @@ const lessonPlaybackIds: Record<string, string> = {
 // Stable analytics titles, kept apart from the slide copy so a wording or language
 // change never splits one lesson into two in Mux Data.
 const lessonTitles: Record<string, string> = {
-  "reading-market-direction": "Reading Market Direction",
   "support-resistance": "Support & Resistance",
   "breakout-retest": "Breakout Retest",
   "continuation-execution": "Continuation & Execution",

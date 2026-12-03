@@ -29,7 +29,6 @@ export const SLIDE_ORDER = [
   "bullish-bearish-engulfing",
   "tweezer-tops-bottoms",
   "morning-evening-star",
-  "reading-market-direction",
   "support-resistance",
   "psychological-levels",
   "double-top-bottom",

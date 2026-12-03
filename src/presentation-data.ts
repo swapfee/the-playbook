@@ -125,11 +125,6 @@ export const presentationMenuItems: BranchedMenuItem[] = [
         slideId: "morning-evening-star",
       },
       {
-        value: "reading-market-direction",
-        label: "Reading Market Direction",
-        slideId: "reading-market-direction",
-      },
-      {
         value: "support-resistance",
         label: "Support & Resistance",
         slideId: "support-resistance",

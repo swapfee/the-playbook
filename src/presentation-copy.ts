@@ -249,8 +249,6 @@ export const presentationCopy = {
     "Contents",
     "Next",
     "→",
-    "Reading Market Direction",
-    "Reading Market Direction video",
     "Support & Resistance",
     "Support & Resistance video",
     "Breakout Retest",
