@@ -41,6 +41,7 @@ const VIDEO_LESSONS = [
   { id: "support-resistance", titleIndex: 247, labelIndex: 248 },
   { id: "breakout-retest", titleIndex: 249, labelIndex: 250 },
   { id: "continuation-execution", titleIndex: 251, labelIndex: 252 },
+  { id: "backtesting", titleIndex: 253, labelIndex: 254 },
 ] as const satisfies readonly { id: LessonId; titleIndex: number; labelIndex: number }[];
 
 // The cover is the public landing page at "/", so the playbook starts at the contents.

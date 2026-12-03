@@ -28,7 +28,7 @@ const textIndices: Record<LessonId, readonly number[]> = {
   "drawdown-loss-limits": [],
   "discipline-overtrading": [],
   "psychological-levels": [],
-  backtesting: [],
+  backtesting: [...range(242, 246), 253, 254],
   "how-a-trade-works": range(13, 19),
   "three-ways-to-analyze-a-market": range(20, 34),
   "bullish-bearish": range(35, 41),

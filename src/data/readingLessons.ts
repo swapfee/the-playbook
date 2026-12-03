@@ -77,12 +77,4 @@ export const readingLessons: Record<ReadingLessonId, ReadingLesson> = {
       "Treat the level as an area rather than expecting a reaction at an exact number. Price can pause, reverse, or move straight through it. Watch the candle closes and keep a clear plan for being wrong instead of forcing the chart to match your expectation.",
     ],
   },
-  backtesting: {
-    title: "Backtesting & Trade Journal",
-    paragraphs: [
-      "Backtesting means applying a defined trading setup to historical price data. Write down the entry, stop-loss and target rules before you start. Move through the chart without using future candles to make a decision, and record every qualifying setup, including the losses.",
-      "Keep a journal with the instrument, date, session, timeframe, entry, stop, target, position size, planned risk, costs and result. Save a chart image and a short explanation of the decision. In demo or live trading, also note whether you followed your rules or reacted to fear, impatience or a recent win or loss.",
-      "Review a series of trades rather than judging the method by one result. Compare wins, losses, trading costs and losing streaks. If you change the rules, record the change and test them on a different period too. Historical and demo results help you evaluate a process; they do not guarantee future performance.",
-    ],
-  },
 };

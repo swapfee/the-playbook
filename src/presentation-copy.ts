@@ -255,6 +255,8 @@ export const presentationCopy = {
     "Breakout Retest video",
     "Continuation & Execution",
     "Continuation & Execution video",
+    "Backtesting & Trade Journal",
+    "Backtesting & Trade Journal video",
   ],
   attributes: [
     "BULLISH",

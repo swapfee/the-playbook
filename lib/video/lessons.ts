@@ -7,6 +7,7 @@ const lessonPlaybackIds: Record<string, string> = {
   "continuation-execution": "YGaHiYmKTC9pgCqjMmq9zWP2gXMfsrfp7boCetv1owE",
   "bullish-bearish": "kJpYawiZPNkOg2JHYhFwJPRUcX017PtwK3TlzO7jtx6o",
   "long-short": "g3ByETFQEGpIA7ppPMAPyMtogINpNq500zwc38XP4RSo",
+  backtesting: "cu800r00T8hk5DJ3aDZ7UztlUx01JrvwJLZbtFEIkf2Ezw",
 };
 
 // Stable analytics titles, kept apart from the slide copy so a wording or language
@@ -17,6 +18,7 @@ const lessonTitles: Record<string, string> = {
   "continuation-execution": "Continuation & Execution",
   "bullish-bearish": "Bullish & Bearish",
   "long-short": "Long & Short",
+  backtesting: "Backtesting & Trade Journal",
 };
 
 export function getLessonTitle(lessonId: string): string | null {

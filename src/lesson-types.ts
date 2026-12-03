@@ -101,7 +101,6 @@ export const READING_LESSON_IDS = [
   "drawdown-loss-limits",
   "discipline-overtrading",
   "psychological-levels",
-  "backtesting",
 ] as const satisfies readonly LessonId[];
 
 export type ReadingLessonId = (typeof READING_LESSON_IDS)[number];

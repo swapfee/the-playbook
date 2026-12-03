@@ -39,4 +39,14 @@ type: "paragraph",
 text: "Follow potential entry setups around a neckline retest and a break of local support, with four-hour lows used as downside targets. The examples bring market structure, key levels, and lower-timeframe price action together when assessing a possible continuation.",
 },
 ],
+  backtesting: [
+    {
+      type: "paragraph",
+      text: "Backtesting means applying a defined setup to historical price data. Write down your entry, stop-loss and target rules first, then record every qualifying setup, including the losses.",
+    },
+    {
+      type: "paragraph",
+      text: "Keep a journal of each trade's entry, stop, target, risk and result, and review a series of trades rather than one. Historical results help you evaluate a process; they do not guarantee future performance.",
+    },
+  ],
 };
