@@ -116,7 +116,6 @@ const {
   readingCandles,
   longShort,
   riskToReward,
-  stopLoss,
   retracementReversal,
 } = presentationChartData;
 
@@ -126,7 +125,6 @@ const lessonCharts: Partial<Record<LessonId, object>> = {
   "reading-candlesticks": { readingCandles },
   "long-short": { longShort },
   "risk-to-reward": { riskToReward },
-  "stop-loss": { stopLoss },
   "retracement-reversal": { retracementReversal },
   ...patternCharts,
 };

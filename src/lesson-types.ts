@@ -165,7 +165,6 @@ type SpecialLessons = Record<PatternLessonId, PatternPayload> &
     { chartBasics: Pick<ChartBasics, "nav" | "readingCandlesticks"> }
   >;
   "long-short": Payload<Pick<PresentationChartData, "longShort">>;
-  "stop-loss": Payload<Pick<PresentationChartData, "stopLoss">>;
   "retracement-reversal": Payload<Pick<PresentationChartData, "retracementReversal">>;
 };
 

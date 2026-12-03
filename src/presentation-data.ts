@@ -17,12 +17,6 @@ import {
   type StructureExampleDataset,
 } from "./data/retracementReversalData";
 import {
-  STOP_LOSS_DATA,
-  STOP_LOSS_ENTRY,
-  STOP_LOSS_ENTRY_INDEX,
-  STOP_LOSS_PRICE,
-} from "./data/stopLossData";
-import {
   TAKE_PROFIT_DATA,
   TAKE_PROFIT_ENTRY,
   TAKE_PROFIT_ENTRY_INDEX,
@@ -237,13 +231,6 @@ export const presentationChartData = {
   riskToReward: { long: LONG_BUY_DATASET, exposureOunces: 10 },
   readingCandles: { data: SHORT_SELL_DATASET.data.slice(24, 54) },
   tradePlayback: { data: XAUUSD_TRADE_DATA, levels: XAUUSD_TRADE_LEVELS },
-  stopLoss: {
-    data: STOP_LOSS_DATA,
-    entry: STOP_LOSS_ENTRY,
-    entryIndex: STOP_LOSS_ENTRY_INDEX,
-    stop: STOP_LOSS_PRICE,
-    target: 3972,
-  },
   takeProfit: {
     data: TAKE_PROFIT_DATA,
     entry: TAKE_PROFIT_ENTRY,
@@ -261,13 +248,6 @@ export const presentationChartData = {
   tradePlayback: {
     data: typeof XAUUSD_TRADE_DATA;
     levels: typeof XAUUSD_TRADE_LEVELS;
-  };
-  stopLoss: {
-    data: typeof STOP_LOSS_DATA;
-    entry: number;
-    entryIndex: number;
-    stop: number;
-    target: number;
   };
   takeProfit: {
     data: typeof TAKE_PROFIT_DATA;

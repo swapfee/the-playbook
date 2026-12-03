@@ -21,7 +21,6 @@ import BranchedMenu, {
 import { AnimateIcon } from "@/components/animate-ui/icons/icon";
 import { LogOut } from "@/components/ui/icons-log-out";
 import PresentationGlow from "./components/PresentationGlow";
-import StopLossChart from "./components/StopLossChart";
 import RetracementReversalChart from "./components/RetracementReversalChart";
 import RiskRewardExample from "./components/RiskRewardExample";
 import TradePlaybackChart from "./components/TradePlaybackChart";
@@ -869,16 +868,11 @@ export default function App({ shell, menuItems }: AppProps) {
           className="lesson-slide stop-loss-lesson-slide"
           titleId="stop-loss-title"
         >
-          {({ copy, charts }) => (
+          {({ copy }) => (
             <>
-              <div className="stop-loss-lesson-layout">
-                <div className="lesson-content stop-loss-lesson-copy">
-                  <h2 id="stop-loss-title">{copy.text[135]}</h2>
-                  <p>{copy.text[136]}</p>
-                </div>
-                <div className="stop-loss-example">
-                  <StopLossChart active={slide === "stop-loss"} dataset={charts.stopLoss} />
-                </div>
+              <div className="lesson-content stop-loss-lesson-copy">
+                <h2 id="stop-loss-title">{copy.text[135]}</h2>
+                <p>{copy.text[136]}</p>
               </div>
               <footer className="lesson-footer">
                 <div className="lesson-footer__group">
