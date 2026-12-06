@@ -5,7 +5,7 @@ const lessonPlaybackIds: Record<string, string> = {
   "support-resistance": "B215UWp2chnAJ30201hJimzQ01FZ01PtyLon4E1Q00kYIcjI",
   "breakout-retest": "cVxOwf6G5ePTPzWNOsx6aBVW94dNY7PZUu3FziGVnOY",
   "continuation-execution": "YGaHiYmKTC9pgCqjMmq9zWP2gXMfsrfp7boCetv1owE",
-  "bullish-bearish": "kJpYawiZPNkOg2JHYhFwJPRUcX017PtwK3TlzO7jtx6o",
+  "bullish-bearish": "dswXRkNliDLLw02chvIFMHdQ17P00rx1rzKisDcLhs900s",
   "long-short": "g3ByETFQEGpIA7ppPMAPyMtogINpNq500zwc38XP4RSo",
   backtesting: "cu800r00T8hk5DJ3aDZ7UztlUx01JrvwJLZbtFEIkf2Ezw",
 };
