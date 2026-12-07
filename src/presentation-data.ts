@@ -140,7 +140,7 @@ export const presentationMenuItems: BranchedMenuItem[] = [
         slideId: "double-top-bottom",
       },
       { value: "head-and-shoulders", label: "Head & Shoulders", slideId: "head-and-shoulders" },
-      { value: "breakout-retest", label: "Breakout Retest", slideId: "breakout-retest" },
+      { value: "top-down-analysis", label: "Top Down Analysis", slideId: "top-down-analysis" },
       {
         value: "continuation-execution",
         label: "Continuation & Execution",

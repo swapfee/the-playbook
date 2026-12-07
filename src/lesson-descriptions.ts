@@ -19,14 +19,14 @@ export const lessonDescriptions: Partial<Record<LessonId, LessonDescriptionBlock
       text: "Follow a chart example where price breaks below support, retests it as resistance, and continues lower. The focus is on identifying levels on higher timeframes and connecting them with market direction, breakouts, and retests.",
     },
   ],
-  "breakout-retest": [
+  "top-down-analysis": [
     {
       type: "paragraph",
-      text: "Recognize breakouts that continue an existing trend or signal a possible change in market direction. You follow chart examples of price breaking a level, retracing to retest it, and developing higher highs and higher lows or lower lows and lower highs.",
+      text: "Top down analysis starts on a higher timeframe to understand the overall market direction and mark the key support and resistance levels. You then move to lower timeframes to see how price behaves around those levels.",
     },
     {
       type: "paragraph",
-      text: "Compare these examples with false breakouts that return to consolidation. See how support and resistance can exchange roles, and why a break alone does not guarantee that price will continue.",
+      text: "Part one introduces the process and part two continues with further chart examples. Together they show how market direction, key levels, and lower-timeframe price action fit into one view of the market.",
     },
   ],
   "continuation-execution": [

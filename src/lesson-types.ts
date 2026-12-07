@@ -33,7 +33,7 @@ export const SLIDE_ORDER = [
   "psychological-levels",
   "double-top-bottom",
   "head-and-shoulders",
-  "breakout-retest",
+  "top-down-analysis",
   "continuation-execution",
   "why-fundamentals-matter",
   "gdp-gross-domestic-product",

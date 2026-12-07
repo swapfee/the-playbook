@@ -54,7 +54,7 @@ const textIndices: Record<LessonId, readonly number[]> = {
   margin: range(170, 176),
   "retracement-reversal": range(177, 184),
   "support-resistance": [...range(242, 246), 247, 248],
-  "breakout-retest": [...range(242, 246), 249, 250],
+  "top-down-analysis": [...range(242, 246), 249, 250, 255],
   "continuation-execution": [...range(242, 246), 251, 252],
   "why-fundamentals-matter": range(185, 192),
   "gdp-gross-domestic-product": range(193, 200),

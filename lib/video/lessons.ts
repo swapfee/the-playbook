@@ -3,7 +3,8 @@
 // The mapping stays on the server; the browser only ever sends a lesson id.
 const lessonPlaybackIds: Record<string, string> = {
   "support-resistance": "B215UWp2chnAJ30201hJimzQ01FZ01PtyLon4E1Q00kYIcjI",
-  "breakout-retest": "cVxOwf6G5ePTPzWNOsx6aBVW94dNY7PZUu3FziGVnOY",
+  "top-down-analysis": "kla7cMoYWegLswKS9PPvTO4AqxB02cLppdWe01ARAfDoQ",
+  "top-down-analysis-part-two": "Zy68bITVif01GSXQXI02PN8wU00vnTfwMPRSNZSY8l8BwA",
   "continuation-execution": "YGaHiYmKTC9pgCqjMmq9zWP2gXMfsrfp7boCetv1owE",
   "bullish-bearish": "dswXRkNliDLLw02chvIFMHdQ17P00rx1rzKisDcLhs900s",
   "long-short": "g3ByETFQEGpIA7ppPMAPyMtogINpNq500zwc38XP4RSo",
@@ -14,7 +15,8 @@ const lessonPlaybackIds: Record<string, string> = {
 // change never splits one lesson into two in Mux Data.
 const lessonTitles: Record<string, string> = {
   "support-resistance": "Support & Resistance",
-  "breakout-retest": "Breakout Retest",
+  "top-down-analysis": "Top Down Analysis",
+  "top-down-analysis-part-two": "Top Down Analysis Part Two",
   "continuation-execution": "Continuation & Execution",
   "bullish-bearish": "Bullish & Bearish",
   "long-short": "Long & Short",

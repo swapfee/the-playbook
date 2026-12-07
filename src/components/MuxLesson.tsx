@@ -186,8 +186,13 @@ export default function MuxLesson({ lessonId, active, label }: MuxLessonProps) {
               onWaiting={(event) => {
                 playback.current = { ...playback.current, time: event.currentTarget.currentTime, at: performance.now() };
               }}
-              onPlay={() => {
+              onPlay={(event) => {
                 resume.current.playing = true;
+                // Two videos can share a slide; never let them play over each other.
+                const playing = event.currentTarget;
+                document.querySelectorAll<HTMLVideoElement>(".video-lesson__player video").forEach((other) => {
+                  if (other !== playing) other.pause();
+                });
               }}
               onPause={() => {
                 resume.current.playing = false;
